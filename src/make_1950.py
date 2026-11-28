@@ -1,0 +1,79 @@
+"""The Constitution as adopted (26 November 1949), article by article, from the Lok Sabha Secretariat compilation
+Constitution Amendment in India (2008), Annexure E (source/acts/compilation_LS2008.pdf, PDF pages 897 to 1140).
+
+The pages print side headings in a margin (usually the outer one). Words are kept by their position on the page, so side headings, running heads and page numbers drop out. Writes data/text1950.json:
+{article: [paragraph, ...]} plus the PDF page each article starts on.
+
+Check: articles that no official note touches must come out word for word as today's official text (see check_1950)."""
+import json, re, subprocess, collections
+
+PDF = 'source/acts/compilation_LS2008.pdf'
+FIRST, LAST = 897, 1140
+WORD = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>')
+
+
+def page_lines(p):
+    html = subprocess.run(['pdftotext', '-f', str(p), '-l', str(p), '-bbox', PDF, '-'], capture_output=True, text=True).stdout
+    dec = lambda w: ''.join(chr(ord(c) + 29) for c in w) if '\x03' in w else w  # the oath forms use a font shifted by 29
+    ws = [(float(a), float(b), float(c), dec(w.replace('&amp;', '&').replace('&quot;', '"').replace('&#39;', "'")))
+          for a, b, c, d, w in WORD.findall(html)]
+    ws = [w for w in ws if not (re.fullmatch(r'\d{3,4}', w[3]) and (w[1] < 90 or w[1] > 760))]  # page numbers
+    body = [w for w in ws if 60 < w[1] < 800 and 170 < w[0] < 419]  # side headings sit in either margin
+    rows = collections.defaultdict(list)
+    for x, y, xm, w in body:
+        key = next((k for k in rows if abs(k - y) < 3), y)
+        rows[key].append((x, w))
+    out = [(min(x for x, _ in r), ' '.join(w for _, w in sorted(r))) for y, r in sorted(rows.items())]
+    return [(x, t) for x, t in out if not re.fullmatch(r'\d{3,4}', t)]  # a page number on a line of its own
+
+
+def build(vocab):
+    lines = []
+    for p in range(FIRST, LAST + 1):
+        for x, t in page_lines(p):
+            lines.append((p, x, t))
+    left = collections.Counter(round(x) for _, x, _ in lines).most_common(1)[0][0]
+    def heading(i):
+        for j in range(i, min(i + 3, len(lines))):
+            p_, x_, t_ = lines[j]
+            if not (x_ > left + 20 and len(t_) < 70 and not re.search(r'[.;:—]$', t_) and not re.match(r'^\(', t_)): return False
+            if j + 1 < len(lines) and re.match(r'^\d{1,3}\. ', lines[j + 1][2]): return True
+        return False
+    arts, cur, start, expect = collections.OrderedDict(), None, {}, 1
+    pre = []
+    for i, (p, x, t) in enumerate(lines):
+        if re.match(r'^(FIRST|SECOND|THIRD|FOURTH) SCHEDULE', t): break
+        m = re.match(r'^(\d{1,3})\.\s+(.*)$', t)
+        if m and int(m.group(1)) in (expect, expect + 1) and x < left + 30:
+            cur = m.group(1); expect = int(cur) + 1; arts[cur] = []; start[cur] = p
+            t = m.group(2)
+            if not t: continue
+        elif re.match(r'^PART [IVXL]+$', t) or (t.isupper() and len(t) > 3) or re.match(r'^CHAPTER [IVX]+', t, re.I):
+            continue
+        elif heading(i):
+            continue  # a centred sub-heading such as "Right to Equality", up to three lines
+        (arts[cur] if cur else pre).append(t)
+    out = {}
+    for n, ls in arts.items():
+        text = ''
+        for t in ls:
+            if text.endswith('-'):
+                a = re.search(r'(\S+)-$', text).group(1); b = t.split(' ')[0]
+                text = text[:-1] + ('' if (a + b).lower().strip('.,;:') in vocab else '-') + t
+            else:
+                text = (text + ' ' + t) if text else t
+        # paragraphs: a new one starts at each clause label, proviso and Explanation
+        paras = re.split(r' (?=\((?:\d+[A-Z]?|[a-z]{1,4})\) (?!of\b|or\b|and\b|to\b|shall\b|in\b))| (?=Provided (?:that|further))| (?=Explanation)', text)
+        out[n] = [re.sub(r'\) \((?=[ivx]+\))', ')(', re.sub(r' (?=[’,;:])| —', lambda m: m.group(0).strip(), s)).strip() for s in paras if s.strip()]
+    return out, start
+
+
+if __name__ == '__main__':
+    text = json.load(open('site/text.json'))['a']
+    vocab = set()
+    for x in text.values():
+        for _, s in x.get('p', []):
+            vocab |= {w.lower().strip('.,;:()“”"') for w in re.sub(r'\{\d+\}|\[|\]|\*', ' ', s).split()}
+    arts, start = build(vocab)
+    json.dump({'_about': __doc__.strip().split('\n')[0], 'pages': start, 'a': arts}, open('data/text1950.json', 'w'), ensure_ascii=False, indent=0)
+    print(len(arts), 'articles; first', list(arts)[:3], 'last', list(arts)[-3:])
