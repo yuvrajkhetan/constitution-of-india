@@ -1419,9 +1419,54 @@
      "42. [Amendment of article 210, article 239A and article 240 of the Constitution]"
     ]
    ],
-   "sec": "39 and s. 42",
    "chip": "s. 39 and s. 42 of the Acts",
-   "x": "Both Acts came into force on the same day. Their sections that amended the Constitution were repealed in 2001, so today's copies give only the headings. The words before are those the 27th and 37th Amendments put in; the words after are quoted in the official note on the Goa, Daman and Diu Reorganisation Act, 1987."
+   "x": "Both Acts came into force on the same day. Section 42 of the Arunachal Pradesh Act, as passed, replaced “, Pondicherry and Arunachal Pradesh” with “and Pondicherry”, so the Mizoram Act had already taken out “Mizoram”. The Mizoram Act's section was repealed in 2001, and today's copy gives only its heading.",
+   "file": "State_of_Arunachal_Pradesh_Act_1986_as_enacted_p1350.png",
+   "sec": "39 and s. 42"
+  },
+  {
+   "art": "239A",
+   "name": "State of Himachal Pradesh Act, 1970",
+   "v": "omit",
+   "w": "in clause (1)",
+   "o": "Himachal Pradesh",
+   "d": "1971-01-25",
+   "dnote": "State of Himachal Pradesh Act, 1970",
+   "file": "State_of_Himachal_Pradesh_Act_1970.pdf",
+   "q": "(b) in article 239A, in clause (1), the words “Himachal Pradesh” shall be omitted.",
+   "sec": "46(b)",
+   "chip": "s. 46(b) of the Act",
+   "x": "Himachal Pradesh became a State."
+  },
+  {
+   "art": "239A",
+   "name": "North-Eastern Areas (Reorganisation) Act, 1971",
+   "v": "omit",
+   "w": "in clause (1)",
+   "o": "Manipur, Tripura,",
+   "d": "1972-01-21",
+   "dnote": "North-Eastern Areas (Reorganisation) Act, 1971",
+   "file": "North-Eastern_Areas_Reorganisation_Act_1971.pdf",
+   "q": "(b) in article 239A, in clause (1), the words “Manipur, Tripura,” shall be omitted;",
+   "sec": "71(b)",
+   "chip": "s. 71(b) of the Act",
+   "x": "Manipur and Tripura became States."
+  },
+  {
+   "art": "168",
+   "name": "Constitution (Amendment of the First and Fourth Schedules) Order, 1950",
+   "v": "subs",
+   "w": "in sub-clause (a) of clause (1)",
+   "o": "the United Provinces",
+   "nw": "Uttar Pradesh",
+   "d": "1950-01-25",
+   "dact": "dated the 25th January, 1950",
+   "file": "CO3_Amendment_of_First_and_Fourth_Schedules_Order_1950_p2.png",
+   "q": "4. In clause (1) of article 168 of the Constitution, for the words \"the United Provinces\", the words \"Uttar Pradesh\" shall be substituted.",
+   "sec": "4",
+   "chip": "para. 4 of the Order (C.O. 3)",
+   "x": "Made by the Governor-General under articles 391 and 392, the day before the Constitution came into force, so the text in force from 26 January 1950 already read “Uttar Pradesh”.",
+   "tfile": "CO3_Amendment_of_First_and_Fourth_Schedules_Order_1950.txt"
   }
  ]
 }

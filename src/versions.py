@@ -36,8 +36,8 @@ START = '1950-01-26'
 
 
 class Tok:
-    __slots__ = ('k', 't', 'src')   # k: 'P' paragraph start (t = level), 'w' word, '?' unknown passage
-    def __init__(s, k, t, src=None): s.k, s.t, s.src = k, t, src
+    __slots__ = ('k', 't', 'src', 'g')   # k: 'P' paragraph start (t = level), 'w' word, '?' unknown passage
+    def __init__(s, k, t, src=None): s.k, s.t, s.src, s.g = k, t, src, False   # g: printed hard against the word before
     def __repr__(s): return f'{s.k}:{s.t}'
 
 
@@ -53,8 +53,11 @@ def parse(paras):
     root = Node(None, 'root'); st = [root]; lit = collections.Counter()   # the edition's own square brackets
     for lvl, s in paras:
         st[-1].kids.append(Tok('P', lvl))
+        prev_end, prev_close = -1, False
         for m in TOK.finditer(re.sub(r'<[^>]+>', '', s)):
             t = m.group(0)
+            hard = prev_close and m.start() == prev_end      # "Puducherry]]—": the dash follows the bracket with no space
+            prev_end, prev_close = m.end(), t == ']'
             if m.group(1): n = Node(int(m.group(1)), 'br'); st[-1].kids.append(n); st.append(n)
             elif m.group(2):
                 nd = Node(int(m.group(2)), 'om'); nd.label = m.group(3); st[-1].kids.append(nd)
@@ -67,7 +70,8 @@ def parse(paras):
             elif t == ']' and len(st) > 1: st.pop()
             else:
                 lit[len(st)] += t.count('[') - t.count(']')
-                st[-1].kids.append(Tok('w', t))
+                tk = Tok('w', t); tk.g = hard and re.match(r'[—:;,.)’”]', t) is not None
+                st[-1].kids.append(tk)
     return root
 
 
@@ -253,6 +257,20 @@ def same_change(here, j1, j2):
     ds = {p.src['date'] if isinstance(p.src, dict) else None for p in here}
     if len(ds) != 1 or None in ds: return None
     return {p: ((j1, j2) if i == 0 else (j2, j2)) for i, p in enumerate(here)}
+
+
+def split_removals(gap, oms):
+    """gap (normalised words) as two or three recorded removals in a row, in order: [(event, word count)], or None"""
+    def go(rest, used):
+        if not rest: return []
+        for e in oms:
+            w = [x for t in e['row'][2].split() for x in norm(t)]
+            if e not in used and w and rest[:len(w)] == w:
+                r = go(rest[len(w):], used + [e])
+                if r is not None: return [(e, len(w))] + r
+        return None
+    r = go(list(gap), [])
+    return r if r and len(r) > 1 else None
 
 
 def split_shared(here, j1, j2, EW, ET):
@@ -578,6 +596,16 @@ def check(n, toks, floating, base=None):
             om = [e for e in events_of(T[n]) if e['row'][1] == 'omit' and e['row'][2] and norm(e['row'][2]) == ew[j1:j2]]
             if fl or om:
                 restore.append(((fl or om)[0], kt[i1 - 1] if i1 else None, kt[i1] if i1 < len(kt) else None, etoks)); continue
+            # two removals side by side, each recorded with its words (239A: "Himachal Pradesh" in 1971, then "Manipur,
+            # Tripura," in 1972): each comes back, in the text's order, in the versions before its own removal
+            oms = [e for e in floating + events_of(T[n]) if e['row'][1] == 'omit' and e['row'][2]]
+            parts = split_removals(ew[j1:j2], oms)
+            if parts:
+                k0 = j1
+                for e_, ln in parts:
+                    restore.append((e_, kt[i1 - 1] if i1 else None, kt[i1] if i1 < len(kt) else None, list(dict.fromkeys(t for _, t in EW[k0:k0 + ln]))))
+                    k0 += ln
+                continue
         def act_confirms(ours=False):
             """the Act that made the change quotes the old words the way the 1950 text has them (or, with ours=True,
             the way our restored words have them)"""
@@ -748,12 +776,13 @@ def apply_forward(region, e):
 
 WHY = []
 def render(toks, frm, e_of_state, fills, prefer, restore, deferred):
-    out = list(toks)
+    out = list(toks); offs = collections.Counter()
     for ev, a, b, et in restore:   # put back words a recorded omission removed, where the edition does not mark them
         if e_of_state is not None and e_of_state['date'] <= ev['date']:
             ia = out.index(a) if a in out else -1
-            if a is None or (ia >= 0 and (b is None or (ia + 1 < len(out) and out[ia + 1] is b))):
-                out[ia + 1:ia + 1] = et
+            k = ia + 1 + offs[id(a)]      # after any words already put back at the same place
+            if a is None or (ia >= 0 and (b is None or (k < len(out) and out[k] is b))):
+                out[k:k] = et; offs[id(a)] += len(et)
             else:
                 WHY.append('words an omission removed cannot be placed'); return None
     phs = [t for t in out if t.k == '?']
@@ -804,7 +833,7 @@ def paras_of(res, today_words, today_ids):
         if not paras: paras.append([0, []])
         ch = 1 if wi in changed else 0; wi += 1
         runs = paras[-1][1]
-        glue = re.fullmatch(r'[.,;:)\]’”]+', t.t) is not None
+        glue = re.fullmatch(r'[.,;:)\]’”]+', t.t) is not None or t.g
         if runs and (runs[-1][1] == ch or glue): runs[-1][0] += ('' if glue else ' ') + t.t
         else: runs.append([t.t, ch])
     for p in paras:                      # a semicolon left beside a removed clause's own: "articles; ;"

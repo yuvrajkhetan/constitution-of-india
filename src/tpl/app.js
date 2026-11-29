@@ -1607,9 +1607,9 @@ function timelineHTML(f, sc, fh, hn, kind, fa, n) {
   const v0 = vf && vf[vf.length - 1] === "1950-01-26" ? `<a class="vlink" href="#art-${n}@${vToken(n, vf.length - 1)}">Show the text as adopted</a>` : "";
   const root = added ? "" : `<li class="ev root"><span class="yr">1949</span><div><div class="eh"><b>In the Constitution as adopted</b><span>26 November 1949</span></div>${v0}</div></li>`;
   const nActs = new Set((fa || []).map(x => x[0]).filter(a => typeof a === "number")).size;
-  // other Acts that changed the article (a step can name two, "State of Mizoram Act, 1986 and State of ... Act, 1986")
-  const nOther = new Set((fa || []).filter(x => typeof x[0] !== "number").flatMap(x => String(x[0]).split(/ and (?=[A-Z])/))).size;
-  const fromActs = [nActs ? (nActs === 1 ? "one Amendment Act" : nActs + " Amendment Acts") : "", nOther ? (nOther === 1 ? "one other Act" : nOther + " other Acts") : ""].filter(Boolean).join(" and ");
+  // other Acts and Orders that changed the article (a step can name two, "State of Mizoram Act, 1986 and State of ... Act, 1986")
+  const nOther = new Set((fa || []).filter(x => typeof x[0] !== "number").flatMap(x => String(x[0]).split(/(?<=, \d{4}) and /))).size;
+  const fromActs = [nActs ? (nActs === 1 ? "one Amendment Act" : nActs + " Amendment Acts") : "", nOther ? (nOther === 1 ? "one other law" : nOther + " other laws") : ""].filter(Boolean).join(" and ");
   return `<section class="block" aria-labelledby="hh"><h2 id="hh">History <small>Built from ${f.length ? `the ${f.length} official note${f.length > 1 ? "s" : ""}${fromActs ? (fromActs.includes(" and ") ? ", " : " and ") + fromActs : ""}` : fromActs}</small></h2>
     <ol class="tline">${root}${list.map(e => `<li class="ev${e.court ? " court" : ""}"><span class="yr">${e.yr || "·"}</span><div><div class="eh"><b>${e.court ? "Declared invalid by the Supreme Court" : actLabel(e.act)}</b><span>${e.court ? "" : esc(e.when)}</span></div><ul>${e.items.map(item).join("")}</ul>${e.court ? "" : vlink(e.sort)}</div></li>`).join("")}</ol>
     ${other.length ? `<p class="tl-other">Other official notes: ${other.map(k => `<button class="fn" type="button" data-fn="${k}" aria-label="Official note ${k}" aria-expanded="false">${k}</button>`).join(" ")}</p>` : ""}
@@ -1651,7 +1651,7 @@ function vActs(a) {
 }
 const vShort = (n, v, i) => i === VF[n].length - 1 && !v.a.length ? "As adopted" : v.a.length ? (typeof v.a[0] === "number" ? nth(v.a[0]) + " Amendment" : "Act of Parliament") + (v.a.length > 1 ? " and more" : "") : "";
 const vLongDate = d => `${+d.slice(8, 10)} ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
-const vRuns = (runs, plain) => runs.map(([t, c], k) => (k && !/^[.,;:)\]’”]/.test(t) ? " " : "") + (c && !plain ? `<mark class="chg">${esc(t)}</mark>` : esc(t))).join("");
+const vRuns = (runs, plain) => runs.map(([t, c], k) => (k && !/^[.,;:)\]’”—]/.test(t) ? " " : "") + (c && !plain ? `<mark class="chg">${esc(t)}</mark>` : esc(t))).join("");
 const HISTI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>';
 // the closed line above the official text (or under an omitted article's status)
 function vLine(n) {
