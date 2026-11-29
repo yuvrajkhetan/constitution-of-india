@@ -349,9 +349,6 @@ def rebuild(n):
         cut = re.match(r'^[^()]{0,160}?\.—', paras[0][1])          # a heading printed at the start of the text (371)
         heads |= {int(k) for k in re.findall(r'\{(\d+)\}', cut.group(0))}   # its notes are heading notes
         paras[0][1] = paras[0][1][cut.end():]
-    for i_, slip in EDITION_SLIP.get(n, []):
-        assert paras[i_][1].count(slip) == 1, ('EDITION_SLIP', n, slip)
-        paras[i_][1] = paras[i_][1].replace(slip + ' ', '')
     root = parse(paras)
     if x.get('st') and not x.get('p'): root = Node(None, 'root')   # omitted article: nothing printed today
     if len(x.get('p', [])) == 1 and re.match(r'^Articles? [\dA-Z, ]+(and \d+ )?subs\.', x['p'][0][1]) and '(w.e.f.' in x['p'][0][1]:
@@ -875,10 +872,6 @@ def day_before(d):
     return (datetime.date.fromisoformat(d) - datetime.timedelta(days=1)).isoformat()
 
 
-# Words today's edition prints that no Act put there, set aside when rebuilding the earlier text (today's text is shown as
-# printed). Article 217: the 99th Amendment, s. 6, replaced "the portion beginning with the words 'after consultation',
-# and ending with the words 'the High Court'", but the edition prints the end of that portion again after the new words.
-EDITION_SLIP = {'217': [(0, 'the Governor of the State, and, in the case of appointment of a Judge other than the Chief Justice, the Chief Justice of the High Court,')]}
 # Articles added by an Amendment that was never brought into force and later removed: the text it added, printed from the
 # Act's date until its removal, shown with a note (article, Act, the Act's date)
 NOT_IN_FORCE = {'268A': (88, '2004-01-15')}
