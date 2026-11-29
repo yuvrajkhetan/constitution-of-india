@@ -23,7 +23,7 @@ The check: with every change undone, the text must line up with the 1950 text. W
     mark: they are restored there in the versions before that omission;
   - anything else: the article is not rebuilt, and the reason is recorded.
 Writes data/versions.json and prints the coverage. Run from src/."""
-import json, re, difflib, collections, datetime, os
+import json, re, difflib, collections, datetime, os, hashlib
 
 # a clause number starts a paragraph only after a sentence break, never inside a sentence ("under clause (2) which")
 SPLIT = r"""(?<=[.;:—-])\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] and)\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] or)\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|\s(?=Provided (?:that|further|also))|\s(?=Explanation)"""
@@ -1055,6 +1055,11 @@ def act_words(a):
 
 
 
+def fingerprint(x):
+    """what an article's versions are built from: its text, notes and steps (make_data.py checks it is unchanged)"""
+    return hashlib.sha1(json.dumps([x.get(k) for k in ('p', 'f', 'fh', 'fa', 'h', 'st')], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
 if __name__ == '__main__':
     rep = collections.Counter(); why = collections.defaultdict(list); data = {}
     for n, x in T.items():
@@ -1073,7 +1078,8 @@ if __name__ == '__main__':
         rep[('every version rebuilt' if full else 'rebuilt, some periods not available') + kind] += 1
         data[n] = v
     ok, bad, skipped = transition_check(data)
-    json.dump({'_about': __doc__.strip().split('\n')[0], 'a': data}, open('data/versions.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    fp = {n: fingerprint(T[n]) for n in data}
+    json.dump({'_about': __doc__.strip().split('\n')[0], 'fp': fp, 'a': data}, open('data/versions.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(dict(rep))
     print(f'step check against the Acts: {ok} pass, {len(bad)} fail (the version before each is withdrawn), {skipped} not checkable')
     for b in bad: print('   failed:', b)

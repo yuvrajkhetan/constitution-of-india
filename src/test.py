@@ -24,6 +24,21 @@ async def main():
       for(const h of ['#glossary','#amendments','#amend-42','#saved','#contents','#preamble','#next-amendment','#']){await go(h);if(!document.querySelector('#view .view'))bad.push(h)}
       return [C.arts.length,bad]}""")
     print("routes", n, "errors", errs)
+    # the text as it stood: every earlier version of every article opens from its own link (#art-334@1980), with its
+    # banner, and its text in place of today's (or the note that it could not be rebuilt)
+    vv=await pg.evaluate("""async()=>{const C=JSON.parse(document.getElementById('core').textContent);const bad=[];let k=0;
+      const wait=async f=>{for(let i=0;i<100&&!f();i++)await new Promise(r=>setTimeout(r,20));return f();};
+      for(const [n,fs] of Object.entries(C.vf)){for(let i=1;i<fs.length;i++){
+        const y=fs[i].slice(0,4), tok=(fs.findIndex(x=>x<=y+'-12-31')===i)?y:fs[i];
+        location.hash='#art-'+n+'@'+tok;
+        const ok=await wait(()=>document.querySelector('#vbox .ban'));
+        const vt=document.querySelector('#vtext'), na=document.querySelector('#vbox .ban.na');
+        const sel=document.querySelector('#vbox .st.sel, #vbox .vs-y');
+        if(!ok||!sel||(!na&&(!vt||vt.hidden||!vt.textContent.trim()))||(document.querySelector('#text')&&!document.querySelector('#text').hidden))bad.push(n+'@'+tok);
+        else k++;}}
+      return [k,bad.slice(0,20),bad.length]}""")
+    print("earlier versions", vv, "errors", errs)
+    assert not vv[2] and not errs, ("earlier versions", vv, errs)
     # theme flow
     await pg.goto(URL+"#theme-rights"); await pg.wait_for_timeout(300)
     await pg.click(".group a.row >> nth=2"); await pg.wait_for_timeout(200)

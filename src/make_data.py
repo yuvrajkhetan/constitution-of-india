@@ -325,6 +325,19 @@ for st in _HA['steps']:
     TA[art].setdefault('fa',[]).append([k,st['v'],st.get('o',''),d,st.get('r',0),'',st.get('n',0),x,st.get('w',''),st.get('nw',''),0,st['sec'],pdf])
 text=dict(a=TA,s=TS,g=gl,bs=BS,next=NX)
 os.makedirs('site',exist_ok=True)
+# Earlier versions of each article (data/versions.json, from versions.py), one file per Part in site/v/, loaded when a
+# reader opens "See how this text changed". core['vf'] holds each article's version start dates, newest first, so the
+# page can show the count and link History steps before the file loads. versions.py reads site/text.json, so the order
+# is make_data.py, versions.py, make_data.py; an article whose text or notes changed since is left out until then.
+import hashlib
+def _vfp(x): return hashlib.sha1(json.dumps([x.get(k) for k in ('p','f','fh','fa','h','st')],ensure_ascii=False).encode()).hexdigest()[:12]
+_V=json.load(open('data/versions.json')) if os.path.exists('data/versions.json') else {'a':{},'fp':{}}
+VSTALE=[n for n in _V['a'] if n not in TA or _V.get('fp',{}).get(n)!=_vfp(TA[n])]
+if VSTALE: print(f'versions out of date for {len(VSTALE)} articles (run versions.py, then make_data.py again):',VSTALE[:12])
+VER={n:v for n,v in _V['a'].items() if n not in VSTALE and len(v)>1}
+for n,v in VER.items():
+    for a_,b_ in zip(v,v[1:]): assert b_['to'] and b_['from']<=b_['to']<a_['from'], ('versions out of order',n)
+core['vf']={n:[x['from'] for x in v] for n,v in VER.items()}
 json.dump(core,open('site/core.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(text,open('site/text.json','w'),ensure_ascii=False,separators=(',',':'))
 # one small file per Part (its articles, plus the basic structure data an article page shows), so a first visit
@@ -338,5 +351,13 @@ for P in c['parts']:
     if not ids: continue
     bs = dict(BS_ART, art={n: BS['art'][n] for n in ids if n in BS['art']}, note={n: BS['note'][n] for n in ids if n in BS['note']}, sch={}, schnote={})
     json.dump(dict(a={n: TA[n] for n in ids}, bs=bs), open(f"site/t/{P['n']}.json", 'w'), ensure_ascii=False, separators=(',', ':'))
+os.makedirs('site/v', exist_ok=True)
+for f in glob.glob('site/v/*.json'): os.remove(f)
+for P in c['parts']:
+    ids=[n for C in P['ch'] for S in C['s'] for n in S['a'] if n in VER]
+    if not ids: continue
+    # newest first; today's version carries no text (the page shows the official text itself)
+    out={n:[dict(f=x['from'],t=x['to'],a=x['acts'],**({'p':x['p']} if i and x['p'] is not None else {}),**({'w':x['why']} if i and x['p'] is None else {})) for i,x in enumerate(VER[n])] for n in ids}
+    json.dump(dict(a=out),open(f"site/v/{P['n']}.json",'w'),ensure_ascii=False,separators=(',',':'))
 print('core',os.path.getsize('site/core.json'),'text',os.path.getsize('site/text.json'))
 for f in facts: print(f)

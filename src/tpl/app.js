@@ -601,7 +601,7 @@ function parseHash() {
   if ((m = h.match(/^basic-structure(?:-([a-z]+))?$/))) return { name: "bs", f: m[1] || null };
   if ((m = h.match(/^theme-([a-z]+)$/))) return THEME_BY.has(m[1]) ? { name: "theme", id: m[1] } : { name: "themes" };
   if ((m = h.match(/^part-([IVXL]+[A-C]?)$/))) return PART_BY.has(m[1]) ? { name: "part", id: m[1] } : { name: "contents" };
-  if ((m = h.match(/^art-([^.]+)(?:\.([0-9A-Za-z.]+))?$/))) { const k = findArt(m[1]); return k ? { name: "art", id: k, c: m[2] || null } : { name: "contents" }; }
+  if ((m = h.match(/^art-([^.@]+)(?:\.([0-9A-Za-z.]+))?(?:@(\d{4}(?:-\d\d-\d\d)?))?$/))) { const k = findArt(m[1]); return k ? { name: "art", id: k, c: m[2] || null, at: m[3] || null } : { name: "contents" }; }
   if ((m = h.match(/^sch-([A-Z]+)(?:-b(\d+))?$/))) return SCH_BY.has(m[1]) ? { name: "sch", id: m[1], b: m[2] ? +m[2] : null } : { name: "contents" };
   if (/^apx-/.test(h)) return { name: "contents", tab: "sch" }; /* the Appendices were removed; old links land on the Schedules */
   if ((m = h.match(/^g-(.+)$/))) return { name: "glossary", term: m[1] };
@@ -976,10 +976,10 @@ function vArt(r) {
     main += bsChip("art", n);
     main += sdBox(SD);
     if (notices.length) main += notices.map(([k, f]) => { const w = SC[k] && SC[k].where; return `<div class="notice">${I.alertc}<div><b>${w ? `Note on ${esc(w)}` : "Official note"}</b>${linkAmd(esc(f))}${w && !t.st ? `<br><button class="lnk" type="button" data-goto-fn="${k}">Show in the text</button>` : ""}</div></div>`; }).join("");
-    if (t.st) main += `<div class="status">${I.info}<div><b>Omitted.</b> ${linkAmd(esc(t.st.replace(/^Omitted\.?\s*/, "")))}</div></div>`;
-    else { const CID = clauseIds(t.p), anyC = CID.some(Boolean); main += `<section class="block" aria-labelledby="ot" style="margin-top:20px"><h2 id="ot">Official text${anyC ? `<small class="chint">Select a clause to link to it or cite it</small>` : ""}</h2>${t.f && t.f.length ? `<p class="nhint">The numbers in the text open its official notes. Most record when and how it was changed.</p>` : ""}<div class="text" id="text">${t.p.map(([l, s], i) => `${SDM.tag[i] || ""}<p class="l${Math.min(4, l)}${pin[i] || SDM.set.has(i) ? " noted" : ""}${CID[i] ? " hc" : ""}" data-i="${i}" data-l="${l}"${CID[i] ? ` data-c="${CID[i]}" id="c-${CID[i]}"` : ""} data-s="${SC ? Object.keys(SC).filter(k => SC[k].idx.includes(i)).join(" ") : ""}">${CID[i] ? `<button class="clk" type="button" data-clause="${CID[i]}" aria-label="Select ${clauseCite(n, CID[i])}">${I.link}</button>` : ""}${rich(s, "art", HL)}</p>`).join("")}</div></section>`; }
+    if (t.st) main += `<div class="status">${I.info}<div><b>Omitted.</b> ${linkAmd(esc(t.st.replace(/^Omitted\.?\s*/, "")))}</div></div>` + (VF[n] ? `<section class="block vsec" aria-labelledby="ot" style="margin-top:20px"><h2 id="ot">Earlier text</h2><div id="vbox"></div><div class="text vtext" id="vtext" hidden></div></section>` : "");
+    else { const CID = clauseIds(t.p), anyC = CID.some(Boolean); main += `<section class="block" aria-labelledby="ot" style="margin-top:20px"><h2 id="ot">Official text${anyC ? `<small class="chint">Select a clause to link to it or cite it</small>` : ""}</h2>${t.f && t.f.length ? `<p class="nhint">The numbers in the text open its official notes. Most record when and how it was changed.</p>` : ""}${VF[n] ? `<div id="vbox"></div><div class="text vtext" id="vtext" hidden></div>` : ""}<div class="text" id="text">${t.p.map(([l, s], i) => `${SDM.tag[i] || ""}<p class="l${Math.min(4, l)}${pin[i] || SDM.set.has(i) ? " noted" : ""}${CID[i] ? " hc" : ""}" data-i="${i}" data-l="${l}"${CID[i] ? ` data-c="${CID[i]}" id="c-${CID[i]}"` : ""} data-s="${SC ? Object.keys(SC).filter(k => SC[k].idx.includes(i)).join(" ") : ""}">${CID[i] ? `<button class="clk" type="button" data-clause="${CID[i]}" aria-label="Select ${clauseCite(n, CID[i])}">${I.link}</button>` : ""}${rich(s, "art", HL)}</p>`).join("")}</div></section>`; }
     main += bsBox("art", n);
-    main += timelineHTML(t.f, SC, t.fh, t.h, "art", t.fa);
+    main += timelineHTML(t.f, SC, t.fh, t.h, "art", t.fa, n);
     const themes = THEMES_OF.get("art-" + n) || [];
     if ((t.r && t.r.length) || (t.b && t.b.length) || themes.length) {
       main += `<section class="block"><h2>Connections</h2><div class="card links" style="padding:18px">`;
@@ -1408,8 +1408,8 @@ function citeText(kind, id, cl) {
 }
 function shareTarget() {
   const r = route, cl = r.name === "art" ? selClause : null;
-  const title = r.name === "art" ? clauseCite(r.id, cl) + ": " + ART.get(r.id).t.replace(/\.$/, "") : document.title.replace(/ · Constitution of India$/, "");
-  return { title, url: pageURL(r.name === "art" ? "#art-" + r.id + (cl ? "." + cl : "") : location.hash), cite: ["art", "pre", "sch"].includes(r.name) ? citeText(r.name, r.id, cl) : "" };
+  const title = r.name === "art" ? clauseCite(r.id, cl) + ": " + ART.get(r.id).t.replace(/\.$/, "") + (!cl && r.at ? `, as it stood in ${r.at.slice(0, 4)}` : "") : document.title.replace(/ · Constitution of India$/, "");
+  return { title, url: pageURL(r.name === "art" ? "#art-" + r.id + (cl ? "." + cl : "") + (!cl && r.at ? "@" + r.at : "") : location.hash), cite: ["art", "pre", "sch"].includes(r.name) ? citeText(r.name, r.id, cl) : "" };
 }
 function doShare() {
   const s = shareTarget();
@@ -1555,7 +1555,7 @@ const PROV = "the \u201cProvided that\u201d part of ";
 const SITE_URL = "__SITE__";
 const actLabel = a => typeof a === "number" ? `<a href="#amend-${a}">${nth(a)} Amendment Act</a>` : a ? esc(String(a).replace(/^C\.O\. (\d+)$/, "Constitution Order $1")) : "Not stated in the note";
 // fa: changes the official notes leave out, taken from the Amendment Act itself; same row shape plus the Act's section
-function timelineHTML(f, sc, fh, hn, kind, fa) {
+function timelineHTML(f, sc, fh, hn, kind, fa, n) {
   if (!(fa && fa.length) && (!f || !f.length || !fh)) return histHTML(f, sc);
   f = f || []; fh = fh || [];
   const ev = new Map(), other = [];
@@ -1600,15 +1600,185 @@ function timelineHTML(f, sc, fh, hn, kind, fa) {
     const src = it.sec ? `<a class="actsrc" href="${SITE_URL}${esc(it.pdf)}" target="_blank" rel="noopener" aria-label="Section ${esc(it.sec)} of the ${nth(it.act)} Amendment Act (official copy, opens a PDF)">s.\u00a0${esc(it.sec)} of the Act</a>` : `<button class="fn" type="button" data-fn="${it.k}" aria-label="Official note ${it.k}" aria-expanded="false">${it.k}</button>`;
     return `<li><span class="vb v-${it.v}">${lab}</span>${it.v === "art" ? "" : it.w ? `<span class="whr">${esc(it.w)}</span>` : where(it.k, it.early)}${src}${old}</li>`;
   };
-  const root = added ? "" : `<li class="ev root"><span class="yr">1949</span><div><div class="eh"><b>In the Constitution as adopted</b><span>26 November 1949</span></div></div></li>`;
+  // "Show the text after this change": the version that starts on the change's date (one link per date)
+  const vf = kind === "art" && n && VF[n], vSeen = new Set();
+  const vlink = d => { if (!vf || !d || vSeen.has(d)) return ""; const i = vf.indexOf(d); if (i < 1) return ""; vSeen.add(d); return `<a class="vlink" href="#art-${n}@${vToken(n, i)}">Show the text after this change</a>`; };
+  const v0 = vf && vf[vf.length - 1] === "1950-01-26" ? `<a class="vlink" href="#art-${n}@${vToken(n, vf.length - 1)}">Show the text as adopted</a>` : "";
+  const root = added ? "" : `<li class="ev root"><span class="yr">1949</span><div><div class="eh"><b>In the Constitution as adopted</b><span>26 November 1949</span></div>${v0}</div></li>`;
   const nActs = new Set((fa || []).map(x => x[0])).size;
   const fromActs = nActs === 1 ? "one Amendment Act" : nActs + " Amendment Acts";
   return `<section class="block" aria-labelledby="hh"><h2 id="hh">History <small>Built from ${f.length ? `the ${f.length} official note${f.length > 1 ? "s" : ""}${nActs ? " and " + fromActs : ""}` : fromActs}</small></h2>
-    <ol class="tline">${root}${list.map(e => `<li class="ev${e.court ? " court" : ""}"><span class="yr">${e.yr || "·"}</span><div><div class="eh"><b>${e.court ? "Declared invalid by the Supreme Court" : actLabel(e.act)}</b><span>${e.court ? "" : esc(e.when)}</span></div><ul>${e.items.map(item).join("")}</ul></div></li>`).join("")}</ol>
+    <ol class="tline">${root}${list.map(e => `<li class="ev${e.court ? " court" : ""}"><span class="yr">${e.yr || "·"}</span><div><div class="eh"><b>${e.court ? "Declared invalid by the Supreme Court" : actLabel(e.act)}</b><span>${e.court ? "" : esc(e.when)}</span></div><ul>${e.items.map(item).join("")}</ul>${e.court ? "" : vlink(e.sort)}</div></li>`).join("")}</ol>
     ${other.length ? `<p class="tl-other">Other official notes: ${other.map(k => `<button class="fn" type="button" data-fn="${k}" aria-label="Official note ${k}" aria-expanded="false">${k}</button>`).join(" ")}</p>` : ""}
     ${f.length ? `<details class="allnotes"><summary>All official notes, word for word</summary>${histHTML(f, sc).replace(/^<section[^>]*><h2[^>]*>.*?<\/h2>/, "").replace(/<\/section>$/, "")}</details>` : ""}
   </section>`;
 }
+
+/* ================= the text as it stood ================= */
+// Earlier versions of an article, rebuilt by us (versions.py) from the text as adopted and the Amendment Acts.
+// CORE.vf[n] holds each version's start date, newest first (index 0 is today's text); v/<Part>.json holds the
+// versions themselves and loads the first time a reader opens them. VS is what the reader has open.
+const VF = CORE.vf || {}, VFILE = {}, VLOAD = {};
+let VS = null;
+// the articles that came into force on 26 November 1949 (article 394): their text as adopted starts that day
+const FROM49 = new Set(["5", "6", "7", "8", "9", "60", "324", "366", "367", "379", "380", "388", "391", "392", "393", "394"]);
+const vFrom = (n, i) => i === VF[n].length - 1 && VF[n][i] === "1950-01-26" && FROM49.has(n) ? "1949-11-26" : VF[n][i];
+function vAt(n, tok) {        // the version in force on a date; a bare year means its last day
+  const f = VF[n], d = /^\d{4}$/.test(tok) ? tok + "-12-31" : tok;
+  if (!f || !/^\d{4}-\d\d-\d\d$/.test(d)) return -1;
+  const i = f.findIndex(x => x <= d);
+  return i < 0 ? f.length - 1 : i;
+}
+const vToken = (n, i) => { const y = VF[n][i].slice(0, 4); return vAt(n, y) === i ? y : VF[n][i]; };
+const verPart = n => PARTS[ART.get(n).p].n;
+const vData = n => { const j = VFILE[verPart(n)]; return j && j.a[n]; };
+function vLoad(n) {
+  const P = verPart(n);
+  if (VFILE[P]) return Promise.resolve(VFILE[P]);
+  if (!VLOAD[P]) VLOAD[P] = fetch(`v/${P}.json?v=__VERV__`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => (VFILE[P] = j)).catch(e => { delete VLOAD[P]; throw e; });
+  return VLOAD[P];
+}
+const vOmitted = n => !!(artText(n) && artText(n).st);
+// "the 45th Amendment", "the 7th and 9th Amendments", "the State of Mizoram Act, 1986"
+function vActs(a) {
+  const nums = a.filter(x => typeof x === "number"), oth = a.filter(x => typeof x !== "number"), out = [];
+  if (nums.length) out.push(`the ${nums.map(nth).join(", ").replace(/, ([^,]*)$/, " and $1")} Amendment${nums.length > 1 ? "s" : ""}`);
+  oth.forEach(x => out.push("the " + x));
+  return out.join(" and ");
+}
+const vShort = (n, v, i) => i === VF[n].length - 1 && !v.a.length ? "As adopted" : v.a.length ? (typeof v.a[0] === "number" ? nth(v.a[0]) + " Amendment" : "Act of Parliament") + (v.a.length > 1 ? " and more" : "") : "";
+const vLongDate = d => `${+d.slice(8, 10)} ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+const vRuns = (runs, plain) => runs.map(([t, c], k) => (k && !/^[.,;:)\]’”]/.test(t) ? " " : "") + (c && !plain ? `<mark class="chg">${esc(t)}</mark>` : esc(t))).join("");
+const HISTI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>';
+// the closed line above the official text (or under an omitted article's status)
+function vLine(n) {
+  const k = VF[n].length - (vOmitted(n) ? 1 : 0);
+  return `<button class="tl1" type="button" data-vopen aria-expanded="false">${HISTI}<span>${vOmitted(n) ? "See the text before it was omitted" : "See how this text changed"}</span><span class="n">${k} versions</span></button>`;
+}
+const vSpan = n => { const t0 = Date.parse(vFrom(n, VF[n].length - 1)), t1 = Date.now(); return d => Math.max(0, Math.min(1, (Date.parse(d) - t0) / (t1 - t0))); };
+const vPct = x => (x * 100).toFixed(2) + "%";
+function vCard(n) {
+  const L = VF[n].length, i = VS.i, D = vData(n), pos = vSpan(n), sel = pos(vFrom(n, i));
+  const top = `<div class="vtop"><span>${vOmitted(n) ? "The text before it was omitted" : "See how this text changed"}</span><span class="x">${i ? `<button class="lnk" type="button" data-vnow>${vOmitted(n) ? "Now" : "Today"}</button>` : ""}<button class="lnk" type="button" data-vclose>Close</button></span></div>`;
+  if (!D) return `<div class="vcard">${top}<p class="vload">${vErr ? "The earlier versions didn't load. <button class=\"lnk\" type=\"button\" data-vopen>Try again</button>" : "Loading the earlier versions…"}</p></div>`;
+  const v = D[i], lab = j => vFrom(n, j).slice(0, 4);
+  const stops = VF[n].map((d, j) => `<button class="st${j >= i ? " on" : ""}${j === i ? " sel" : ""}${j && !D[j].p ? " na" : ""}" type="button" data-vi="${j}" style="left:${vPct(pos(vFrom(n, j)))}" aria-label="${esc(vLabel(n, j))}"${j === i ? ' aria-current="true"' : ""}><i></i><span>${j === 0 && L > 1 && !vOmitted(n) ? "Today" : lab(j)}</span></button>`).reverse().join("");
+  const bub = `${lab(i)}${vShort(n, v, i) ? " · " + vShort(n, v, i) : ""}`;
+  const step = `<div class="vstep"><button type="button" class="vs-b" data-vstep="1" aria-label="Earlier version"${i === L - 1 ? " disabled" : ""}>‹</button><div class="vs-m"><div class="vs-y">${i === 0 && !vOmitted(n) ? "Today" : lab(i)}</div><div class="vs-s">${esc(vRange(n, i))}</div></div><button type="button" class="vs-b" data-vstep="-1" aria-label="Later version"${i === 0 ? " disabled" : ""}>›</button></div><div class="vdots" aria-hidden="true">${VF[n].map((d, j) => `<i class="${j >= i ? "on" : ""}${j === i ? " sel" : ""}"></i>`).reverse().join("")}</div>`;
+  return `<div class="vcard">${top}<div class="vtrk" role="group" aria-label="Versions of this article, oldest first"><div class="ln"></div><div class="fl" style="width:${vPct(sel)}"></div><div class="bub" aria-hidden="true" style="left:${vPct(sel)}">${esc(bub)}</div>${stops}</div>${step}</div>`;
+}
+// "from 25 January 1980 to 19 December 1989" / "from 25 January 2020"
+const vRange = (n, i) => `${vLongDate(vFrom(n, i))}${VF[n][i - 1] ? " to " + vLongDate(vData(n)[i].t) : " to today"}`;
+function vLabel(n, i) {
+  const D = vData(n), v = D[i], L = VF[n].length;
+  if (i === 0) return vOmitted(n) ? `Omitted, from ${vLongDate(VF[n][0])}` : `Today's text, in force from ${vLongDate(VF[n][0])}`;
+  const by = i === L - 1 && !v.a.length ? "as adopted" : i === L - 1 ? "as added by " + vActs(v.a) : "after " + vActs(v.a);
+  return `${vRange(n, i)}, ${by}${v.p ? "" : " (not available)"}`;
+}
+function vBanner(n) {
+  const i = VS.i; if (!i) return "";
+  const D = vData(n), v = D[i], L = VF[n].length, first = i === L - 1;
+  const by = first && !v.a.length ? "as adopted" : first ? "as added by " + vActs(v.a) : "after " + vActs(v.a);
+  const marked = v.p && !vOmitted(n) && v.p.some(p => p[1].some(r => r[1]));   // an omitted article has no text today to compare with
+  const hist = $("#hh") ? ` <button class="lnk" type="button" data-vhist>What changed: History</button>` : "";
+  if (!v.p) return `<div class="ban na" role="status"><div><b>We could not rebuild the text from ${esc(vRange(n, i).replace(/^/, ""))}</b>, ${esc(by)}.<small>The official notes and the Amendment Acts we hold do not record all of its wording for this period.${hist}</small></div></div>`;
+  return `<div class="ban" role="status"><div><b>The text as it stood from ${esc(vRange(n, i))}</b>, ${esc(by)}.${marked ? " Words that differ from today's text are marked." : ""}<small>Rebuilt by us from the text as adopted and the Amendment Acts. Not an official text.${hist}</small></div></div>`;
+}
+let vErr = false, vWant = null;
+// draw the line or the card, the banner and the text for the article on screen
+function vDraw() {
+  const box = $("#vbox"); if (!box || route.name !== "art") return;
+  const n = route.id, open = VS && VS.n === n && VS.open;
+  const sec = box.closest("section"), txt = $("#text"), vt = $("#vtext"), h2 = sec && sec.querySelector("h2");
+  if (!open) { box.innerHTML = vLine(n); if (vt) { vt.hidden = true; vt.innerHTML = ""; } if (txt) txt.hidden = false; if (sec) sec.classList.remove("vpast"); vBarSync(); return; }
+  box.innerHTML = vCard(n) + (vData(n) ? vBanner(n) : "");
+  const past = !!(vData(n) && VS.i), v = past && vData(n)[VS.i];
+  if (sec) sec.classList.toggle("vpast", past);
+  if (h2 && h2.dataset.t == null) h2.dataset.t = h2.firstChild.textContent;
+  if (h2) h2.firstChild.textContent = past ? "Text as it stood" : h2.dataset.t;
+  if (txt) txt.hidden = past;
+  if (vt) { vt.hidden = !(past && v.p); vt.innerHTML = past && v.p ? v.p.map(([l, r]) => `<p class="l${Math.min(4, l)}">${vRuns(r, vOmitted(n))}</p>`).join("") : ""; }
+  vFit();
+  vBarSync();
+}
+// labelled stops while they fit; the stepper when stops would sit closer than a finger
+function vFit() {
+  const trk = $("#vbox .vtrk"); if (!trk) return;
+  const card = trk.closest(".vcard"), sts = $$(".st", trk), W = trk.clientWidth;
+  const xs = sts.map(s => parseFloat(s.style.left) / 100 * W);
+  const tight = xs.some((x, k) => k && x - xs[k - 1] < 26);
+  card.classList.toggle("stepper", tight);
+  if (tight) return;
+  // hide year labels that would collide; the selected one always shows
+  const spans = sts.map(s => s.querySelector("span")); spans.forEach(s => s.style.visibility = "");
+  const box = s => { const r = s.getBoundingClientRect(); return [r.left - 4, r.right + 4]; };
+  const shown = [], order = sts.map((s, k) => k).sort((a, b) => (sts[b].classList.contains("sel") - sts[a].classList.contains("sel")) || (b === sts.length - 1) - (a === sts.length - 1) || a - b);
+  order.forEach(k => { const b = box(spans[k]); if (shown.some(c => b[0] < c[1] && c[0] < b[1])) spans[k].style.visibility = "hidden"; else shown.push(b); });
+  // keep the bubble inside the card
+  const bub = $(".bub", trk); if (bub) { bub.style.transform = "translateX(-50%)"; const r = bub.getBoundingClientRect(), c = trk.getBoundingClientRect(); const dx = r.left < c.left - 6 ? c.left - 6 - r.left : r.right > c.right + 6 ? c.right + 6 - r.right : 0; if (dx) bub.style.transform = `translateX(calc(-50% + ${dx}px))`; }
+}
+function vSet(i, focus) {
+  const n = route.id; VS = { n, i, open: true };
+  const h = "#art-" + n + (i ? "@" + vToken(n, i) : "");
+  if (location.hash !== h) { history.replaceState(history.state, "", h); lastKey = location.hash; }
+  route.at = i ? vToken(n, i) : null;
+  stopSpeak(); vDraw();
+  if (focus) { const b = $(`#vbox [data-vi="${i}"]`), s = $("#vbox .vstep"); (b && !$("#vbox .vcard.stepper") ? b : s && s.querySelector(`[data-vstep]:not([disabled])`) || b)?.focus({ preventScroll: true }); }
+}
+function vOpen(n, i) {
+  VS = { n, i, open: true }; vErr = false;
+  const h = "#art-" + n + (i ? "@" + vToken(n, i) : "");
+  if (location.hash !== h) { history.replaceState(history.state, "", h); lastKey = location.hash; route.at = i ? vToken(n, i) : null; }
+  vDraw();
+  if (!vData(n)) vLoad(n).then(() => { if (route.name === "art" && route.id === n) vDraw(); }).catch(() => { vErr = true; if (route.name === "art" && route.id === n) vDraw(); });
+}
+// on each article page: open the version a link names (#art-334@1980), or keep what the reader had open
+function vInit(r) {
+  if (!VF[r.id] || !$("#vbox")) { if (VS && VS.n !== r.id) VS = null; vBarSync(); return; }
+  if (r.at) { const i = vAt(r.id, r.at); if (i >= 0) { vOpen(r.id, i); return; } }
+  if (VS && VS.n !== r.id) VS = null;
+  if (VS) vOpen(r.id, VS.i); else vDraw();
+}
+const vHeadH = () => { const b = $("header.bar"); return b ? Math.max(0, b.getBoundingClientRect().bottom) : 0; };
+function vScrollTo() { const b = $("#vbox"); if (b) window.scrollTo(0, b.getBoundingClientRect().top + scrollY - vHeadH() - 12); }
+// the slim bar that stays in view while an earlier version scrolls past
+let vBar = null, vRaf = 0;
+function vBarSync() {
+  const n = route.id, on = route.name === "art" && VS && VS.n === n && VS.open && VS.i && vData(n);
+  const card = on && $("#vbox .vcard"), vt = $("#vtext");
+  const H = vHeadH(), show = !!(card && vt && !vt.hidden && card.getBoundingClientRect().bottom < H && vt.getBoundingClientRect().bottom > H + 80);
+  if (!show) { if (vBar) vBar.hidden = true; return; }
+  if (!vBar) { vBar = document.createElement("div"); vBar.className = "vbar"; vBar.setAttribute("role", "region"); vBar.setAttribute("aria-label", "Version shown"); document.body.appendChild(vBar); }
+  const pos = vSpan(n), x = vPct(pos(vFrom(n, VS.i)));
+  const key = n + "|" + VS.i;
+  if (vBar.dataset.k !== key) {
+    vBar.dataset.k = key;
+    vBar.innerHTML = `<span class="lab">Not today's text</span><button class="trk" type="button" data-vtop aria-label="Shown: ${esc(vLabel(n, VS.i))}. Choose another version"><span class="ln"></span><span class="fl" style="width:${x}"></span>${VF[n].map((d, j) => `<span class="tk" style="left:${vPct(pos(vFrom(n, j)))}"></span>`).join("")}<span class="hd" style="left:${x}">${vFrom(n, VS.i).slice(0, 4)}</span></button><button class="now" type="button" data-vnow>${vOmitted(n) ? "Now" : "Today"}</button>`;
+  }
+  const col = $("#vbox").getBoundingClientRect();   // over the text column, not the middle of the window
+  vBar.style.top = H + 8 + "px"; vBar.style.left = Math.max(12, col.left) + "px"; vBar.style.width = Math.min(col.width, innerWidth - 24) + "px";
+  vBar.hidden = false;
+}
+addEventListener("scroll", () => { if (!vRaf) vRaf = requestAnimationFrame(() => { vRaf = 0; vBarSync(); }); }, { passive: true });
+let vRz = 0;
+addEventListener("resize", () => { clearTimeout(vRz); vRz = setTimeout(() => { if (route.name === "art" && $("#vbox .vtrk")) vFit(); vBarSync(); }, 120); });
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-vopen],[data-vi],[data-vnow],[data-vclose],[data-vstep],[data-vhist],[data-vtop]");
+  if (!t || route.name !== "art") return;
+  const n = route.id;
+  if (t.hasAttribute("data-vopen")) vOpen(n, VS && VS.n === n && VS.i ? VS.i : Math.min(1, VF[n].length - 1));
+  else if (t.hasAttribute("data-vi")) vSet(+t.dataset.vi, true);
+  else if (t.hasAttribute("data-vstep")) { const i = Math.max(0, Math.min(VF[n].length - 1, VS.i + +t.dataset.vstep)); vSet(i, true); }
+  else if (t.hasAttribute("data-vnow")) { const inBar = !!t.closest(".vbar"); vSet(0); if (inBar) vScrollTo(); }
+  else if (t.hasAttribute("data-vclose")) { vSet(0); VS = null; vDraw(); const b = $("#vbox [data-vopen]"); if (b) b.focus({ preventScroll: true }); }
+  else if (t.hasAttribute("data-vhist")) { const h = $("#hh"); if (h) h.scrollIntoView({ block: "start" }); }
+  else if (t.hasAttribute("data-vtop")) vScrollTo();
+});
+document.addEventListener("keydown", e => {
+  const st = e.target.closest && e.target.closest("#vbox .vtrk .st, #vbox .vstep"); if (!st || route.name !== "art" || !VS) return;
+  const d = { ArrowLeft: 1, ArrowRight: -1, Home: VF[route.id].length, End: -VF[route.id].length }[e.key]; if (d == null) return;
+  e.preventDefault(); vSet(Math.max(0, Math.min(VF[route.id].length - 1, VS.i + d)), true);
+});
 
 /* ================= charts ================= */
 let amdView = "year";
@@ -1659,6 +1829,7 @@ function vAbout() {
         <li><b>Themes</b>, which group related provisions by subject. The grouping is ours.</li>
         <li><b>Connections</b> between articles, found by reading where one article's text names another.</li>
         <li><b>History</b> on each article, built from its official notes: which Act changed what, when, and the earlier wording where the note gives it. The official edition usually keeps a note only for the latest change, so where an earlier change has no note we took it from the Amendment Act itself, and the timeline names the Act's section and links to our copy of it. The full notes are always one tap away. We don't yet show the whole 1950 text side by side, because we haven't found an official copy of it that can be read reliably by machine. We will add it if one becomes available.</li>
+        <li><b>The text as it stood</b>: on each article that has changed, “See how this text changed” shows every earlier version, with the words that differ from today's text marked. We rebuilt each one ourselves by undoing the recorded changes on today's text, newest first, using the wording the official notes and the Amendment Acts give. We then checked the result word by word against the text as adopted (the Lok Sabha Secretariat's 2008 print of it, with its few misprints corrected against the Gazette of India of 26 November 1949) and each change against the words of its Act. Words that no amendment changed are shown as today's official edition prints them. Where the notes and Acts we hold do not give all the wording for a period, that version is marked as not available. These earlier versions are not an official text.</li>
         <li><b>The glossary</b> quotes the Constitution's own definitions. Only the grouping and links are ours.</li>
         <li><b>Facts and charts</b>, counted directly from the official text.</li>
         <li><b>The next amendment</b>, our estimate of when the Constitution may next be amended and on what, from the Bills in Parliament, the Constitution's own deadlines and the record of past amendments. <a href="#next-amendment">See the forecast and its method</a>.</li>
@@ -1805,12 +1976,15 @@ function after(r, keepY, changed) {
   if (r.name === "home") { lazyChart(); (window.requestIdleCallback || (f => setTimeout(f, 200)))(() => { if (route.name === "home") startHeroQuilt(); }, { timeout: 1200 }); } else if (heroQuilt) { heroQuilt.stop(); heroQuilt = null; }
   applyFs();
   updateSavedDot();
+  if (changed && r.name === "art" && r.at) vWant = location.hash;   // a link to an earlier version opens it in view once the text is drawn
+  if (r.name === "art" && (artText(r.id) || !needsText())) vInit(r); else vBarSync();
   fitSide();
   const side = $("#side .sl[aria-current='page']");
   if (side) { const sd = $("#side"); sd.scrollTop = side.offsetTop - sd.clientHeight / 2; }
   if (wantY != null && (TEXT || textErr || !needsText() || (r.name === "art" && artText(r.id)))) { window.scrollTo(0, wantY); wantY = null; return; }
   if (wantY != null) { window.scrollTo(0, 0); return; }
   if (r.name === "art" && r.c && artText(r.id) && $(`#text p[data-c="${r.c}"]`)) { selectClause(r.c, true); return; }
+  if (r.name === "art" && r.at && (changed || vWant === location.hash) && $("#vbox")) { vWant = null; vScrollTo(); return; }
   // a link to one basic feature (#basic-structure-jr) opens and scrolls to it once its row exists, even if the text arrives later
   if (r.name === "bs" && r.f && bsJumped !== location.hash) { const e = document.getElementById(r.f === "method" ? "bs-method-s" : r.f === "struck" ? "bs-settled" : "f-" + r.f); if (e) { bsJumped = location.hash; if (e.tagName === "DETAILS") e.open = true; e.scrollIntoView({ block: "start" }); return; } }
   if (keepY != null && !changed) { window.scrollTo(0, keepY); return; }
@@ -2164,7 +2338,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target.id === "sfilter") { const first = $$("#side .sl").find(a => !a.hidden); if (first) location.hash = first.getAttribute("href"); }
   if (typing || dlgOpen() || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "?") { toggleKeys(); return; }
-  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+  if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !e.defaultPrevented) {
     const fw = e.key === "ArrowRight";
     if (route.name === "art") { const n = ORDER[ART.get(route.id).i + (fw ? 1 : -1)]; location.hash = n ? "#art-" + n : fw ? "#sch-FIRST" : "#preamble"; }
     else if (route.name === "pre" && fw) location.hash = "#art-1";

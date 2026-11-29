@@ -7,7 +7,7 @@ added where they rank, finished items move to **Done** with the date, and anythi
 Size: **S** (an hour or two), **M** (a day or so), **L** (several days). Items marked **needs mockups** change a
 page, a feature or navigation, so they get phone and desktop screenshots and the owner's yes before going live.
 
-Last updated: 28 November 2026.
+Last updated: 29 November 2026.
 
 ## Next up
 
@@ -33,7 +33,7 @@ Last updated: 28 November 2026.
 | # | Item | Type | Size | Notes |
 |---|---|---|---|---|
 | 8 | **Learning mode for students**: short question cards per Part or theme, built from the summaries | Feature | M, **needs mockups** | Brings students back |
-| 9 | **"What this article looked like before"**: the text as it stood on any date, from the 1950 text plus every recorded change (official notes, `hist_chain.json`, `hist_acts.json`) | Feature | L, **needs mockups** | The Lok Sabha compilation (`src/source/acts/compilation_LS2008.pdf`, Annexure E, PDF pages 899 onwards) prints the Constitution as adopted as clean digital text, a second source beside the 1949 Gazette scan. The histories now record every change, so this is mostly assembly and display work |
+| 9 | **"What this article looked like before"** (the text as it stood): **built 29 November 2026, waiting for the owner's yes before it goes live**. 194 articles show earlier versions (553 in all), including 33 omitted articles. Still to do: 168, 239A, 240's provisos after 1972 and 371A need the State Acts and the Removal of Difficulties Order the owner is supplying; 217 and 268A wait on the owner's decision; 370 is left out | Feature | L, **needs mockups** (approved design D3 with the D2 bar) | Mockups approved 28 November 2026. Two independent reviews of 40 sampled versions found 28 differences: the wording and structure errors are fixed, and punctuation in passages no amendment changed follows today's edition by design (the 1949 Gazette sometimes has a comma where the edition has a semicolon). Open question: the art. 19 note dates the 97th Amendment's s. 2 to 8 February 2012, while the notes on its ss. 3 and 4 give 15 February 2012; a commencement notification would settle it |
 | 10 | **Laws made under an article** (Article 3 to the State Reorganisation Acts, 21A to the Right to Education Act), linking the Legislative Department's copies | Feature | M, **needs mockups** | Courrt can help find them; never link to Courrt |
 | 11 | **Offline reading**: installable, readable without a connection | Feature | M | Helps readers with patchy data; parked earlier, no cost concerns found |
 | 12 | **Shorter pause when large pages open on slow phones** (basic structure, articles with the Contents sidebar): build below-the-fold parts after the first paint | Improvement | M | The fade-in itself is smooth; the pause is up to a few hundred ms on slow phones. Needs care with scroll positions and in-page links |

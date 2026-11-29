@@ -6,6 +6,11 @@ js = subprocess.run(["terser", "tpl/app.js", "-c", "-m", "--ecma", "2020"], capt
 import hashlib
 assert js.count("__TEXTV__") == 2  # text.json and the per-Part files are versioned together
 js = js.replace("__TEXTV__", hashlib.sha1(open("site/text.json", "rb").read()).hexdigest()[:10])
+# the earlier-versions files (site/v/) get their own fingerprint
+_vh = hashlib.sha1()
+for f in sorted(os.listdir("site/v")): _vh.update(f.encode() + open("site/v/" + f, "rb").read())
+assert js.count("__VERV__") == 1
+js = js.replace("__VERV__", _vh.hexdigest()[:10])
 core = open("site/core.json").read().replace("</", "<\\/")
 # when the site's content last changed: shown in the footer and on the About page. Change it by hand whenever readers
 # would see something new (text, notes, summaries, analysis, features), not for purely technical rebuilds.
@@ -34,6 +39,11 @@ os.makedirs(os.path.join(root, "t"), exist_ok=True)
 for f in os.listdir(os.path.join(root, "t")):
     if not os.path.exists(os.path.join("site/t", f)): os.remove(os.path.join(root, "t", f))
 for f in os.listdir("site/t"): shutil.copy(os.path.join("site/t", f), os.path.join(root, "t", f))
+# the earlier versions of each article, one file per Part, mirrored the same way
+os.makedirs(os.path.join(root, "v"), exist_ok=True)
+for f in os.listdir(os.path.join(root, "v")):
+    if not os.path.exists(os.path.join("site/v", f)): os.remove(os.path.join(root, "v", f))
+for f in os.listdir("site/v"): shutil.copy(os.path.join("site/v", f), os.path.join(root, "v", f))
 # favicons and share image, made by make_icons.js
 for f in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "og.png"):
     if os.path.exists("site/" + f): shutil.copy("site/" + f, os.path.join(root, f))

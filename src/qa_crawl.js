@@ -8,7 +8,7 @@ const FEAT = new Set(Object.keys(text.bs.feat).concat(['method']));
 function valid(h) {
   const x = decodeURIComponent(h.slice(1)); let m;
   if (['', 'contents', 'schedules', 'themes', 'amendments', 'glossary', 'saved', 'about', 'preamble', 'basic-structure', 'next-amendment'].includes(x)) return true;
-  if ((m = x.match(/^art-([^.]+)(?:\.(.+))?$/))) return ARTS.has(norm(m[1]));
+  if ((m = x.match(/^art-([^.@]+)(?:\.([^@]+))?(?:@(\d{4}(?:-\d\d-\d\d)?))?$/))) return ARTS.has(norm(m[1])) && (!m[3] || !!(core.vf || {})[m[1]]);
   if ((m = x.match(/^sch-([A-Z]+)(?:-b(\d+))?$/))) { const s = text.s[m[1]]; return !!s && (!m[2] || +m[2] < s.b.length); }
   if ((m = x.match(/^part-(.+)$/))) return core.parts.some(p => p.n === m[1]);
   if ((m = x.match(/^theme-(.+)$/))) return core.themes.some(t => t.id === m[1]);
@@ -24,6 +24,8 @@ function valid(h) {
   core.sch.forEach(s => routes.push('#sch-' + s.k));
   core.themes.forEach(t => routes.push('#theme-' + t.id));
   [1, 7, 42, 44, 99, 106].forEach(n => routes.push('#amend-' + n));
+  // each article's oldest version, opened from its link (the text as it stood)
+  Object.entries(core.vf || {}).forEach(([n, f]) => routes.push('#art-' + n + '@' + f[f.length - 1].slice(0, 4)));
   const b = await chromium.launch();
   const envs = [['desktop', { viewport: { width: 1366, height: 860 } }], ['iphone', devices['iPhone 13']], ['android', devices['Pixel 7']], ['small', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }], ['tablet', devices['iPad (gen 7)']]];
   const report = {};
@@ -37,7 +39,7 @@ function valid(h) {
     const over = [], bad = [], hrefs = new Set();
     const list = routes;
     for (const r of list) {
-      await p.evaluate(h => { location.hash = h || '#'; }, r); await p.waitForTimeout(25);
+      await p.evaluate(h => { location.hash = h || '#'; }, r); await p.waitForTimeout(r.includes('@') ? 120 : 25);
       const res = await p.evaluate(() => {
         const v = document.querySelector('#view');
         const txt = v.innerText;
