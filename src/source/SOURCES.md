@@ -126,6 +126,13 @@ Everything the site's text and history rest on, saved here so it does not depend
 
 Text layers: Acts 99 to 104 and 106 are born-digital; most others carry OCR that needs checking against the page image; Acts 1, 9, 15 to 20, 22, 27 to 29 and 88 to 98 are images only.
 
+## Other Acts and Orders that changed the Constitution
+
+Supplied by the owner on 29 November 2026. `acts/other/*.txt` are their text layers.
+
+- `acts/other/State_of_Mizoram_Act_1986.pdf` (34 of 1986), `acts/other/State_of_Arunachal_Pradesh_Act_1986.pdf` (69 of 1986), `acts/other/Goa_Daman_and_Diu_Reorganisation_Act_1987.pdf` (18 of 1987), `acts/other/Andhra_State_Act_1953.pdf` (30 of 1953), `acts/other/States_Reorganisation_Act_1956.pdf` (37 of 1956): the Legislative Department's current consolidated texts (India Code). The sections that amended the Constitution were repealed by the Repealing and Amending Act, 2001, so these copies print only each section's heading (Mizoram s. 39, Arunachal Pradesh s. 42) or "[Repealed]" (Goa ss. 63 to 65), not the words they put in. The Andhra State Act and the States Reorganisation Act changed none of the articles the history still lacks.
+- `acts/other/CO67_Removal_of_Difficulties_Order_X.png`: the Constitution (Removal of Difficulties) Order No. X (C.O. 67), from the Legislative Department's compilation of Orders issued under the Constitution, Part 1A, as the owner's page image. Published with Ministry of Law notification G.S.R. 1846, 29 November 1963, Gazette of India Extraordinary, 1963, Part II, Section 3(i), page 833. In force 1 December 1963: article 371A "shall have effect as if" a proviso were added to clause (2)(e)(i); the printed text does not change. The whole compilation (https://upload.wikimedia.org/wikipedia/commons/4/4d/Orders_issued_under_the_Constitution_of_India_Part_1A.pdf) refuses automated downloads.
+
 ## Judgments
 
 - `judgments/Special_Reference_1_of_2025_opinion_2025-11-20.pdf`: *In re Assent, Withholding or Reservation of Bills* (Special Reference No. 1 of 2025), opinion of 20 November 2025, 2025 INSC 1333, from https://api.sci.gov.in/supremecourt/2025/39157/39157_2025_1_1501_66169_Judgement_20-Nov-2025.pdf .
@@ -133,6 +140,8 @@ Text layers: Acts 99 to 104 and 106 are born-digital; most others carry OCR that
 - Other judgments are linked from `data/bs_settled.json`; their official S.C.R. PDFs are mirrored at https://indian-supreme-court-judgments.s3.amazonaws.com (`/data/pdf/year=YYYY/english/FILE`).
 
 ## Not found (28 November 2026)
+
+- The State of Mizoram Act, 1986, the State of Arunachal Pradesh Act, 1986 and the Goa, Daman and Diu Reorganisation Act, 1987 as enacted (Gazette of India), with the words their now-repealed sections put into articles 239A and 240. Also the State of Himachal Pradesh Act, 1970, the North-Eastern Areas (Reorganisation) Act, 1971 (both changed article 239A), the Andhra Pradesh Legislative Council Act, 1957 and the Madras State (Alteration of Name) Act, 1968 (article 168), and the change of "the United Provinces" to "Uttar Pradesh" in article 168 (29 November 2026).
 
 - The Hindi half of the 10 September 2026 diglot edition: only on legislative.gov.in, which refuses automated downloads.
 - Individual official copies of Acts 21, 35, 36, 37, 42, 70, 77, 85, 86 and 87 (all are in the Lok Sabha compilation).

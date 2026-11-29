@@ -1548,7 +1548,7 @@ function toggleKeys(force) {
 }
 
 /* ================= history from the official footnotes ================= */
-const VERB = { ins: "Added", add: "Added", subs: "Replaced", omit: "Removed", renum: "Renumbered", undo: "Cancelled", pend: "Not yet in force", inv: "Declared invalid", other: "Changed" };
+const VERB = { ins: "Added", add: "Added", subs: "Replaced", omit: "Removed", renum: "Renumbered", undo: "Cancelled", pend: "Not yet in force", inv: "Declared invalid", other: "See the note" };
 /* the part of a clause that begins "Provided that" (lawyers call it a proviso) */
 const PROV = "the \u201cProvided that\u201d part of ";
 // links to our saved official sources (src/source) go to GitHub Pages, so they also work in the artifact
@@ -1584,30 +1584,33 @@ function timelineHTML(f, sc, fh, hn, kind, fa, n) {
     }
   }));
   (fa || []).forEach(x => {
-    const [a, v, o, d, r, , pend, fix, w, nw, , sec, pdf] = x, amd = AMD_BY.get(a);
+    const [a, v, o, d, r, , pend, fix, w, nw, , sec, pdf, chip] = x, amd = AMD_BY.get(a);
     const yr = d ? d.slice(0, 4) : String(amd ? amd.y : ""), sort = d || (yr + "-12-31");
     const when = pend === 2 ? "Never brought into force" : d ? "In force from " + fmtDate(d) : r ? "With retrospective effect" : yr;
     const key = a + "|" + when;
     if (!ev.has(key)) ev.set(key, { sort, yr, when, act: a, items: [] });
     const isHead = kind === "art" && !w && (v === "ins" || v === "add");
     if (isHead) added = key;
-    ev.get(key).items.push({ v: isHead ? "art" : v, o, fix, w, nw, act: a, sec, pdf });
+    ev.get(key).items.push({ v: isHead ? "art" : v, o, fix, w, nw, act: a, sec, pdf, chip });
   });
   const list = [...ev.values()].sort((a, b) => a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0);
   const item = it => {
     const lab = it.v === "art" ? (kind === "art" ? "This article was added" : "Added") : VERB[it.v] || "Changed";
     const old = (it.o && it.nw ? `<span class="old">“${esc(it.o)}” became “${esc(it.nw)}”</span>` : it.o ? `<span class="old">${it.v === "omit" ? "Removed wording" : "Earlier wording"}: “${esc(it.o)}”</span>` : it.nw ? `<span class="old">New wording: “${esc(it.nw)}”</span>` : "") + (it.fix ? `<span class="old">${esc(it.fix)}</span>` : "");
-    const src = it.sec ? `<a class="actsrc" href="${SITE_URL}${esc(it.pdf)}" target="_blank" rel="noopener" aria-label="Section ${esc(it.sec)} of the ${nth(it.act)} Amendment Act (official copy, opens a PDF)">s.\u00a0${esc(it.sec)} of the Act</a>` : `<button class="fn" type="button" data-fn="${it.k}" aria-label="Official note ${it.k}" aria-expanded="false">${it.k}</button>`;
-    return `<li><span class="vb v-${it.v}">${lab}</span>${it.v === "art" ? "" : it.w ? `<span class="whr">${esc(it.w)}</span>` : where(it.k, it.early)}${src}${old}</li>`;
+    const src = it.sec ? `<a class="actsrc" href="${SITE_URL}${esc(it.pdf)}" target="_blank" rel="noopener" aria-label="${typeof it.act === "number" ? `Section ${esc(it.sec)} of the ${nth(it.act)} Amendment Act` : `${esc(it.chip)}: ${esc(it.act)}`} (official copy, opens a PDF)">${it.chip ? esc(it.chip) : `s.\u00a0${esc(it.sec)} of the Act`}</a>` : `<button class="fn" type="button" data-fn="${it.k}" aria-label="Official note ${it.k}" aria-expanded="false">${it.k}</button>`;
+    // a note that records no change of words (239A: "made applicable to" Jammu and Kashmir) names no place
+    return `<li><span class="vb v-${it.v}">${lab}</span>${it.v === "art" || it.v === "other" ? "" : it.w ? `<span class="whr">${esc(it.w)}</span>` : where(it.k, it.early)}${src}${old}</li>`;
   };
   // "Show the text after this change": the version that starts on the change's date (one link per date)
   const vf = kind === "art" && n && VF[n], vSeen = new Set();
   const vlink = d => { if (!vf || !d || vSeen.has(d)) return ""; const i = vf.indexOf(d); if (i < 1) return ""; vSeen.add(d); return `<a class="vlink" href="#art-${n}@${vToken(n, i)}">Show the text after this change</a>`; };
   const v0 = vf && vf[vf.length - 1] === "1950-01-26" ? `<a class="vlink" href="#art-${n}@${vToken(n, vf.length - 1)}">Show the text as adopted</a>` : "";
   const root = added ? "" : `<li class="ev root"><span class="yr">1949</span><div><div class="eh"><b>In the Constitution as adopted</b><span>26 November 1949</span></div>${v0}</div></li>`;
-  const nActs = new Set((fa || []).map(x => x[0])).size;
-  const fromActs = nActs === 1 ? "one Amendment Act" : nActs + " Amendment Acts";
-  return `<section class="block" aria-labelledby="hh"><h2 id="hh">History <small>Built from ${f.length ? `the ${f.length} official note${f.length > 1 ? "s" : ""}${nActs ? " and " + fromActs : ""}` : fromActs}</small></h2>
+  const nActs = new Set((fa || []).map(x => x[0]).filter(a => typeof a === "number")).size;
+  // other Acts that changed the article (a step can name two, "State of Mizoram Act, 1986 and State of ... Act, 1986")
+  const nOther = new Set((fa || []).filter(x => typeof x[0] !== "number").flatMap(x => String(x[0]).split(/ and (?=[A-Z])/))).size;
+  const fromActs = [nActs ? (nActs === 1 ? "one Amendment Act" : nActs + " Amendment Acts") : "", nOther ? (nOther === 1 ? "one other Act" : nOther + " other Acts") : ""].filter(Boolean).join(" and ");
+  return `<section class="block" aria-labelledby="hh"><h2 id="hh">History <small>Built from ${f.length ? `the ${f.length} official note${f.length > 1 ? "s" : ""}${fromActs ? (fromActs.includes(" and ") ? ", " : " and ") + fromActs : ""}` : fromActs}</small></h2>
     <ol class="tline">${root}${list.map(e => `<li class="ev${e.court ? " court" : ""}"><span class="yr">${e.yr || "·"}</span><div><div class="eh"><b>${e.court ? "Declared invalid by the Supreme Court" : actLabel(e.act)}</b><span>${e.court ? "" : esc(e.when)}</span></div><ul>${e.items.map(item).join("")}</ul>${e.court ? "" : vlink(e.sort)}</div></li>`).join("")}</ol>
     ${other.length ? `<p class="tl-other">Other official notes: ${other.map(k => `<button class="fn" type="button" data-fn="${k}" aria-label="Official note ${k}" aria-expanded="false">${k}</button>`).join(" ")}</p>` : ""}
     ${f.length ? `<details class="allnotes"><summary>All official notes, word for word</summary>${histHTML(f, sc).replace(/^<section[^>]*><h2[^>]*>.*?<\/h2>/, "").replace(/<\/section>$/, "")}</details>` : ""}
@@ -1672,6 +1675,7 @@ const vRange = (n, i) => `${vLongDate(vFrom(n, i))}${VF[n][i - 1] ? " to " + vLo
 function vLabel(n, i) {
   const D = vData(n), v = D[i], L = VF[n].length;
   if (i === 0) return vOmitted(n) ? `Omitted, from ${vLongDate(VF[n][0])}` : `Today's text, in force from ${vLongDate(VF[n][0])}`;
+  if (v.nf) return `${vRange(n, i)}, as added by ${vActs(v.a)}, never in force`;
   const by = i === L - 1 && !v.a.length ? "as adopted" : i === L - 1 ? "as added by " + vActs(v.a) : "after " + vActs(v.a);
   return `${vRange(n, i)}, ${by}${v.p ? "" : " (not available)"}`;
 }
@@ -1681,8 +1685,12 @@ function vBanner(n) {
   const by = first && !v.a.length ? "as adopted" : first ? "as added by " + vActs(v.a) : "after " + vActs(v.a);
   const marked = v.p && !vOmitted(n) && v.p.some(p => p[1].some(r => r[1]));   // an omitted article has no text today to compare with
   const hist = $("#hh") ? ` <button class="lnk" type="button" data-vhist>What changed: History</button>` : "";
+  // an article whose text today still prints words the Supreme Court struck down (the box above the text explains)
+  const sd = CORE.struck && CORE.struck["a:" + n] ? " Today's text still prints words the Supreme Court struck down: see the note above the text." : "";
+  // an Amendment never brought into force: its words were printed, but never had effect
+  if (v.nf) return `<div class="ban" role="status"><div><b>The text ${esc(vActs(v.a))} added, printed from ${esc(vLongDate(v.f))} to ${esc(vLongDate(v.t))}.</b> It was never brought into force: no date was ever notified, and ${esc(vActs(D[i - 1].a))} removed it.<small>Rebuilt by us from the Amendment Act. Not an official text.${hist}</small></div></div>`;
   if (!v.p) return `<div class="ban na" role="status"><div><b>We could not rebuild the text from ${esc(vRange(n, i).replace(/^/, ""))}</b>, ${esc(by)}.<small>The official notes and the Amendment Acts we hold do not record all of its wording for this period.${hist}</small></div></div>`;
-  return `<div class="ban" role="status"><div><b>The text as it stood from ${esc(vRange(n, i))}</b>, ${esc(by)}.${marked ? " Words that differ from today's text are marked." : ""}<small>Rebuilt by us from the text as adopted and the Amendment Acts. Not an official text.${hist}</small></div></div>`;
+  return `<div class="ban" role="status"><div><b>The text as it stood from ${esc(vRange(n, i))}</b>, ${esc(by)}.${marked ? " Words that differ from today's text are marked." : ""}<small>Rebuilt by us from the text as adopted and the Amendment Acts. Not an official text.${sd}${hist}</small></div></div>`;
 }
 let vErr = false, vWant = null;
 // draw the line or the card, the banner and the text for the article on screen

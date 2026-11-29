@@ -269,7 +269,7 @@ _note_dates=collections.defaultdict(set)
 for _n,_x in TA.items():
     for _r in _x.get('fh',[]):
         for _rr in (_r if _r and isinstance(_r[0],list) else [_r]):
-            if isinstance(_rr[0],int) and _rr[3]: _note_dates[_rr[0]].add(_rr[3])
+            if _rr[0] and _rr[3]: _note_dates[_rr[0]].add(_rr[3])   # an Amendment's number, or another Act's name
 # status lines of omitted articles and Part or Chapter heading notes are official notes too
 from hist import RX_W
 def _dated(t):
@@ -304,6 +304,22 @@ def _in_order(q,t,gap=15):
         else: return True
     return False
 _HA=json.load(open('data/hist_acts.json'))
+def _other_step(st):
+    """a change made by Acts other than Amendment Acts (data/hist_acts.json 'other'). Their sections that amended the
+    Constitution were repealed in 2001, so today's copies (source/acts/other) print only each section's heading: q must be
+    those headings, the date an official note's, the words before the result of the article's earlier steps ('chain'), and
+    the words after those an official note on the article quotes"""
+    art=st['art']; assert art in TA, ('hist_acts other: no such article', art)
+    for f,q in st['heads']: assert _nz(q) in _nz(open('source/acts/other/'+f.replace('.pdf','.txt')).read()), ('hist_acts other: heading not in the Act', f, q)
+    assert st['d'] in _note_dates[st['dnote']], ('hist_acts other: no official note gives this date', st['dnote'], st['d'])
+    prev={x['act']:x for x in _HA['steps'] if x['art']==art and isinstance(x['act'],int)}
+    w=prev[st['chain'][0]]['o']
+    for a_ in st['chain']: assert prev[a_]['o'] in w, ('hist_acts other: chain', a_); w=w.replace(prev[a_]['o'],prev[a_]['nw'])
+    assert w==st['o'], ('hist_acts other: words before are not what the earlier steps left', w, st['o'])
+    assert any(_nz(st['nw']) in _nz(f) for f in TA[art]['f']), ('hist_acts other: words after not in an official note', st['nw'])
+    x=st['x']; assert '—' not in x
+    TA[art].setdefault('fa',[]).append([st['name'],st['v'],st['o'],st['d'],0,'',0,x,st.get('w',''),st['nw'],0,st['sec'],'src/source/acts/other/'+st['heads'][0][0],st['chip']])
+for st in _HA.get('other',[]): _other_step(st)
 for st in _HA['steps']:
     art,k=st['art'],st['act']; assert art in TA, ('hist_acts: no such article', art)
     t=_act_text(k); q=_nz(st['q'])
@@ -357,7 +373,7 @@ for P in c['parts']:
     ids=[n for C in P['ch'] for S in C['s'] for n in S['a'] if n in VER]
     if not ids: continue
     # newest first; today's version carries no text (the page shows the official text itself)
-    out={n:[dict(f=x['from'],t=x['to'],a=x['acts'],**({'p':x['p']} if i and x['p'] is not None else {}),**({'w':x['why']} if i and x['p'] is None else {})) for i,x in enumerate(VER[n])] for n in ids}
+    out={n:[dict(f=x['from'],t=x['to'],a=x['acts'],**({'p':x['p']} if i and x['p'] is not None else {}),**({'w':x['why']} if i and x['p'] is None else {}),**({'nf':1} if x.get('nf') else {})) for i,x in enumerate(VER[n])] for n in ids}
     json.dump(dict(a=out),open(f"site/v/{P['n']}.json",'w'),ensure_ascii=False,separators=(',',':'))
 print('core',os.path.getsize('site/core.json'),'text',os.path.getsize('site/text.json'))
 for f in facts: print(f)

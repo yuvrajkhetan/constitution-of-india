@@ -1394,5 +1394,34 @@
   "36": 482,
   "37": 488,
   "42": 506
- }
+ },
+ "other": [
+  {
+   "art": "239A",
+   "name": "State of Mizoram Act, 1986 and State of Arunachal Pradesh Act, 1986",
+   "v": "subs",
+   "w": "in clause (1)",
+   "o": "Goa, Daman and Diu, Pondicherry, Mizoram and Arunachal Pradesh",
+   "nw": "Goa, Daman and Diu and Pondicherry",
+   "d": "1987-02-20",
+   "dnote": "State of Mizoram Act, 1986",
+   "chain": [
+    27,
+    37
+   ],
+   "heads": [
+    [
+     "State_of_Mizoram_Act_1986.pdf",
+     "39. [Amendment of Article 210, Article 239A, Article 240, Article 244, the Fifth Schedule and the Sixth Schedule to the Constitution]"
+    ],
+    [
+     "State_of_Arunachal_Pradesh_Act_1986.pdf",
+     "42. [Amendment of article 210, article 239A and article 240 of the Constitution]"
+    ]
+   ],
+   "sec": "39 and s. 42",
+   "chip": "s. 39 and s. 42 of the Acts",
+   "x": "Both Acts came into force on the same day. Their sections that amended the Constitution were repealed in 2001, so today's copies give only the headings. The words before are those the 27th and 37th Amendments put in; the words after are quoted in the official note on the Goa, Daman and Diu Reorganisation Act, 1987."
+  }
+ ]
 }
