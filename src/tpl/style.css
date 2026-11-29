@@ -1091,9 +1091,9 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:6px;backgr
 .ban.na{background:var(--fill-2)}
 .vpast .nhint,.vpast .chint{display:none}
 .vtext mark.chg{background:var(--saffron-tint);color:inherit;border-bottom:2px solid var(--saffron-fill);padding:0 1px;border-radius:2px}
-.vtext .addl{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;margin:0 2px;padding:0;border:1px solid var(--saffron-fill);border-radius:50%;vertical-align:-.15em;background:var(--saffron-tint);color:var(--saffron-ink,var(--label));font:700 .72em/1 var(--sys);cursor:pointer;position:relative}
-.vtext .addl::before{content:"+"}
-.vtext .addl[aria-expanded="true"]::before{content:"\2212"}
+.vtext .addl{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;margin:0 2px;padding:0;border:1px solid var(--saffron-fill);border-radius:50%;vertical-align:.1em;background:var(--saffron-tint);color:var(--saffron-ink,var(--label));font-size:.72em;box-sizing:border-box;cursor:pointer;position:relative}
+.vtext .addl svg{display:block;width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.vtext .addl[aria-expanded="true"] svg .v{display:none}
 .vtext .addl::after{content:"";position:absolute;inset:-10px}
 @media (hover:hover){.vtext .addl:hover{background:var(--saffron-fill);color:#000}}
 .vtext .addw{font:400 .78em/1.4 var(--sys);color:var(--label-2);background:var(--fill-2);border-radius:6px;padding:1px 6px;margin:0 2px}
