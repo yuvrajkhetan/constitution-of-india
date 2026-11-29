@@ -995,7 +995,7 @@ VERSION_FIX = [
     ('80', '1975-03-01', 'The Council of States', 'the Council of States', '35th Amendment, s. 3: "...Tenth Schedule, the Council of States"'),
 ]
 NOT_IN_FORCE = {'268A': (88, '2004-01-15')}
-LEAVE_OUT = {'370': 'changed in 2019 by Presidential orders declaring most of it inoperative, which a "text as it stood" view cannot show fairly'}
+LEAVE_OUT = {}   # (370 was left out until 30 November 2026: it is now shown with a note on the 2019 orders)
 def versions(n):
     CUR_ART[0] = n
     if n in LEAVE_OUT: return None, LEAVE_OUT[n]

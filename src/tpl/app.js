@@ -1651,9 +1651,11 @@ const vOmitted = n => n !== "Preamble" && !!(artText(n) && artText(n).st);
 function vActs(a) {
   const nums = a.filter(x => typeof x === "number"), oth = a.filter(x => typeof x !== "number"), out = [];
   if (nums.length) out.push(`the ${nums.map(nth).join(", ").replace(/, ([^,]*)$/, " and $1")} Amendment${nums.length > 1 ? "s" : ""}`);
-  oth.forEach(x => out.push("the " + x));
+  oth.forEach(x => out.push("the " + String(x).replace(/^C\.O\. (\d+)$/, "Constitution Order $1")));
   return out.join(" and ");
 }
+// Article 370: Presidential orders under clause (3) changed how it applied, not its printed words (In plain words)
+const V370 = `<p class="vnote"><span class="lb">In plain words</span> From 6 August 2019, a declaration of the President (Constitution Order 273) stopped every clause of this article operating except one, which applies the whole Constitution to Jammu and Kashmir. Such orders change how the article applies, not its printed words, so they are not versions here. The Supreme Court upheld the declaration in <a href="https://api.sci.gov.in/supremecourt/2019/29796/29796_2019_1_1501_49019_Judgement_11-Dec-2023.pdf" target="_blank" rel="noopener">In re Article 370 of the Constitution</a>, [2023] 16 S.C.R. 1, para 514.</p>`;
 const vLongDate = d => `${+d.slice(8, 10)} ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 // a version's words: changed words marked; run kind 2 is a caret where today's text has words added since
 const vRuns = (runs, plain) => runs.map(([t, c], k) => c === 2 ? (plain ? "" : `<button class="addl" type="button" data-addl="${esc(t)}" aria-expanded="false" aria-label="Words added here later"></button>`) : (k && !/^[.,;:)\]’”—]/.test(t) ? " " : "") + (c && !plain ? `<mark class="chg">${esc(t)}</mark>` : esc(t))).join("");
@@ -1678,7 +1680,7 @@ function vCard(n) {
   const top = `<div class="vtop"><span>${vOmitted(n) ? "The text before it was omitted" : "Earlier versions"}</span><button class="lnk" type="button" data-vclose>Close</button></div>`;
   if (!D) return `<div class="vcard">${top}<p class="vload">${vErr ? "The earlier versions didn't load. <button class=\"lnk\" type=\"button\" data-vopen>Try again</button>" : "Loading the earlier versions…"}</p></div>`;
   const dots = VF[n].map((d, j) => `<button type="button" class="vdot${j === i ? " sel" : ""}" data-vi="${j}" aria-label="${esc(vYear(n, j) + ": " + vLabel(n, j))}"${j === i ? ' aria-current="true"' : ""}><i></i></button>`).reverse().join("");
-  return `<div class="vcard">${top}<div class="vstep"><button type="button" class="vs-b" data-vstep="1" aria-label="Earlier version"${i === L - 1 ? " disabled" : ""}>‹</button><div class="vs-m" aria-live="polite"><div class="vs-y">${vYear(n, i)}</div><div class="vs-s">${esc(i ? vRange(n, i) : vLabel(n, 0))}</div></div><button type="button" class="vs-b" data-vstep="-1" aria-label="Later version"${i === 0 ? " disabled" : ""}>›</button></div><div class="vdots" role="group" aria-label="All versions, oldest first">${dots}</div></div>`;
+  return `<div class="vcard">${top}<div class="vstep"><button type="button" class="vs-b" data-vstep="1" aria-label="Earlier version"${i === L - 1 ? " disabled" : ""}>‹</button><div class="vs-m" aria-live="polite"><div class="vs-y">${vYear(n, i)}</div><div class="vs-s">${esc(i ? vRange(n, i) : vLabel(n, 0))}</div></div><button type="button" class="vs-b" data-vstep="-1" aria-label="Later version"${i === 0 ? " disabled" : ""}>›</button></div><div class="vdots" role="group" aria-label="All versions, oldest first">${dots}</div>${n === "370" ? V370 : ""}</div>`;
 }
 function vBanner(n) {
   const i = VS.i; if (!i) return "";
