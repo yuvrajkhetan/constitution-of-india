@@ -76,7 +76,11 @@ ACT_FIX = {
          ('shall until, the relevant figures, for the first', 'shall, until the relevant figures for the first', 'acts/042.pdf'),
          ('relevant figures of the first census', 'relevant figures for the first census', 'acts/042.pdf'),
          ('“103. (1) if any question arises', '“103. (1) If any question arises', 'acts/042.pdf'),
-         ('“192. (1) if any question arises', '“192. (1) If any question arises', 'acts/042.pdf')],
+         ('“192. (1) if any question arises', '“192. (1) If any question arises', 'acts/042.pdf'),
+         # the spot-check of 30 November 2026
+         ('determination of such question is necessary', 'determination of such questions is necessary', 'acts/042.pdf, page 7 (131A(2)(b))'),
+         ('invalid by the High Court unless —', 'invalid by the High Court unless—', 'acts/042.pdf, page 12 (228A)'),
+         ('Explanation—In computing', 'Explanation.—In computing', 'acts/042.pdf, page 13 (228A)')],
     89: [('annually and such other times', 'annually and at such other times', 'acts/089.pdf, page 2')],
 }
 

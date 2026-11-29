@@ -402,7 +402,9 @@ def rebuild(n):
     ev = events_of(x)
     for e in ev:      # words an official note leaves unquoted, given by the Act that last wrote them
         ow_ = OMIT_WORDS.get((n, e['k'])) if e['k'] else None
-        if isinstance(ow_, list) and e['row'][1] == 'omit' and not e['row'][2]:
+        if isinstance(ow_, list) and ow_ and isinstance(ow_[0], tuple) and e['row'][1] == 'omit':
+            e['row'][2] = ''; e['paras'] = ow_                      # a whole clause, paragraph by paragraph: (level, text)
+        elif isinstance(ow_, list) and e['row'][1] == 'omit' and not e['row'][2]:
             e['row'][2] = ''; e['each'] = ow_                       # one set of words for each mark, in order
         elif ow_ and e['row'][1] == 'omit' and (not e['row'][2] or ow_.rstrip(',;') == e['row'][2]):
             e['row'][2] = ow_
@@ -509,9 +511,15 @@ def rebuild(n):
             for h_, (parent, i) in enumerate(hits):
                 if e.get('each') and len(e['each']) == len(hits):
                     parent.kids[i] = Node(e['k'], 'br', words(e['each'][h_], e)); continue
+                if e.get('paras') and v == 'omit':
+                    new = words(e['paras'][0][1], e)
+                    for lv_, t_ in e['paras'][1:]: new += [Tok('P', lv_)] + words(t_, e)
+                    parent.kids[i] = Node(e['k'], 'br', new); continue
                 if v == 'renum' and o:
                     seq_ = flat(parent.kids[i])
                     fw = next((t for t in seq_ if t.k == 'w'), None)
+                    tg = re.search(r'became (?:clause|sub-clause|paragraph) (\(\w+\))', w or '')
+                    if tg and fw is not None and re.match(r'\(\w+\)', fw.t) and not fw.t.startswith(tg.group(1)): continue   # another clause under the same note (352's clause (5))
                     if fw is not None and re.match(r'\(\w+\)', fw.t) and len([t for t in seq_ if t.k == 'w']) > 1:
                         fw.t = re.sub(r'^\(\w+\)', o, fw.t)          # only the clause number changes back, in place
                         continue
@@ -977,6 +985,13 @@ def day_before(d):
 # entry (d), omitted in 2020, as the Goa, Daman and Diu Reorganisation Act, 1987, s. 63(e)(i) wrote it. The edition
 # prints the whole entry's place in the bracket ("[(d) **** ;]"), so the whole entry comes back
 OMIT_WORDS = {('240', 4): '(d) Daman and Diu;',
+              # 352's clause (5), which the 38th Amendment, s. 5, inserted with clause (4) and the 44th omitted (note 5
+              # says only "cl. (5) omitted"): the 38th Amendment's words (source/acts/038.pdf, page 2), paragraph by paragraph
+              ('352', 5): [(0, '(5) Notwithstanding anything in this Constitution,—'),
+                           (1, '(a) the satisfaction of the President mentioned in clause (1) and clause (3) shall be final and conclusive and shall not be questioned in any court on any ground;'),
+                           (1, '(b) subject to the provisions of clause (2), neither the Supreme Court nor any other court shall have jurisdiction to entertain any question, on any ground, regarding the validity of—'),
+                           (2, '(i) a declaration made by Proclamation by the President to the effect stated in clause (1); or'),
+                           (2, '(ii) the continued operation of such Proclamation.')],
               # 217's note 5 marks two places: the word "or" after sub-clause (b), and sub-clause (c) (42nd Amendment, s. 36)
               ('217', 5): ['or', '(c) is, in the opinion of the President, a distinguished jurist.'],
               # 168's note 3 quotes "Bombay" without the comma that followed it in the list (the 1950 text: "Bihar,
@@ -1060,6 +1075,11 @@ VERSION_FIX = [
     ('31A', '1956-11-01', 'similar grant; and in the States of', 'similar grant and in the States of', 'acts/004.pdf, page 2'),
     # the 30th Amendment prints "certifies—"; the edition's note quotes "certifies.—"
     ('133', '1973-02-27', 'the High Court certifies.—', 'the High Court certifies—', 'acts/030.pdf, page 1'),
+    # the spot-check of 30 November 2026: punctuation and capitals the Acts print, which the official notes quote without
+    ('31', '1972-04-20', 'shall affect any such law as is referred to in clause (2)', 'shall affect any such law as is referred to in clause (2).', 'acts/025.pdf, Gazette page 80'),
+    ('31C', '1972-04-20', 'or article 31', 'or article 31;', 'acts/025.pdf, page 2, s. 3'),
+    ('31C', '1977-01-03', 'or article 31', 'or article 31;', 'acts/025.pdf, page 2, s. 3'),
+    ('145', '1977-02-01', 'The minimum number of Judges who are to sit for the purpose of deciding', 'the minimum number of Judges who are to sit for the purpose of deciding', 'acts/042.pdf, page 8, s. 26(c)'),
 ]
 NOT_IN_FORCE = {'268A': (88, '2004-01-15')}
 LEAVE_OUT = {}   # (370 was left out until 30 November 2026: it is now shown with a note on the 2019 orders)
