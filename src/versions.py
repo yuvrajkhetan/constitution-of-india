@@ -1055,6 +1055,11 @@ VERSION_FIX = [
     ('356', '1950-01-26', 'or Rajpramukh, as the case may be', 'or Rajpramukh, as the case may be,', 'Gazette of 26 November 1949, page 175'),
     ('324', '1950-01-26', 'including the appointment of election tribunals', ', including the appointment of election tribunals', 'Gazette of 26 November 1949, page 159'),
     ('324', '1956-11-01', 'including the appointment of election tribunals', ', including the appointment of election tribunals', 'Gazette of 26 November 1949, page 159'),
+    # the 4th Amendment, s. 3(b)(i), put the janmam words "after the word 'grant'", before the semicolon then ending (a)
+    ('31A', '1955-04-27', 'similar grant; and in the States of', 'similar grant and in the States of', 'acts/004.pdf, page 2'),
+    ('31A', '1956-11-01', 'similar grant; and in the States of', 'similar grant and in the States of', 'acts/004.pdf, page 2'),
+    # the 30th Amendment prints "certifies—"; the edition's note quotes "certifies.—"
+    ('133', '1973-02-27', 'the High Court certifies.—', 'the High Court certifies—', 'acts/030.pdf, page 1'),
 ]
 NOT_IN_FORCE = {'268A': (88, '2004-01-15')}
 LEAVE_OUT = {}   # (370 was left out until 30 November 2026: it is now shown with a note on the 2019 orders)
