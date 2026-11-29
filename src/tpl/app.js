@@ -1121,7 +1121,7 @@ function vAmend(r) {
   const list = AMD.filter(a => amdFilter === "all" || a.tags.includes(amdFilter) || String(Math.floor(a.y / 10) * 10) === amdFilter).slice().reverse();
   const NC = AMD.filter(a => a.nc).length;
   return `<section class="wrap col" style="--col:920px">
-    <div class="ph"><h1 class="lt">Amendments</h1><p class="sub">The official text records each change in a note under the provision it changed. Parliament has passed ${AMD.length} Constitution Amendment Acts. The official notes mention ${AMD.length - NC} of them. The other ${NC} made changes that were later replaced or ran out, so no official note mentions them; they are marked below with what happened and the official source used.</p></div>
+    <div class="ph"><h1 class="lt">Amendments</h1><p class="sub">The official text records each change in a note under the provision it changed. Parliament has passed ${AMD.length} Constitution Amendment Acts. The official notes mention ${AMD.length - NC} of them. The other ${NC} made changes that were later replaced or ran out, so no official note mentions them; they are marked below with what happened and the official source used. The line under each Act is in plain words: our summary of what it did, written from the Act itself, not the legal text.</p></div>
     ${nextTeaser()}
     <div class="seg2" role="group" aria-label="Chart view"><button type="button" data-amv="year" aria-pressed="${amdView === "year"}">By year</button><button type="button" data-amv="size" aria-pressed="${amdView === "size"}">By size</button></div>
     <div class="card chart" style="margin-bottom:18px">${amdChartNow(r.id)}</div>
