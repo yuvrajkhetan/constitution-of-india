@@ -7,6 +7,9 @@ The pages print side headings in a margin (usually the outer one). Words are kep
 Check: articles that no official note touches must come out word for word as today's official text (see check_1950)."""
 import json, re, subprocess, collections
 
+# a clause number starts a paragraph only after a sentence break, never inside a sentence ("under clause (2) which")
+SPLIT = r"""(?<=[.;:—-])\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] and)\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] or)\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|\s(?=Provided (?:that|further|also))|\s(?=Explanation)"""
+
 PDF = 'source/acts/compilation_LS2008.pdf'
 FIRST, LAST = 897, 1140
 WORD = re.compile(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">([^<]*)</word>')
@@ -63,7 +66,7 @@ def build(vocab):
             else:
                 text = (text + ' ' + t) if text else t
         # paragraphs: a new one starts at each clause label, proviso and Explanation
-        paras = re.split(r' (?=\((?:\d+[A-Z]?|[a-z]{1,4})\) (?!of\b|or\b|and\b|to\b|shall\b|in\b))| (?=Provided (?:that|further))| (?=Explanation)', text)
+        paras = re.split(SPLIT, text)
         out[n] = [re.sub(r'\) \((?=[ivx]+\))', ')(', re.sub(r' (?=[’,;:])| —', lambda m: m.group(0).strip(), s)).strip() for s in paras if s.strip()]
     return out, start
 

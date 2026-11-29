@@ -25,9 +25,13 @@ The check: with every change undone, the text must line up with the 1950 text. W
 Writes data/versions.json and prints the coverage. Run from src/."""
 import json, re, difflib, collections, datetime, os
 
+# a clause number starts a paragraph only after a sentence break, never inside a sentence ("under clause (2) which")
+SPLIT = r"""(?<=[.;:—-])\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] and)\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] or)\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|\s(?=Provided (?:that|further|also))|\s(?=Explanation)"""
+
 T = json.load(open('site/text.json'))['a']
 E1950 = json.load(open('data/text1950.json'))['a']
 AMD = {a['n']: a for a in json.load(open('site/core.json'))['amd']}
+TITLES = {a_[0]: a_[1] for a_ in json.load(open('site/core.json'))['arts']}
 START = '1950-01-26'
 
 
@@ -41,7 +45,8 @@ class Node:
     def __init__(s, k, kind, kids=None): s.k, s.kind, s.kids = k, kind, kids or []
 
 
-TOK = re.compile(r'\{(\d+)\}\[|\{(\d+)\}\s*(?:\([0-9A-Za-z]+\)\s*)?(?:\*\s*){3,}|\{(\d+)\}|\]|[^\s\]{}]+')
+TOK = re.compile(r'\{(\d+)\}\[|\{(\d+)\}\s*(?:\(([0-9A-Za-z]+)\)\s*)?(?:\*\s*){3,}|\{(\d+)\}|\]|[^\s\]{}]+')
+LABEL = {}        # unknown piece -> the clause or entry letter it stood under ("(d)"), when the edition shows it
 
 
 def parse(paras):
@@ -51,8 +56,9 @@ def parse(paras):
         for m in TOK.finditer(re.sub(r'<[^>]+>', '', s)):
             t = m.group(0)
             if m.group(1): n = Node(int(m.group(1)), 'br'); st[-1].kids.append(n); st.append(n)
-            elif m.group(2): st[-1].kids.append(Node(int(m.group(2)), 'om'))
-            elif m.group(3): pass
+            elif m.group(2):
+                nd = Node(int(m.group(2)), 'om'); nd.label = m.group(3); st[-1].kids.append(nd)
+            elif m.group(4): pass
             elif t == ']' and lit[len(st)]:
                 lit[len(st)] -= 1
                 last = next((x for x in reversed(st[-1].kids) if isinstance(x, Tok) and x.k == 'w'), None)
@@ -76,6 +82,52 @@ def nodes(node, k):
         if isinstance(x, Node):
             if x.k == k: yield node, i
             yield from nodes(x, k)
+
+
+def flat_at(node, target):
+    """the article's tokens, and the position where the node target sits among them"""
+    out, at = [], [None]
+    def go(nd):
+        for y in nd.kids:
+            if y is target: at[0] = len(out)
+            if isinstance(y, Node): go(y)
+            else: out.append(y)
+    go(node)
+    return out, (at[0] - 1 if at[0] else at[0])
+
+
+def clause_before(seq, pos):
+    """the number of the clause a position sits in (the nearest paragraph before it that starts with a number)"""
+    if pos is None: return None
+    for j in range(pos, -1, -1):
+        if seq[j].k == 'P' and j + 1 < len(seq) and seq[j + 1].k == 'w':
+            m = re.match(r'\((\d+[A-Z]?)\)', seq[j + 1].t)
+            if m: return m.group(1)
+    return None
+
+
+def drop(node, pred):
+    """remove matching tokens wherever they sit, keeping the note markers around them"""
+    node.kids = [x for x in node.kids if not (isinstance(x, Tok) and pred(x))]
+    for x in node.kids:
+        if isinstance(x, Node): drop(x, pred)
+
+
+def splice(node, first, count, rep):
+    """replace count tokens starting at token first, in place, if they sit together in one node"""
+    for x in [node] + [y for y in walk(node)]:
+        ks = x.kids
+        for i, y in enumerate(ks):
+            if y is first:
+                if i + count <= len(ks) and all(isinstance(z, Tok) for z in ks[i:i + count]):
+                    x.kids = ks[:i] + rep + ks[i + count:]; return True
+                return False
+    return False
+
+
+def walk(node):
+    for x in node.kids:
+        if isinstance(x, Node): yield x; yield from walk(x)
 
 
 def depth_of(node, k, d=0):
@@ -147,9 +199,88 @@ def events_of(x):
     return ev
 
 
+ACTFILL = {}      # unknown piece -> the Act's own words that fill it (found while undoing the Act's change)
+FILL_DATE = {}    # unknown piece -> the date its filling text reflects
+def para_tokens(paras, src):
+    out = []
+    for p in paras:
+        lab = re.match(r'\((\d+[A-Z]?|[a-z]{1,2}|[ivx]+)\)', p)
+        lvl = 0 if not lab or re.fullmatch(r'\d+[A-Z]?', lab.group(1)) else (2 if re.fullmatch(r'[ivx]+', lab.group(1)) and lab.group(1) not in ('i', 'v', 'x') else 1)
+        out.append(Tok('P', lvl)); out += [Tok('w', w, src) for w in p.split()]
+    return out
+
+
+def split_paras(text):
+    return [x.strip() for x in re.split(SPLIT, text) if x.strip()]
+
+
+def act_passages(act, art):
+    """the passages the Act quotes for this article; a passage holding several articles is cut to this one"""
+    import actblocks
+    out = []
+    for b in actblocks.blocks(act, art):
+        t = b['text']
+        m = re.search(r'(?:^|[.:;]\s)' + re.escape(art.replace('-', '')) + r'\.\s', t)
+        if m and not t.startswith(art.replace('-', '') + '.'):
+            t = t[m.start():].lstrip('.:; ')
+        t = re.split(r'\s(?:An Act further to amend|B\s?E it enacted|Be it enacted)\b', t)[0]   # the next Act runs on
+        if re.match(re.escape(art.replace('-', '')) + r'\.\s', t):
+            t = re.sub(r'^\S+\.\s+(?:[^.]{3,140}?\.—\s*|[^.]{3,140}?[.—]+\s*(?=\())?', '', t)   # the number and any heading
+            nxt = re.search(r'\s\d{1,3}[A-Z]{0,3}\.\s(?=[A-Z][a-z]+[^.]{0,120}?[.—]+\s*\()', t)
+            if nxt: t = t[:nxt.start()]
+        out.append(re.sub(r'\b(\d+) (st|nd|rd|th)\b', r'\1\2', t.strip()))   # "11 th": a superscript in the print
+    return out
+
+
+def align_fill(content, base):
+    """line content (with unknown pieces) up against the Act's passage; every known word must match, bar two tiny
+    variants; returns {piece: tokens} or None"""
+    K = seq_norm(content); EW = seq_norm(base)
+    # each unknown piece is a marker that matches nothing, so the gap lines up exactly where the piece sits
+    kw, ph = [], {}
+    for w, t in K:
+        if w is None: ph[t] = len(kw); kw.append(f'\x00{len(kw)}')
+        else: kw.append(w)
+    ew = [w for w, _ in EW]
+    fill, small = {}, 0
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, kw, ew, autojunk=False).get_opcodes():
+        if op == 'equal': continue
+        here = [p for p, at in ph.items() if i1 <= at < i2]
+        known = sum(1 for i in range(i1, i2) if not kw[i].startswith('\x00'))
+        if here and known <= 2:
+            fill[here[0]] = (j1, j2)
+            for p in here[1:]: fill[p] = (j2, j2)       # side by side: they share the one gap
+            continue
+        if not here and max(i2 - i1, j2 - j1) <= 1 and small < 2: small += 1; continue
+        return None
+    if set(fill) != set(ph): return None
+    return {p: ([t for t in base[base.index(EW[j1][1]):base.index(EW[j2 - 1][1]) + 1]] if j2 > j1 else []) for p, (j1, j2) in fill.items()}
+
+
+def recover(content, e, art):
+    """the passage being undone was put in by the Act of event e: fill its unknown pieces from the Act's own words"""
+    if not any(t.k == '?' for t in content): return True
+    act = e['row'][0]
+    if not isinstance(act, int): return False
+    for t in act_passages(act, art):
+        f = align_fill(content, para_tokens(split_paras(t), '1950'))
+        if f is not None:
+            ACTFILL.update(f)
+            for p_ in f: FILL_DATE[p_] = e['date']      # the Act's text already holds every change up to its date
+            return True
+    return False
+
+
 def rebuild(n):
     x = T[n]; heads = set(x.get('h') or [])
-    root = parse(x.get('p', []))
+    ACTFILL.clear(); FILL_DATE.clear(); LABEL.clear()
+    paras = [list(p_) for p_ in x.get('p', [])]
+    heads = set(heads)
+    if paras and re.match(r'^[^()]{0,160}?\.—', re.sub(r'\{\d+\}', '', paras[0][1])):
+        cut = re.match(r'^[^()]{0,160}?\.—', paras[0][1])          # a heading printed at the start of the text (371)
+        heads |= {int(k) for k in re.findall(r'\{(\d+)\}', cut.group(0))}   # its notes are heading notes
+        paras[0][1] = paras[0][1][cut.end():]
+    root = parse(paras)
     if x.get('st') and not x.get('p'): root = Node(None, 'root')   # omitted article: nothing printed today
     if len(x.get('p', [])) == 1 and re.match(r'^Articles? [\dA-Z, ]+(and \d+ )?subs\.', x['p'][0][1]) and '(w.e.f.' in x['p'][0][1]:
         root = Node(None, 'root')                                    # only an editorial line: no wording today
@@ -159,7 +290,7 @@ def rebuild(n):
     ins = [e for e in ev if e['row'][1] in ('ins', 'add') and ((e['k'] in heads and e['step'] == 0 and e['k'] == 1) or (e['k'] is None and (not e['row'][8] or str(e['row'][8]).startswith('a new article'))))]
     first = min((e['date'] for e in ins), default=None)
     for e in ev: e['order'] = max(e['date'], first) if first and e not in ins else e['date']
-    ev.sort(key=lambda e: (e['order'], e not in ins, e['step'], depth_of(root, e['k']) if e['k'] else 0), reverse=True)
+    ev.sort(key=lambda e: (e['order'], e not in ins, e['step'], e['row'][1] == 'renum', depth_of(root, e['k']) if e['k'] else 0), reverse=True)
     states = [(None, flat(root), False)]   # (event that ends this state, tokens, unavailable)
     holes = 0; floating = []; deferred = []
     for e in ev:
@@ -167,15 +298,20 @@ def rebuild(n):
         if v in ('see', 'other', 'inv', 'pend', 'undo') or pend in (1, 2): continue
         if e['k'] is not None:
             hits = list(nodes(root, e['k']))
+            kinds = {pa.kids[i].kind for pa, i in hits}
+            if e['n'] > 1 and kinds == {'om', 'br'}:   # one note marking a removal and a bracket: each step its own mark
+                hits = [(pa, i) for pa, i in hits if (pa.kids[i].kind == 'om') == (v == 'omit' and not o)]
             note = x['f'][e['k'] - 1]
             whole_art = re.search(r'\bfor arts?[.,]|for articles?\b', note)
-            if not hits and e['k'] in heads and not whole_art and (re.search(r'heading', note, re.I) or re.search(r'for ["“]', note)):
+            if not hits and e['k'] in heads and not whole_art and (re.search(r'heading', note, re.I) or re.search(r'["“]', note)):
                 continue                                              # only the heading changed; the text did not
             if not hits:
                 if e['k'] in heads and v in ('subs',) and not w:      # the whole article replaced (filled from 1950, so
                                                                       # safe even if only the heading changed)
+                    recover(flat(root), e, n)
                     root = Node(e['k'], 'root', [Tok('P', 0), Tok('?', 'whole', e)])
                 elif e['k'] in heads and v in ('ins', 'add'):
+                    recover(flat(root), e, n)
                     root = Node(None, 'root')
                 elif e['k'] in heads and v == 'omit':
                     root = Node(e['k'], 'root', [Tok('P', 0), Tok('?', 'whole', e)])
@@ -183,6 +319,8 @@ def rebuild(n):
                     holes += 1
                 elif v in ('ins', 'add') and holes:
                     holes -= 1
+                elif v in ('ins', 'add') and first and e['date'] == first and re.search(r'\{' + str(e['k']) + r'\}(?![\[*\s]*\*)(?!\[)', ' '.join(p_[1] for p_ in x['p'])):
+                    pass   # a bare mark, in force the day the article was added: part of its first wording (371A)
                 else:
                     return None, f"note {e['k']} ({v}, {e['act'] if 'act' in e else a}) is not marked in the text"
             if re.match(r'^Sub-heading', note): continue       # a sub-heading between articles: no article's words change
@@ -205,17 +343,85 @@ def rebuild(n):
                         parent.kids[i] = Node(e['k'], 'br', seq[:j] + rep + seq[j + len(tgt):]); done = True
                 if done:
                     states.append((e, flat(root), holes > 0)); continue
+            if v == 'subs' and o and isinstance(a, int):
+                import actblocks
+                newws = [b['text'] for b in actblocks.blocks(a, n) if b.get('words')]
+                done = False
+                for parent, i in hits:
+                    seq_ = flat(parent.kids[i])
+                    cw, owner = [], []                                # normalised words, and the token each came from
+                    for ti, t in enumerate(seq_):
+                        if t.k == 'w':
+                            for xx in norm(t.t): cw.append(xx); owner.append(ti)
+                    if any(norm(nw_) == cw for nw_ in newws): continue     # the bracket is exactly the Act's new words
+                    for nw_ in newws:
+                        g = norm(nw_)
+                        if g == cw or not g: continue
+                        at = [k for k in range(len(cw) - len(g) + 1) if cw[k:k + len(g)] == g]
+                        if len(at) == 1 and len(cw) > len(g):
+                            t0, t1 = owner[at[0]], owner[at[0] + len(g) - 1]
+                            if owner[at[0] - 1:at[0]] == [t0] or owner[at[0] + len(g):at[0] + len(g) + 1] == [t1]: continue   # cuts a word
+                            # tokens before and after keep their place, nested markers included
+                            parent.kids[i] = Node(e['k'], 'br', seq_[:t0] + words(o, e) + seq_[t1 + 1:]); done = True; break
+                if done:
+                    states.append((e, flat(root), holes > 0)); continue
             for parent, i in hits:
+                if v == 'renum' and o:
+                    seq_ = flat(parent.kids[i])
+                    fw = next((t for t in seq_ if t.k == 'w'), None)
+                    if fw is not None and re.match(r'\(\w+\)', fw.t) and len([t for t in seq_ if t.k == 'w']) > 1:
+                        fw.t = re.sub(r'^\(\w+\)', o, fw.t)          # only the clause number changes back, in place
+                        continue
                 if v in ('ins', 'add'): new = []
                 elif v in ('subs', 'omit', 'renum'): new = words(o, e) if o else [Tok('?', 'gap', e)]
                 else: return None, f"note {e['k']}: cannot undo a change of kind {v}"
+                if v in ('ins', 'add', 'subs'): recover(flat(parent.kids[i]), e, n)
+                old = parent.kids[i]
+                if new and new[0].k == '?' and re.match(r'^Proviso', note):
+                    seq_, pos_ = flat_at(root, old)
+                    LABEL[new[0]] = 'proviso:' + (clause_before(seq_, pos_) or '')
+                elif new and new[0].k == '?':
+                    lab = getattr(old, 'label', None)
+                    if not lab:
+                        fw = next((t.t for t in flat(old) if t.k == 'w'), '')
+                        mm = re.match(r'\((\w+)\)', fw); lab = mm.group(1) if mm else None
+                    if lab: LABEL[new[0]] = lab
                 parent.kids[i] = Node(e['k'], 'br', new)
         else:
             seq = flat(root)
             if w in ('the heading', 'the marginal heading'): continue
             whole = not w or w.startswith('a new article') or w.startswith('the original article')
-            if v in ('ins', 'add') and whole: root = Node(None, 'root')
-            elif v in ('omit', 'subs') and whole and not o: root = Node(None, 'root', [Tok('P', 0), Tok('?', 'whole', e)])
+            if v in ('ins', 'add') and whole: recover(seq, e, n); root = Node(None, 'root')
+            elif v in ('omit', 'subs') and whole and not o:
+                if v == 'subs': recover(seq, e, n)
+                root = Node(None, 'root', [Tok('P', 0), Tok('?', 'whole', e)])
+            elif (lambda pm: pm and any(LABEL.get(t) == 'proviso:' + pm.group(1) for t in seq))(re.search(r'proviso (?:to|at the end of|after) clause \((\w+)\)', w or '')) and v in ('ins', 'add', 'subs'):
+                key = 'proviso:' + re.search(r'proviso (?:to|at the end of|after) clause \((\w+)\)', w).group(1)
+                pieces = [t for t in seq if t.k == '?' and LABEL.get(t) == key]
+                prov = [t for t in (act_passages(a, n) if isinstance(a, int) else []) if t.startswith('Provided')]
+                if len(pieces) != 1 or len(prov) != 1: return None, f"the {a} Amendment's proviso to clause ({key[8:]}) cannot be matched"
+                t = pieces[0]; ACTFILL[t] = para_tokens(split_paras(prov[0]), '1950'); FILL_DATE[t] = e['date']
+                if v == 'subs':                              # the proviso it replaced: unknown for now, same place
+                    nt = Tok('?', 'gap', e); LABEL[nt] = key
+                    for nd in [root] + list(walk(root)):
+                        nd.kids = [nt if y is t else y for y in nd.kids]
+                else:
+                    drop(root, lambda y: y is t)
+            elif v in ('ins', 'add') and (lambda labs: labs and all(any(LABEL.get(t) == l for t in seq) for l in labs))(re.findall(r'\((\w+)\)', re.sub(r'.* of clause \(\w+\)$', lambda m_: m_.group(0).rsplit(' of clause', 1)[0], w or ''))):
+                # the unknown pieces standing under these letters are exactly what this Act inserted
+                labs = re.findall(r'\((\w+)\)', (w or '').rsplit(' of clause', 1)[0])
+                parts = {}
+                if nw:
+                    for mm in re.finditer(r'\((\w+)\)\s*([^()]*?)(?=\s*\(\w+\)\s|$)', nw):
+                        parts[mm.group(1)] = f'({mm.group(1)}) ' + mm.group(2).strip()
+                for t in [t for t in seq if t.k == '?' and LABEL.get(t) in labs]:
+                    txt = parts.get(LABEL[t])
+                    if txt is None:
+                        ps = [p_ for p_ in (act_passages(a, n) if isinstance(a, int) else []) if p_.startswith(f'({LABEL[t]})')]
+                        txt = ps[0] if len(ps) == 1 else None
+                    if txt is None: return None, f"the {a} Amendment's entry ({LABEL[t]}) is not in its text"
+                    ACTFILL[t] = para_tokens(split_paras(txt), '1950'); FILL_DATE[t] = e['date']
+                drop(root, lambda t: t.k == '?' and LABEL.get(t) in labs)
             elif nw and any(t.k == '?' for t in seq) and not [i for i in range(len(seq)) if [t.t if t.k == 'w' else None for t in seq[i:i + len(nw.split())]] == nw.split()]:
                 deferred.append(e)            # inside a passage later replaced wholesale: applied forward onto its 1950 words
             elif not nw and not (v == 'omit' and o) and any(t.k == '?' for t in seq):
@@ -223,10 +429,35 @@ def rebuild(n):
             elif nw:
                 tgt = nw.split()
                 pos = [i for i in range(len(seq)) if [t.t if t.k == 'w' else None for t in seq[i:i + len(tgt)]] == tgt]
+                many = re.search(r'\bboth\b|wherever', w or '') and len(pos) == 2
+                if many:                           # "in both the provisos": every occurrence changes
+                    for i in reversed(pos):
+                        rep = [] if v in ('ins', 'add') else (words(o, e) if o else [Tok('?', 'gap', e)])
+                        if not splice(root, seq[i], len(tgt), rep): return None, f"the {a} Amendment's change in {w} cannot be undone in place"
+                    states.append((e, flat(root), holes > 0)); continue
                 if len(pos) != 1: return None, f"the {a} Amendment's new words \"{nw}\" are found {len(pos)} times"
                 i = pos[0]
                 rep = [] if v in ('ins', 'add') else (words(o, e) if o else [Tok('?', 'gap', e)])
-                root = Node(None, 'root', seq[:i] + rep + seq[i + len(tgt):])
+                if not splice(root, seq[i], len(tgt), rep):
+                    root = Node(None, 'root', seq[:i] + rep + seq[i + len(tgt):])
+            elif v in ('omit', 'renum') and not o and re.search(r'\((\w+)\)', w or '') and not any(t.k == '?' for t in seq):
+                target = re.findall(r'\((\w+)\)', w)[0]
+                sc = scope(seq, w); lo, hi = sc if sc else (0, len(seq))
+                part = seq[lo:hi]; P = paras_idx(part)
+                if v == 'renum':
+                    new_ = re.search(r're-?(?:numbered|lettered) as (?:sub-)?clause \((\w+)\)', fix or '', re.I)
+                    hit = [i for i, p_ in enumerate(P) if new_ and p_[3] == new_.group(1)]
+                    if len(hit) != 1: return None, f"the {a} Amendment's relettering in {w} cannot be undone"
+                    wi = next(i for i in range(P[hit[0]][0], P[hit[0]][1]) if part[i].k == 'w')
+                    part[wi].t = part[wi].t.replace(f'({new_.group(1)})', f'({target})', 1)
+                else:
+                    kind = lab_key(target)[0]
+                    sib = [i for i, p_ in enumerate(P) if p_[3] and lab_key(p_[3])[0] == kind and lab_key(p_[3]) < lab_key(target)]
+                    if not sib: return None, f"the {a} Amendment's omission of {w} cannot be placed"
+                    s0, s1 = subtree(P, sib[-1]); lvl = part[P[sib[-1]][0]].t if part[P[sib[-1]][0]].k == 'P' else 1
+                    ph_ = Tok('?', 'gap', e)
+                    part = part[:s1] + [Tok('P', lvl), ph_] + part[s1:]
+                root = Node(None, 'root', seq[:lo] + part + seq[hi:])
             elif v == 'omit' and o and any(t.k == '?' for t in seq):
                 deferred.append(e)            # inside a passage later replaced wholesale: applied forward
             elif v == 'omit' and o:
@@ -243,24 +474,26 @@ def check(n, toks, floating, base=None):
     returns fixes keyed by token identity"""
     if base is None and n not in E1950: raise ValueError('not in the 1950 text')
     ET = e_tokens(n, base); EW = seq_norm(ET); K = seq_norm(toks)
-    kw = [w for w, t in K if w is not None]; kt = [t for w, t in K if w is not None]
-    ph = {}; c = 0
+    # each unknown piece is a marker that matches nothing, so its gap lines up exactly where it sits
+    kw, kt, ph = [], [], {}
     for w, t in K:
-        if w is None: ph[t] = c
-        else: c += 1
+        if w is None: ph[t] = len(kw); kw.append(f'\x00{len(kw)}'); kt.append(t)
+        else: kw.append(w); kt.append(t)
     ew = [w for w, _ in EW]
     fill, prefer, restore, printing = {}, {}, [], []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, kw, ew, autojunk=False).get_opcodes():
         if op == 'equal': continue
-        here = [p for p, at in ph.items() if i1 <= at <= i2 and p not in fill]
+        here = [p for p, at in ph.items() if i1 <= at < i2]
         etoks = list(dict.fromkeys(t for _, t in EW[j1:j2]))
         if here:
-            if len(here) > 1 and len({ph[p] for p in here}) == 1 and len({p.src['date'] if isinstance(p.src, dict) else None for p in here}) == 1:
-                for p in here[1:]: fill[p] = (j1, j1)       # side by side and from the same change: one shared gap
-                here = here[:1]
-            if len(here) > 1: raise ValueError(f'two unknown passages meet near "{" ".join(ew[max(0, j1 - 4):j1 + 4])}"')
-            if i2 - i1 > 3: raise ValueError(f'{i2 - i1} rebuilt words do not match near "{" ".join(kw[i1:i1 + 6])}"')
-            fill[here[0]] = (j1, j2); continue
+            known = sum(1 for i in range(i1, i2) if not kw[i].startswith('\x00'))
+            sides = [ph[p] for p in here]
+            if len(here) > 1 and max(sides) - min(sides) != len(here) - 1:
+                raise ValueError(f'two unknown passages meet near "{" ".join(ew[max(0, j1 - 4):j1 + 4])}"')
+            if known > 3: raise ValueError(f'{known} rebuilt words do not match near "{" ".join(w for w in kw[i1:i1 + 6] if not w.startswith(chr(0)))}"')
+            fill[here[0]] = (j1, j2)
+            for p in here[1:]: fill[p] = (j2, j2)           # side by side: they share the one gap
+            continue
         SMALL = {'the', 'a', 'an', 'of', 'and', 'or', 'in', 'to'}
         if i1 == i2 and 0 < i1 < len(kt) and kt[i1 - 1].src is not None and kt[i1 - 1].src is kt[i1].src and j2 - j1 == 1 and ew[j1] in SMALL:
             prefer[kt[i1 - 1]] = [kt[i1 - 1]] + etoks; continue       # "or Rajpramukh" quoted, "or the Rajpramukh" printed
@@ -293,8 +526,18 @@ def check(n, toks, floating, base=None):
         if src == {False} and ((max(i2 - i1, j2 - j1) <= 4 and (similar or abbrev)) or act_confirms()):   # a note's loose quotation: 1950 wins
             for i in range(i1, i2): prefer[kt[i]] = None
             prefer[kt[i1]] = etoks; continue
+        if src == {True} and ''.join(kw[i1:i2]) == ''.join(ew[j1:j2]):
+            printing.append((' '.join(kw[i1:i2]), ' '.join(ew[j1:j2]))); continue   # only spacing differs ("d i", "2 a")
         if src == {True} and i2 - i1 == j2 - j1 and i2 - i1 <= 2 and all(difflib.SequenceMatcher(None, a, b).ratio() >= 0.75 for a, b in zip(kw[i1:i2], ew[j1:j2])):
             printing.append((' '.join(kw[i1:i2]), ' '.join(ew[j1:j2]))); continue   # a spelling variant: today's wording stays
+        if base is not None and src == {True} and i2 - i1 > j2 - j1 and CUR_ACT[0] and act_words(CUR_ACT[0]):
+            aw = act_words(CUR_ACT[0]); g = kw[i1:i2]
+            if any(aw[k:k + len(g)] == g for k in range(len(aw) - len(g) + 1)):
+                printing.append((' '.join(kw[i1:i2]), ' '.join(ew[j1:j2]))); continue   # the compilation dropped these words
+        if base is not None and i1 == i2 and 0 < i1 < len(kt) and kt[i1 - 1].src is None and kt[i1].src is None and j2 - j1 <= 2:
+            printing.append(('', ' '.join(ew[j1:j2]))); continue      # a word or two more in the compilation's Act text
+        if base is not None and src == {True} and max(i2 - i1, j2 - j1) <= 2:
+            printing.append((' '.join(kw[i1:i2]), ' '.join(ew[j1:j2]))); continue   # the compilation's misprint in an Act ("compassion of")
         raise ValueError(f'differs from the 1950 text: "{" ".join(kw[max(0, i1 - 3):i2 + 3])}" against "{" ".join(ew[max(0, j1 - 3):j2 + 3])}"')
     for p in ph:
         if p not in fill: raise ValueError('an unknown passage lines up with nothing in the 1950 text')
@@ -309,21 +552,115 @@ def find_words(toks, target):
     return [tw[i][0] for i in range(len(tw) - len(g) + 1) if [x for _, x in tw[i:i + len(g)]] == g and (i == 0 or tw[i - 1][0] != tw[i][0])], len(g), tw
 
 
+def paras_idx(region):
+    """the paragraphs of a passage: (start, end, level, label)"""
+    if not region: return []
+    starts = [i for i, t in enumerate(region) if t.k == 'P']
+    if not starts or starts[0] != 0: starts = [0] + starts      # a passage can start mid-paragraph
+    out = []
+    for k, st in enumerate(starts):
+        end = starts[k + 1] if k + 1 < len(starts) else len(region)
+        first = next((t.t for t in region[st:end] if t.k == 'w'), '')
+        m = re.match(r'\((\w+)\)', first)
+        out.append((st, end, region[st].t if region[st].k == 'P' else 0, m.group(1) if m else ''))
+    return out
+
+
+def lab_key(l):
+    m = re.fullmatch(r'(\d+)([A-Z]*)', l)
+    if m: return (0, int(m.group(1)), m.group(2))
+    if re.fullmatch(r'[ivx]+', l) and l not in ('i', 'v', 'x'): return (2, l)
+    return (1, len(l), l)
+
+
+def subtree(P, i):
+    """paragraph i and the paragraphs under it (until the next one of the same kind of label)"""
+    kind = lab_key(P[i][3])[0] if P[i][3] else None
+    j = i + 1
+    while j < len(P) and not (P[j][3] and lab_key(P[j][3])[0] == kind) and not (kind == 1 and P[j][3] and lab_key(P[j][3])[0] == 0):
+        j += 1
+    return P[i][0], (P[j][0] if j < len(P) else P[-1][1])
+
+
+def scope(region, w):
+    """the slice of the passage the place names ("in clause (2)" -> clause (2) and what sits under it)"""
+    m = re.search(r'(?:of|in|to) clause \((\w+)\)|^in clause \((\w+)\)|^clause \((\w+)\),', w or '')
+    lab = next((g for g in (m.groups() if m else []) if g), None)
+    if not lab: return 0, len(region)
+    P = paras_idx(region)
+    hit = [i for i, p in enumerate(P) if p[3] == lab]
+    if not hit: return 0, len(region)        # the passage holds only part of that clause
+    if len(hit) != 1: return None
+    return subtree(P, hit[0])
+
+
+CUR_ART = ['']
+CUR_ACT = [None]
 def apply_forward(region, e):
-    """apply one deferred change to a passage's 1950 words; returns the new tokens, or None if it cannot be placed"""
+    """apply one deferred change to a passage's earlier words; returns the new tokens, or None if it cannot be placed"""
     a, v, o, d, r, inv, pend, fix, w, nw = e['row'][:10]
-    if v in ('subs', 'omit', 'renum') and o:
-        pos, ln, tw = find_words(region, o)
+    sc = scope(region, w)
+    if sc is None: return None
+    lo, hi = sc; part = region[lo:hi]
+    if v in ('subs', 'omit', 'renum') and o and not (v == 'omit' and w == 'the clause number'):
+        pos, ln, tw = find_words(part, o)
         if len(pos) != 1: return None
         i = pos[0]; idx = [j for j, _ in tw]; k = idx.index(i)
         end = idx[k + ln - 1]
-        return region[:i] + (words(nw, e) if v != 'omit' else []) + region[end + 1:]
+        part = part[:i] + (words(nw, e) if v != 'omit' else []) + part[end + 1:]
+        return region[:lo] + part + region[hi:]
     m = re.search(r'after the words? [“"]([^”"]+)[”"]', w or '')
     if v in ('ins', 'add') and nw and m:
-        pos, ln, tw = find_words(region, m.group(1))
+        pos, ln, tw = find_words(part, m.group(1))
         if len(pos) != 1: return None
         i = pos[0]; idx = [j for j, _ in tw]; end = idx[idx.index(i) + ln - 1]
-        return region[:end + 1] + words(nw, e) + region[end + 1:]
+        part = part[:end + 1] + words(nw, e) + part[end + 1:]
+        return region[:lo] + part + region[hi:]
+    if v == 'omit' and w == 'the clause number' and o:               # "Omit '(1)'": the article's clause number goes
+        first = next((i for i, t in enumerate(region) if t.k == 'w'), None)
+        if first is None or region[first].t != o: return None
+        return region[:first] + region[first + 1:]
+    # a proviso put at the end of a clause: the Act's "Provided that ..." passage goes after that clause
+    pm = re.search(r'proviso (?:at the end of|after|to) clause \((\w+)\)', w or '')
+    if v in ('ins', 'add') and pm and isinstance(a, int):
+        P = paras_idx(region); hit = [i for i, p in enumerate(P) if p[3] == pm.group(1)]
+        prov = [t for t in act_passages(a, CUR_ART[0]) if t.startswith('Provided')]
+        if len(hit) != 1 or len(prov) != 1: return None
+        s0, s1 = subtree(P, hit[0])
+        return region[:s1] + para_tokens(split_paras(prov[0]), e) + region[s1:]
+    # clause-level changes, by the clause's number
+    labs = re.findall(r'\((\w+)\)', w or '')
+    if not labs: return None
+    target = labs[0]                                                 # "sub-clause (g) of clause (1)" -> (g)
+    P = paras_idx(region)
+    if v == 'renum':
+        new = re.search(r're-?(?:numbered|lettered) as (?:sub-)?clause \((\w+)\)', fix or '', re.I)
+        hit = [i for i, p in enumerate(P) if p[3] == target]
+        if not new or len(hit) != 1: return None
+        st = P[hit[0]][0]; wi = next(i for i in range(st, P[hit[0]][1]) if region[i].k == 'w')
+        tok = Tok('w', region[wi].t.replace(f'({target})', f'({new.group(1)})', 1), e)
+        return region[:wi] + [tok] + region[wi + 1:]
+    if v == 'omit':
+        hit = [i for i, p in enumerate(P) if p[3] == target]
+        if len(hit) != 1: return None
+        s0, s1 = subtree(P, hit[0])
+        return region[:s0] + region[s1:]
+    if not isinstance(a, int): return None
+    blocks = [para_tokens(split_paras(t), e) for t in act_passages(a, CUR_ART[0])]
+    blocks = [b for b in blocks if paras_idx(b) and paras_idx(b)[0][3] == target]
+    if len(blocks) != 1: return None
+    blk = blocks[0]
+    if v == 'subs':
+        hit = [i for i, p in enumerate(P) if p[3] == target]
+        if len(hit) != 1: return None
+        s0, s1 = subtree(P, hit[0])
+        return region[:s0] + blk + region[s1:]
+    if v in ('ins', 'add'):
+        kind = lab_key(target)[0]
+        sib = [i for i, p in enumerate(P) if p[3] and lab_key(p[3])[0] == kind and lab_key(p[3]) < lab_key(target)]
+        if not sib: return None
+        s0, s1 = subtree(P, sib[-1])
+        return region[:s1] + blk + region[s1:]
     return None
 
 
@@ -346,7 +683,7 @@ def render(toks, frm, e_of_state, fills, prefer, restore, deferred):
         regions[t] = list(fills[t])
     for e in sorted((e for e in deferred if e['date'] <= frm), key=lambda e: e['date']):
         # only passages that a later change replaced wholesale can still hold the words this change touched
-        later = [t for t in phs if isinstance(t.src, dict) and t.src['date'] > e['date']]
+        later = [t for t in phs if isinstance(t.src, dict) and t.src['date'] > e['date'] and FILL_DATE.get(t, '0000') < e['date']]
         if not later: continue
         done = 0
         for t in later:
@@ -411,8 +748,10 @@ def act_article_text(act, art):
     end = re.search(r'\n[“"‘\']?\d{1,3}[A-Z]{0,3}\.\s|[.;:][”’"\']\.?[”’"\']?(?=\s|$)', rest)
     body = rest[:end.start() + (1 if end.group(0)[:1] in '.;:' else 0)] if end else rest
     body = body.replace('\n', ' ')
+    body = re.split(r'\s(?:An Act further to amend|B\s?E it enacted|Be it enacted)\b', body)[0]   # the next Act runs on
+    body = re.sub(r'^[^.()]{3,140}?\.—\s*', '', body.strip())                                # a heading printed inline
     body = re.sub(r'^[^.]{3,120}\.—\s*', '', body)                            # a heading printed inline ("Saving of laws ....—")
-    paras = re.split(r' (?=\((?:\d+[A-Z]?|[a-z]{1,4})\) (?!of\b|or\b|and\b|to\b|shall\b|in\b))| (?=Provided (?:that|further))| (?=Explanation)', body.strip())
+    paras = re.split(SPLIT, body.strip())
     return [x.strip() for x in paras if x.strip()] or None
 
 
@@ -435,6 +774,7 @@ def day_before(d):
 
 LEAVE_OUT = {'370': 'changed in 2019 by Presidential orders declaring most of it inoperative, which a "text as it stood" view cannot show fairly'}
 def versions(n):
+    CUR_ART[0] = n
     if n in LEAVE_OUT: return None, LEAVE_OUT[n]
     res, err = rebuild(n)
     if err: return None, err
@@ -449,11 +789,20 @@ def versions(n):
         if not isinstance(act, int): raise ValueError(f'added by {act}, whose text we do not hold')
         single = states.index(ins) == 1     # never changed after it was added: its only version is today's text
         base = act_article_text(act, n)
+        title = TITLES.get(n, '')
+        if base and title and norm(base[0])[:len(norm(title))] == norm(title):
+            base[0] = ' '.join(base[0].split()[len(title.split()):]).lstrip('.—- ')   # the heading, printed inline
+        if not base:
+            ps = [p_ for p_ in act_passages(act, n)]
+            whole = [p_ for p_ in ps if not re.match(r'^(Provided|Explanation)', p_)]
+            base = split_paras(whole[0]) if len(whole) == 1 else None
         states = states[:states.index(ins)]
         if single:
             fills, prefer, restore, printing = {}, {}, [], []
         elif base:
+            CUR_ACT[0] = act
             fills, prefer, restore, printing = check(n, first, floating, base)   # line up with the Act's own text
+            CUR_ACT[0] = None
         else:
             if any(t.k == '?' for t in first): raise ValueError(f'the wording the {act} Amendment inserted is not recorded, and its text is not in the compilation')
             rate = act_match(act, first)
@@ -461,6 +810,7 @@ def versions(n):
             fills, prefer, restore, printing = {}, {}, [], []
     else:
         fills, prefer, restore, printing = check(n, oldest, floating)
+    fills = {**ACTFILL, **fills}      # pieces recovered from the Acts' own words while undoing their changes
     today_ids = {id(t) for t in states[0][1]}
     # states[0] is today's text; states[i] (i >= 1) is the text just before change states[i][0] (newest first).
     # Changes on the same date make one version: keep the state before all of them.
