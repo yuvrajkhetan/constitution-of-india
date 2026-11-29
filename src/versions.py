@@ -889,7 +889,7 @@ def paras_of(res, today_words, today_ids):
         if op != 'equal': diff.update(range(i1, i2))
         # words today's text has that this version lacks, with nothing here in their place: shown as a caret
         if op == 'insert' and any(re.search(r'\w', w) for w in today_words[j1:j2]):
-            later[i1] = re.sub(r'\s+', ' ', ' '.join(today_words[j1:j2])).strip(' ,;:')
+            later[i1] = re.sub(r'(?:\s*\((?:\d+[A-Z]*|[a-z]{1,4})\))+$', '', re.sub(r'\s+', ' ', ' '.join(today_words[j1:j2]))).strip(' ,;:')   # not a dangling clause number ("... goods; (26B)")
     # a word is marked if it differs from today's text (the banner says so): a restored word that reads the same as today's
     # in the same place ("of the Nation" in the Preamble) is not
     changed = {i for i, t in enumerate(vt) if id(t) not in today_ids and i in diff}
@@ -1307,6 +1307,30 @@ def fingerprint(x):
     return hashlib.sha1(json.dumps([x.get(k) for k in ('p', 'f', 'fh', 'fa', 'h', 'st')], ensure_ascii=False).encode()).hexdigest()[:12]
 
 
+# A clause the edition shows only as an omission mark on its own line ("(4)* * * *" in 239B, "* * *" after 366(26)): every
+# version from the omission on shows the mark too, where today's text has it (marks inside brackets, "[(4A)* * * *]",
+# already come through as words)
+def omission_marks(n, vs):
+    P = T[n]['p']
+    clean = lambda s: re.sub(r'\s+', ' ', re.sub(r'\{\d+\}|\[|\]', '', s)).strip()
+    rtext = lambda runs: ' '.join(t for t, c in runs if c != 2)
+    for i, (lvl, s) in enumerate(P):
+        m = re.fullmatch(r'\{(\d+)\}\s*(\([0-9A-Za-z]+\))?\s*((?:\*\s*){3,})', s.strip())
+        if not m or i == 0: continue
+        k = int(m.group(1)); fh = T[n].get('fh') or []
+        rows = fh[k - 1] if k - 1 < len(fh) else []
+        rows = rows if rows and isinstance(rows[0], list) else [rows]
+        om = [r for r in rows if len(r) > 3 and r[1] == 'omit' and r[3]]
+        if not om: continue
+        when = om[-1][3]; mark = (m.group(2) or '') + m.group(3).strip().replace(' ', ' ')
+        prev = clean(P[i - 1][1])
+        for v in vs[1:]:
+            if not v['p'] or v['from'] < when: continue
+            if any(rtext(r).replace(' ', '') == mark.replace(' ', '') for l, r in v['p']): continue
+            at = [j for j, (l, r) in enumerate(v['p']) if re.sub(r'\s+', '', rtext(r)) == re.sub(r'\s+', '', prev)]
+            if len(at) == 1: v['p'].insert(at[0] + 1, [lvl, [[mark, 0]]])
+
+
 if __name__ == '__main__':
     rep = collections.Counter(); why = collections.defaultdict(list); data = {}
     for n, x in T.items():
@@ -1320,6 +1344,7 @@ if __name__ == '__main__':
             rep[key] += 1
             why[re.sub(r'note \d+', 'note N', err)[:90]].append(n)
             continue
+        omission_marks(n, v)
         full = all(x['p'] for x in v)
         kind = '' if re.fullmatch(r'\d+', n) else ' (added after 1950)'
         rep[('every version rebuilt' if full else 'rebuilt, some periods not available') + kind] += 1
