@@ -228,7 +228,11 @@ def act_passages(act, art):
             t = re.sub(r'^\S+\.\s+(?:[^.]{3,140}?\.—\s*|[^.]{3,140}?[.—]+\s*(?=\())?', '', t)   # the number and any heading
             nxt = re.search(r'\s\d{1,3}[A-Z]{0,3}\.\s(?=[A-Z][a-z]+[^.]{0,120}?[.—]+\s*\()', t)
             if nxt: t = t[:nxt.start()]
-        out.append(re.sub(r'\b(\d+) (st|nd|rd|th)\b', r'\1\2', t.strip()))   # "11 th": a superscript in the print
+        t = re.sub(r'\b(\d+) (st|nd|rd|th)\b', r'\1\2', t.strip())   # "11 th": a superscript in the print
+        # a word the compilation splits ("not withstanding"): joined when the whole is the Constitution's word and the
+        # two-word phrase never occurs in it
+        t = re.sub(r'\b([a-z]{3,}) ([a-z]{3,})\b', lambda m: (m.group(1) + m.group(2)) if len(m.group(1) + m.group(2)) >= 8 and (m.group(1) + m.group(2)) in VOCAB and (m.group(1) + ' ' + m.group(2)) not in BIGRAMS else m.group(0), t)
+        out.append(t)
     return out
 
 
@@ -718,12 +722,20 @@ def paras_of(res, today_words, today_ids):
         glue = re.fullmatch(r'[.,;:)\]’”]+', t.t) is not None
         if runs and (runs[-1][1] == ch or glue): runs[-1][0] += ('' if glue else ' ') + t.t
         else: runs.append([t.t, ch])
+    for p in paras:                      # a semicolon left beside a removed clause's own: "articles; ;"
+        for r in p[1]: r[0] = re.sub(r';\s*;', ';', r[0])
+        for a_, b_ in zip(p[1], p[1][1:]):
+            if a_[0].endswith(';') and b_[0].startswith(';'): b_[0] = b_[0][1:].lstrip()
+        p[1] = [r for r in p[1] if r[0]]
+    paras = [p for p in paras if not all(re.fullmatch(r'[;.,:\s]*', r[0]) for r in p[1])]   # a lone ";" left by a removed bracket
     return [p for p in paras if p[1]]
 
 
 LS_PAGES = {int(k): v for k, v in json.load(open('data/ls_act_pages.json')).items()}
 _LS_LINES = {}
 VOCAB = {w.lower().strip('.,;:()“”"') for x in T.values() for _, s_ in x.get('p', []) for w in re.sub(r'\{\d+\}|\[|\]|\*', ' ', s_).split()}
+_TODAY = ' '.join(re.sub(r'\{\d+\}|\[|\]|\*|[.,;:()“”"]', ' ', s_).lower() for x in T.values() for _, s_ in x.get('p', [])).split()
+BIGRAMS = {a + ' ' + b for a, b in zip(_TODAY, _TODAY[1:])}
 def act_article_text(act, art):
     """the text of article art as the Act inserted it (Acts 1 to 94, from the Lok Sabha compilation's digital text),
     as paragraphs; None if it cannot be found cleanly"""
@@ -797,6 +809,7 @@ def versions(n):
             whole = [p_ for p_ in ps if not re.match(r'^(Provided|Explanation)', p_)]
             base = split_paras(whole[0]) if len(whole) == 1 else None
         states = states[:states.index(ins)]
+        start, start_acts = ins[0]['date'], [ins[0]['row'][0]]          # it begins when its Act added it
         if single:
             fills, prefer, restore, printing = {}, {}, [], []
         elif base:
@@ -809,6 +822,7 @@ def versions(n):
             if rate < 0.97: raise ValueError(f'the wording as first inserted matches the {act} Amendment Act only {rate:.0%}')
             fills, prefer, restore, printing = {}, {}, [], []
     else:
+        start, start_acts = START, []
         fills, prefer, restore, printing = check(n, oldest, floating)
     fills = {**ACTFILL, **fills}      # pieces recovered from the Acts' own words while undoing their changes
     today_ids = {id(t) for t in states[0][1]}
@@ -818,14 +832,14 @@ def versions(n):
         out = []
         while i < len(states) and states[i][0]['date'] == d: out.append(states[i][0]['row'][0]); i += 1
         return list(dict.fromkeys(out))
-    first = states[1][0]['date'] if len(states) > 1 else START
-    groups = [(first, None, states[0][1], states[0][2], None, acts_on(1, first))]
+    first = states[1][0]['date'] if len(states) > 1 else start
+    groups = [(first, None, states[0][1], states[0][2], None, acts_on(1, first) if len(states) > 1 else start_acts)]
     i = 1
     while i < len(states):
         d = states[i][0]['date']; j = i
         while j + 1 < len(states) and states[j + 1][0]['date'] == d: j += 1
-        frm = states[j + 1][0]['date'] if j + 1 < len(states) else START
-        groups.append((frm, day_before(d), states[j][1], states[j][2], states[j][0], acts_on(j + 1, frm) if j + 1 < len(states) else []))
+        frm = states[j + 1][0]['date'] if j + 1 < len(states) else start
+        groups.append((frm, day_before(d), states[j][1], states[j][2], states[j][0], acts_on(j + 1, frm) if j + 1 < len(states) else start_acts))
         i = j + 1
     out = []
     today_words = [t.t for t in states[0][1] if t.k == 'w']

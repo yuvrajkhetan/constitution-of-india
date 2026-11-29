@@ -44,8 +44,16 @@ def sections(text):
     return out
 
 
+@functools.lru_cache(None)
+def vocab():
+    T = json.load(open(os.path.join(os.path.dirname(__file__), 'site/text.json')))['a']
+    return {w.lower().strip('.,;:()“”"') for x in T.values() for _, s in x.get('p', []) for w in re.sub(r'\{\d+\}|\[|\]|\*', ' ', s).split()}
+
+
 def join(s):
-    s = re.sub(r'(\w)-\n(\w)', r'\1\2', s)
+    # a word split at a line end: rejoined if the whole is a real word ("not-/withstanding"), else the hyphen stays
+    s = re.sub(r'(\w+)-[ \t]*\n\s*(\w+)', lambda m: (m.group(1) + m.group(2)) if (m.group(1) + m.group(2)).lower() in vocab() else (m.group(1) + '-' + m.group(2)), s)
+    s = re.sub(r'(\w+)- (\w+)', lambda m: (m.group(1) + m.group(2)) if (m.group(1) + m.group(2)).lower() in vocab() else m.group(0), s)
     return re.sub(r'\s+', ' ', s).strip()
 
 
