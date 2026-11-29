@@ -58,7 +58,7 @@ Everything the site's text and history rest on, saved here so it does not depend
 | 39 | `acts/039.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.e.1975.270 |
 | 40 | `acts/040.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.e.1976.309 |
 | 41 | `acts/041.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.e.1976.374 |
-| 42 | only in `acts/compilation_LS2008.pdf` | Not found as an individual official copy |
+| 42 | `acts/042.pdf` | Gazette of India Extraordinary, Part II Section 1, the Act as published (21 pages, a scan with no text layer), supplied by the owner on 29 November 2026 (`C042Act.pdf`). The owner's Word transcription of the Act was used only to find passages, not as a source. |
 | 43 | `acts/043.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.e.1978.299 |
 | 44 | `acts/044.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.e.1979.280 |
 | 45 | `acts/045.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.e.1980.265 |
@@ -124,7 +124,7 @@ Everything the site's text and history rest on, saved here so it does not depend
 | 105 | `acts/105.pdf` (and `acts/105_hindi_only.pdf`, the Hindi authoritative text) | Gazette of India Extraordinary, Part II Section 1, No. 52, 19 August 2021: a scan of a printed copy supplied by the owner, 28 November 2026. The handwritten note of commencement (15 September 2021, S.O. 4063(E)) on page 1 is not part of the Gazette. |
 | 106 | `acts/106.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.central.e.2023-09-28.249053 |
 
-Text layers: Acts 99 to 104 and 106 are born-digital; most others carry OCR that needs checking against the page image; Acts 1, 9, 15 to 20, 22, 27 to 29 and 88 to 98 are images only.
+Text layers: Acts 99 to 104 and 106 are born-digital; most others carry OCR that needs checking against the page image; Acts 1, 9, 15 to 20, 22, 27 to 29, 42 and 88 to 98 are images only. `acts/text/042.txt` is a typed copy of the 42nd Amendment that shares the 2008 compilation's slips ("compassion of living creatures"), not the Gazette's text; the corrections in `actblocks.ACT_FIX` were checked against `acts/042.pdf`.
 
 ## Other Acts and Orders that changed the Constitution
 

@@ -12,7 +12,72 @@ LS_PAGES = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(__
 # The Lok Sabha compilation's misprints in the Acts' wording, each checked against the Act's own copy
 # (act: [(as the compilation prints it, as the Act reads, where checked)])
 ACT_FIX = {
-    1: [('provisions of the part,', 'provisions of this Part,', 'acts/001.pdf, page 2 (printed page 532)')],
+    1: [('provisions of the part,', 'provisions of this Part,', 'acts/001.pdf, page 2 (printed page 532)'),
+        # the check of every Act passage the earlier versions use against the Acts' page images, 29 November 2026
+        ('(2) In this article—', '(2) In this article,—', 'acts/001.pdf, page 2'),
+        ('in that area and shall also include', 'in that area, and shall also include', 'acts/001.pdf, page 2'),
+        ('in relation to an estate shall include', 'in relation to an estate, shall include', 'acts/001.pdf, page 2'),
+        ('Regulations—Without', 'Regulations.—Without', 'acts/001.pdf, page 2'),
+        ('become void on the ground that such Act', 'become void, on the ground that such Act', 'acts/001.pdf, page 2'),
+        ('provisions of this part', 'provisions of this Part', 'acts/001.pdf, page 2'),
+        ('any judgement, decree', 'any judgment, decree', 'acts/001.pdf, page 2'),
+        ('making any law, relating to—', 'making any law relating to,—', 'acts/001.pdf, page 1'),
+        ('Rajpramukh thereof;” shall be substituted. 12.', 'Rajpramukh thereof,” shall be substituted. 12.', 'acts/001.pdf, page 3')],
+    15: [('request any person, who has held', 'request any person who has held', 'acts/015.pdf, page 2'),
+         ('so to do”.', 'so to do.”.', 'acts/015.pdf, page 2'),
+         ('to any Government authority or person', 'to any Government, authority or person', 'acts/015.pdf, page 2'),
+         ('(e) If, in respect', '(3) If, in respect', 'acts/015.pdf, page 3'),
+         ('as aforesaid a question arises', 'as aforesaid, a question arises', 'acts/015.pdf, page 3')],
+    22: [('(Whether wholly or in part)', '(whether wholly or in part)', 'acts/022.pdf, page 1'),
+         ('may, in particular—', 'may, in particular,—', 'acts/022.pdf, page 1'),
+         ('amending this Constitution”.', 'amending this Constitution.”.', 'acts/022.pdf, page 2'),
+         ('such committee”.', 'such committee.”.', 'acts/022.pdf, page 2')],
+    27: [('article 239A , the administrator', 'article 239A, the administrator', 'acts/027.pdf, page 2'),
+         ('any such law is referred to', 'any such law as is referred to', 'acts/027.pdf, page 2'),
+         ('article 239A but every such', 'article 239A, but every such', 'acts/027.pdf, page 2'),
+         ('so far as on Ordinance', 'so far as an Ordinance', 'acts/027.pdf, page 2'),
+         ('makes any provisions which', 'makes any provision which', 'acts/027.pdf, page 2'),
+         ('any such law as it referred to', 'any such law as is referred to', 'acts/027.pdf, page 2'),
+         ('Explanation—In this article', 'Explanation.—In this article', 'acts/027.pdf, page 3')],
+    28: [('Secretary of State in council to a civil service', 'Secretary of State in Council to a civil service', 'acts/028.pdf, page 2'),
+         ('power of any Legislature or other', 'power of any legislature or other', 'acts/028.pdf, page 2'),
+         ('the ‘Dominion of India or a Province thereof’', 'the Dominion of India or a Province thereof', 'acts/028.pdf, page 2')],
+    42: [('members and committees at the commencement', 'members and committees, at the commencement', 'acts/042.pdf'),
+         ('provision of this Constitution the Supreme Court', 'provision of this Constitution, the Supreme Court', 'acts/042.pdf'),
+         ('the Supreme Court is satisfied —', 'the Supreme Court is satisfied,—', 'acts/042.pdf'),
+         ('Central law, or as the case may be,', 'Central law or, as the case may be,', 'acts/042.pdf'),
+         ('a copy of its judgement on such', 'a copy of its judgment on such', 'acts/042.pdf'),
+         ('conformity with such judgement by', 'conformity with such judgment by', 'acts/042.pdf'),
+         ('or any of them— (a)', 'or any of them,— (a)', 'acts/042.pdf'),
+         ('proceedings relating to a petition under clause (1) unless', 'proceedings relating to, a petition under clause (1) unless', 'acts/042.pdf'),
+         ('acquisition of any property for such acquisition of any property for such execution, by the government', 'acquisition of any property for such execution, by the Government', 'acts/042.pdf'),
+         ('(1) if, on an application', '(1) If, on an application', 'acts/042.pdf'),
+         ('dispose of all cases itself', 'dispose of all the cases itself', 'acts/042.pdf'),
+         ('to any other High Court”.', 'to any other High Court.”.', 'acts/042.pdf'),
+         ('Judges of the Supreme Court, who shall sit', 'Judges of the Supreme Court who shall sit', 'acts/042.pdf'),
+         ('for more convenient transaction', 'for the more convenient transaction', 'acts/042.pdf'),
+         ('Explanation—In this clause, the expression ‘Population’ means', 'Explanation.—In this clause, the expression “population” means', 'acts/042.pdf'),
+         ('reference in the explanation to', 'reference in this Explanation to', 'acts/042.pdf'),
+         ('and for being a member of either', 'and for being, a member of either', 'acts/042.pdf'),
+         ('on any such question the President', 'on any such question, the President', 'acts/042.pdf'),
+         ('any judgement of any inferior court', 'any judgment of any inferior court', 'acts/042.pdf'),
+         ('shall not have power to make laws', 'shall not have, power to make laws', 'acts/042.pdf'),
+         ('any of the matter referred to', 'any of the matters referred to', 'acts/042.pdf'),
+         ('(4) In this article—', '(4) In this article,—', 'acts/042.pdf'),
+         ('(iii) which is intended or which', '(iii) which is intended, or which', 'acts/042.pdf'),
+         ('(v) which is intended or which is part of a scheme which is intended to threaten', '(v) which is intended, or which is part of a scheme which is intended, to threaten', 'acts/042.pdf'),
+         ('“anti-national association”; means', '“anti-national association” means', 'acts/042.pdf'),
+         ('functioning of, for the speedy disposal of cases by, and enforcement of', 'functioning of, and for the speedy disposal of cases by, and the enforcement of', 'acts/042.pdf'),
+         ('disputes, complaints or offences', 'disputes, complaints, or offences', 'acts/042.pdf'),
+         ('in any other provisions of this Constitution', 'in any other provision of this Constitution', 'acts/042.pdf'),
+         ('article 239B. (c)', 'article 239B; (c)', 'acts/042.pdf'),
+         ('a matter in the State in a Central Act', 'a matter in the State List in a Central Act', 'acts/042.pdf'),
+         ('compassion of living creatures', 'compassion for living creatures', 'acts/042.pdf'),
+         ('shall until, the relevant figures, for the first', 'shall, until the relevant figures for the first', 'acts/042.pdf'),
+         ('relevant figures of the first census', 'relevant figures for the first census', 'acts/042.pdf'),
+         ('“103. (1) if any question arises', '“103. (1) If any question arises', 'acts/042.pdf'),
+         ('“192. (1) if any question arises', '“192. (1) If any question arises', 'acts/042.pdf')],
+    89: [('annually and such other times', 'annually and at such other times', 'acts/089.pdf, page 2')],
 }
 
 
@@ -86,6 +151,7 @@ def join(s):
 def gazette_text(act):
     """the Gazette copy's text layer, for an Act we also read from the compilation (None if we hold no Gazette copy)"""
     if act not in LS_PAGES or not os.path.exists(f'source/acts/{act:03d}.pdf') or not os.path.exists(f'source/acts/text/{act:03d}.txt'): return None
+    if act == 42: return None   # its Gazette copy is a scan with no text; text/042.txt is not the Gazette's
     out = []
     for line in open(f'source/acts/text/{act:03d}.txt').read().split('\n'):
         if len(line) - len(line.lstrip()) >= 80: continue

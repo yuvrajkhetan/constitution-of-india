@@ -187,11 +187,17 @@ def seq_norm(toks):
 
 def e_tokens(n, base=None):
     """the 1950 article (or another base text) as tokens, with paragraph starts"""
-    out = []
+    out, letter = [], ''
     for p in (base if base is not None else E1950[n]):
-        if isinstance(p, tuple): out.append(Tok('P', p[0])); out += words(p[1], '1950'); continue   # a level given by hand
+        if isinstance(p, (tuple, list)): out.append(Tok('P', p[0])); out += words(p[1], '1950'); continue   # a level given by hand
         lab = re.match(r'\((\d+[A-Z]?|[a-z]{1,2}|[ivx]+)\)', p)
-        lvl = 0 if not lab or re.fullmatch(r'\d+[A-Z]?', lab.group(1)) else (2 if re.fullmatch(r'[ivx]+', lab.group(1)) and lab.group(1) not in ('i', 'v', 'x') else 1)
+        g = lab.group(1) if lab else ''
+        # as in para_tokens: "(i)", "(v)", "(x)" are letters only straight after "(h)", "(u)", "(w)"; a roman numeral
+        # sits under a lettered item before it, else at the item level (a proviso's or Explanation's own list)
+        roman = re.fullmatch(r'[ivx]+', g) and not (len(g) == 1 and letter == chr(ord(g) - 1))
+        lvl = 0 if not lab or re.fullmatch(r'\d+[A-Z]?', g) else (2 if roman and letter else 1)
+        if lvl == 1 and not roman: letter = g
+        elif lvl == 0: letter = ''
         out.append(Tok('P', lvl)); out += words(p, '1950')
     return out
 
@@ -233,8 +239,15 @@ def para_tokens(paras, src):
     return out
 
 
+# Closing words an Act prints as their own paragraph after a list, which the 2008 print runs into the last entry
+# (article: the words they start with), each checked against the Act's page image (42nd Amendment, source/acts/042.pdf)
+ACT_SPLIT = {'103': ['the question shall be referred for the decision of the President'],
+             '192': ['the question shall be referred for the decision of the President'],
+             '131A': ['the High Court shall refer the questions', 'the Supreme Court may require the High Court']}
 def split_paras(text):
-    return [x.strip() for x in re.split(SPLIT, text) if x.strip()]
+    for w in ACT_SPLIT.get(CUR_ART[0], []):
+        text = re.sub(r'(?<=,) (?=' + re.escape(w) + ')', ' \x00', text)
+    return [x.strip() for p in text.split('\x00') for x in re.split(SPLIT, p) if x.strip()]
 
 
 def act_passages(act, art):
@@ -248,7 +261,7 @@ def act_passages(act, art):
             t = t[m.start():].lstrip('.:; ')
         t = re.split(r'\s(?:An Act further to amend|B\s?E it enacted|Be it enacted)\b', t)[0]   # the next Act runs on
         if re.match(re.escape(art.replace('-', '')) + r'\.\s', t):
-            t = re.sub(r'^\S+\.\s+(?:[^.]{3,140}?\.—\s*|[^.]{3,140}?[.—]+\s*(?=\())?', '', t)   # the number and any heading
+            t = re.sub(r'^\S+\.\s+(?:(?!\()[^.]{3,140}?\.—\s*|(?!\()[^.]{3,140}?[.—]+\s*(?=\())?', '', t)   # the number and any heading (not a clause's own opening words: "(1) If any question arises—")
             nxt = re.search(r'\s\d{1,3}[A-Z]{0,3}\.\s(?=[A-Z][a-z]+[^.]{0,120}?[.—]+\s*\()', t)
             if nxt: t = t[:nxt.start()]
         t = re.sub(r'\b(\d+) (st|nd|rd|th)\b', r'\1\2', t.strip())   # "11 th": a superscript in the print
@@ -408,6 +421,14 @@ def rebuild(n):
             inner = {y.k for pa, i in nodes(root, e['k']) for y in walk(pa.kids[i])}
             ds = [f['date'] for f in ev if f['k'] in inner and f['date']]
             e['pendins'] = True; e['order'] = e['date'] = max(ds) if ds else '9999-12-31'
+    # a substitution never brought into force, then replaced by a later Act (270: the 88th Amendment's "articles 268,
+    # 268A and 269", replaced in 2016): the words in force before the later change are the ones the first one would
+    # have replaced
+    for e in ev:
+        if e['row'][6] == 2 and e['row'][1] == 'subs' and e['row'][2]:
+            for f in ev:
+                if f['k'] == e['k'] and f['step'] == e['step'] + 1 and f['row'][1] == 'subs' and f['row'][2]:
+                    f['row'][2] = e['row'][2]
     ev.sort(key=lambda e: (e['order'], e not in ins, e['step'], e['row'][1] == 'renum', depth_of(root, e['k']) if e['k'] else 0), reverse=True)
     states = [(None, flat(root), False)]   # (event that ends this state, tokens, unavailable)
     holes = 0; floating = []; deferred = []
@@ -929,8 +950,7 @@ def act_article_text(act, art):
     body = re.split(r'\s(?:An Act further to amend|B\s?E it enacted|Be it enacted)\b', body)[0]   # the next Act runs on
     body = re.sub(r'^[^.()]{3,140}?\.—\s*', '', body.strip())                                # a heading printed inline
     body = re.sub(r'^[^.]{3,120}\.—\s*', '', body)                            # a heading printed inline ("Saving of laws ....—")
-    paras = re.split(SPLIT, body.strip())
-    return [x.strip() for x in paras if x.strip()] or None
+    return split_paras(body.strip()) or None
 
 
 ACT_WORDS = {}
@@ -964,6 +984,40 @@ OMIT_WORDS = {('240', 4): '(d) Daman and Diu;',
 # An article as its Act put it in, transcribed from the Gazette page image where the 2008 print is wrong or deeply
 # nested, with each paragraph's level: (act, article): [(level, text)]
 ACT_TEXT = {
+    # the 39th Amendment, s. 4 (source/acts/039.pdf, pages 2 and 3): the 2008 print runs the closing words of clause (1)
+    # into sub-clause (b) and has small slips ("a person, who holds", "election Petition")
+    (39, '329A'): [
+        (0, '(1) Subject to the provisions of Chapter II of Part V [except sub-clause (e) of clause (1) of article 102], no election—'),
+        (1, '(a) to either House of Parliament of a person who holds the office of Prime Minister at the time of such election or is appointed as Prime Minister after such election;'),
+        (1, '(b) to the House of the People of a person who holds the office of Speaker of that House at the time of such election or who is chosen as the Speaker for that House after such election;'),
+        (0, 'shall be called in question, except before such authority [not being any such authority as is referred to in clause (b) of article 329] or body and in such manner as may be provided for by or under any law made by Parliament and any such law may provide for all other matters relating to doubts and disputes in relation to such election including the grounds on which such election may be questioned.'),
+        (0, '(2) The validity of any such law as is referred to in clause (1) and the decision of any authority or body under such law shall not be called in question in any court.'),
+        (0, '(3) Where any person is appointed as Prime Minister or, as the case may be, chosen to the office of the Speaker of the House of the People, while an election petition referred to in clause (b) of article 329 in respect of his election to either House of Parliament or, as the case may be, to the House of the People is pending, such election petition shall abate upon such person being appointed as Prime Minister or, as the case may be, being chosen to the office of the Speaker of the House of the People, but such election may be called in question under any such law as is referred to in clause (1).'),
+        (0, '(4) No law made by Parliament before the commencement of the Constitution (Thirty-ninth Amendment) Act, 1975, in so far as it relates to election petitions and matters connected therewith, shall apply or shall be deemed ever to have applied to or in relation to the election of any such person as is referred to in clause (1) to either House of Parliament and such election shall not be deemed to be void or ever to have become void on any ground on which such election could be declared to be void or has, before such commencement, been declared to be void under any such law and notwithstanding any order made by any court, before such commencement, declaring such election to be void, such election shall continue to be valid in all respects and any such order and any finding on which such order is based shall be and shall be deemed always to have been void and of no effect.'),
+        (0, '(5) Any appeal or cross appeal against any such order of any court as is referred to in clause (4) pending immediately before the commencement of the Constitution (Thirty-ninth Amendment) Act, 1975, before the Supreme Court shall be disposed of in conformity with the provisions of clause (4).'),
+        (0, '(6) The provisions of this article shall have effect notwithstanding anything contained in this Constitution.'),
+    ],
+    # the 42nd Amendment, s. 5 (source/acts/042.pdf): the closing words of clause (1) are their own paragraph
+    (42, '31D'): [
+        (0, '(1) Notwithstanding anything contained in article 13, no law providing for—'),
+        (1, '(a) the prevention or prohibition of anti-national activities; or'),
+        (1, '(b) the prevention of formation of, or the prohibition of, anti-national associations,'),
+        (0, 'shall be deemed to be void on the ground that it is inconsistent with, or takes away or abridges any of the rights conferred by, article 14, article 19 or article 31.'),
+        (0, '(2) Notwithstanding anything in this Constitution, Parliament shall have, and the Legislature of a State shall not have, power to make laws with respect to any of the matters referred to in sub-clause (a) or sub-clause (b) of clause (1).'),
+        (0, '(3) Any law with respect to any matter referred to in sub-clause (a) or sub-clause (b) of clause (1) which is in force immediately before the commencement of section 5 of the Constitution (Forty-second Amendment) Act, 1976, shall continue in force until altered or repealed or amended by Parliament.'),
+        (0, '(4) In this article,—'),
+        (1, '(a) “association” means an association of persons;'),
+        (1, '(b) “anti-national activity”, in relation to an individual or association, means any action taken by such individual or association—'),
+        (2, '(i) which is intended, or which supports any claim, to bring about, on any ground whatsoever, the cession of a part of the territory of India or the secession of a part of the territory of India or which incites any individual or association to bring about such cession or secession;'),
+        (2, '(ii) which disclaims, questions, threatens, disrupts or is intended to threaten or disrupt the sovereignty and integrity of India or the security of the State or the unity of the nation;'),
+        (2, '(iii) which is intended, or which is part of a scheme which is intended, to overthrow by force the Government as by law established;'),
+        (2, '(iv) which is intended, or which is part of a scheme which is intended, to create internal disturbance or the disruption of public services;'),
+        (2, '(v) which is intended, or which is part of a scheme which is intended, to threaten or disrupt harmony between different religious, racial, language or regional groups or castes or communities;'),
+        (1, '(c) “anti-national association” means an association—'),
+        (2, '(i) which has for its object any anti-national activity;'),
+        (2, '(ii) which encourages or aids persons to undertake or engage in any anti-national activity;'),
+        (2, '(iii) the members whereof undertake or engage in any anti-national activity.'),
+    ],
     # the 59th Amendment, s. 3(1) (source/acts/059.pdf, pages 1 and 2): the 2008 print misnumbers its items and runs
     # on into s. 3(2), which is not part of the article
     (59, '359A'): [
@@ -993,6 +1047,13 @@ ACT_TEXT = {
 VERSION_FIX = [
     ('217', '1977-01-03', 'in succession.', 'in succession;', '42nd Amendment, s. 36(a): "or" inserted at the end of sub-clause (b)'),
     ('80', '1975-03-01', 'The Council of States', 'the Council of States', '35th Amendment, s. 3: "...Tenth Schedule, the Council of States"'),
+    # words the 7th and 19th Amendments omitted, as the 1949 Gazette prints them: the official note quotes them without
+    # the commas around them (or, for 368, as "Part A and Part B"; the Gazette, page 188, has "Parts A and B")
+    ('368', '1950-01-26', 'specified in Part A and Part B of the First Schedule', 'specified in Parts A and B of the First Schedule', 'Gazette of 26 November 1949, page 188'),
+    ('317', '1950-01-26', 'or Rajpramukh', 'or Rajpramukh,', 'Gazette of 26 November 1949, page 153'),
+    ('356', '1950-01-26', 'or Rajpramukh, as the case may be', 'or Rajpramukh, as the case may be,', 'Gazette of 26 November 1949, page 175'),
+    ('324', '1950-01-26', 'including the appointment of election tribunals', ', including the appointment of election tribunals', 'Gazette of 26 November 1949, page 159'),
+    ('324', '1956-11-01', 'including the appointment of election tribunals', ', including the appointment of election tribunals', 'Gazette of 26 November 1949, page 159'),
 ]
 NOT_IN_FORCE = {'268A': (88, '2004-01-15')}
 LEAVE_OUT = {}   # (370 was left out until 30 November 2026: it is now shown with a note on the 2019 orders)
@@ -1105,11 +1166,13 @@ def _end_rule(ps, i):
     m_ = re.match(r'\(\w{1,4}\)\s*(\S+)', s)
     item = l >= 1 and m_ and (m_.group(1)[:1].islower() or len(s.split()) <= 7)
     if item and nx and nx[0] == l and re.match(r'\(\w{1,4}\)', nt) and s.endswith('.') and not s.endswith('..'): return ('.', ';')
+    if item and nx and nx[0] == l and re.match(r'\(\w{1,4}\)', nt) and re.search(r'\w$', s) and (s.split() or [''])[-1].lower() not in FUNCTION: return ('', ';')   # an entry left bare where a later entry was added (269, 1983)
     if item and re.search(r'[^;]; ?$|^[^;]*;$', s) and not re.search(r'; (and|or)$', s) and not (nx and nx[0] == l and re.match(r'\(\w{1,4}\)', nt)):
         if nx and re.match(r'Provided', nt): return (';', ':')
         if nx is None or (nx[0] == 0 and re.match(r'\(\d+[A-Z]?\)', nt)): return (';', '.')   # the clause ends; not a definition list going on
     last = (s.split() or [''])[-1].lower()
     if nx and re.match(r'Provided', nt) and nx[0] <= l and re.search(r'\w$', s) and last not in FUNCTION: return ('', ':')
+    if nx and re.match(r'Provided', nt) and nx[0] <= l and s.endswith('.') and not s.endswith('..'): return ('.', ':')   # a proviso brought back (216, 1950)
     open_ = nx is None or (nx[0] <= l and not re.match(r'(Provided|Explanation)', nt, re.I))
     if not open_: return None
     if nx is None and re.search(r'(?:;|; and|; or|,|:)$', s): return (re.search(r'(?:;|; and|; or|,|:)$', s).group(), '.')
@@ -1168,7 +1231,12 @@ def tidy(ps, today):
 
 
 def version_fix(n, v):
-    """apply VERSION_FIX to a version: each correction must find its words exactly once, in one run"""
+    """apply VERSION_FIX to a version: each correction must find its words exactly once, in one run. The text as
+    adopted of an article transcribed by hand from the 1949 Gazette (370) takes the Gazette's levels, paragraph by
+    paragraph, when its paragraphs line up with them"""
+    h = E1950.get(n)
+    if v['from'] == '1950-01-26' and v['p'] and h and all(isinstance(p, list) for p in h) and len(h) == len(v['p']):
+        for p, (lvl, _) in zip(v['p'], h): p[0] = lvl
     for art, frm, old, new, _ in VERSION_FIX:
         if art != n or frm != v['from'] or not v['p']: continue
         hits = [r for p in v['p'] for r in p[1] if r[1] != 2 and old in r[0]]
