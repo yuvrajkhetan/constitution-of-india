@@ -30,6 +30,21 @@ def page_lines(p):
     return [(x, t) for x, t in out if not re.fullmatch(r'\d{3,4}', t)]  # a page number on a line of its own
 
 
+# The compilation's own misprints, each checked against the Gazette of India of 26 November 1949
+# (source/original_1949, PDF page given): (article, as the compilation prints it, as the Gazette prints it, page)
+PRINT_FIX = [
+    ('216', 'from time-to-time,', 'from time to time,', 38),
+    ('231', 'repsect', 'respect', 107),
+    ('232', 'subordiante', 'subordinate', 107),
+    ('238', 'immediatley', 'immediately', 55),
+    ('278', 'contirbution', 'contribution', 134),
+    ('306', 'ageement', 'agreement', 147),
+    ('314', 'immmediately', 'immediately', 151),
+    ('366', 'correspon-ding', 'corresponding', 183),
+    ('388', 'Schedueld', 'Scheduled', 201),
+]
+
+
 def build(vocab):
     lines = []
     for p in range(FIRST, LAST + 1):
@@ -68,6 +83,10 @@ def build(vocab):
         # paragraphs: a new one starts at each clause label, proviso and Explanation
         paras = re.split(SPLIT, text)
         out[n] = [re.sub(r'\) \((?=[ivx]+\))', ')(', re.sub(r' (?=[’,;:])| —', lambda m: m.group(0).strip(), s)).strip() for s in paras if s.strip()]
+    for art, bad, good, _ in PRINT_FIX:
+        hits = [i for i, p in enumerate(out[art]) if bad in p]
+        assert len(hits) == 1, ('PRINT_FIX', art, bad)   # one paragraph (238 has the misprint twice in it)
+        out[art][hits[0]] = out[art][hits[0]].replace(bad, good)
     return out, start
 
 

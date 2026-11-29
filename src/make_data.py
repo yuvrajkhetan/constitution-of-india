@@ -309,7 +309,10 @@ for st in _HA['steps']:
     t=_act_text(k); q=_nz(st['q'])
     assert q in t or (st.get('qgap') and _in_order(q,t)), ('hist_acts: amending words not in the Act', k, st['sec'], q[:80])
     for w in ('o','nw'):
-        if st.get(w): assert _nz(st[w]) in t or _in_order(_nz(st[w]),t), ('hist_acts: words not in the Act', k, st[w])
+        if st.get(w):
+            # the Gazette scan's text can misread a label ("(Hi)" for "(iii)"); the Lok Sabha compilation's copy then counts
+            tl=_nz(open(f'source/acts/text_ls/{k:03d}.txt').read()) if os.path.exists(f'source/acts/text_ls/{k:03d}.txt') else ''
+            assert any(_nz(st[w]) in x or _in_order(_nz(st[w]),x) for x in (t,tl) if x), ('hist_acts: words not in the Act', k, st[w])
     d=st.get('d','')
     if d:
         src=st['dsrc']

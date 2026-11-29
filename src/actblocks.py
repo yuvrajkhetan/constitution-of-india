@@ -9,6 +9,21 @@ import re, json, os, functools
 LS_PAGES = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(__file__), 'data/ls_act_pages.json'))).items()}
 
 
+# The Lok Sabha compilation's misprints in the Acts' wording, each checked against the Act's own copy
+# (act: [(as the compilation prints it, as the Act reads, where checked)])
+ACT_FIX = {
+    1: [('provisions of the part,', 'provisions of this Part,', 'acts/001.pdf, page 2 (printed page 532)')],
+}
+
+
+def fix_act(act, text):
+    for bad, good, _ in ACT_FIX.get(act, []):
+        pat = r'\s+'.join(map(re.escape, bad.split()))
+        assert len(re.findall(pat, text)) == 1, ('ACT_FIX', act, bad)
+        text = re.sub(pat, good, text)
+    return text
+
+
 @functools.lru_cache(None)
 def act_text(act):
     if act in LS_PAGES:
@@ -18,17 +33,20 @@ def act_text(act):
         # the compilation runs the next Act on from the same page: stop at the next Act's title
         out, titles = [], 0
         for t in lines:
+            if re.fullmatch(r'[IVXLC]+', t.strip()): continue      # the next Act's number, printed above its title
             if re.match(r'^THE CONSTITUTION \(', t):
                 titles += 1
                 if titles == 2: break
             out.append(t)
         text = '\n'.join(out)
         # the compilation's running heads, which can land mid-line
+        text = fix_act(act, text)
         return re.sub(r'\s*\b(?:CONSTITUTION AMENDMENT IN INDIA|AMENDMENT IN INDIA|CONSTITUTION AMENDMENT)\b\s*', ' ', text)
     f = f'source/acts/text/{act:03d}.txt'
     if not os.path.exists(f): return None
     out = []
     for line in open(f).read().split('\n'):
+        if len(line) - len(line.lstrip()) >= 80: continue   # the last word of a side heading, alone in the right margin
         segs = [x for x in re.split(r'\s{6,}', line.strip()) if x]
         out.append(max(segs, key=len) if len(segs) > 1 else (segs[0] if segs else ''))   # side headings sit in a gap
     return '\n'.join(out)
@@ -45,6 +63,13 @@ def sections(text):
 
 
 @functools.lru_cache(None)
+def bigrams():
+    T = json.load(open(os.path.join(os.path.dirname(__file__), 'site/text.json')))['a']
+    ws = ' '.join(re.sub(r'\{\d+\}|\[|\]|\*|[^\w\s-]', ' ', s).lower() for x in T.values() for _, s in x.get('p', [])).split()
+    return {p + ' ' + q for p, q in zip(ws, ws[1:])}
+
+
+@functools.lru_cache(None)
 def vocab():
     T = json.load(open(os.path.join(os.path.dirname(__file__), 'site/text.json')))['a']
     return {w.lower().strip('.,;:()“”"') for x in T.values() for _, s in x.get('p', []) for w in re.sub(r'\{\d+\}|\[|\]|\*', ' ', s).split()}
@@ -57,10 +82,44 @@ def join(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
+@functools.lru_cache(None)
+def gazette_text(act):
+    """the Gazette copy's text layer, for an Act we also read from the compilation (None if we hold no Gazette copy)"""
+    if act not in LS_PAGES or not os.path.exists(f'source/acts/{act:03d}.pdf') or not os.path.exists(f'source/acts/text/{act:03d}.txt'): return None
+    out = []
+    for line in open(f'source/acts/text/{act:03d}.txt').read().split('\n'):
+        if len(line) - len(line.lstrip()) >= 80: continue
+        segs = [x for x in re.split(r'\s{6,}', line.strip()) if x]
+        x = max(segs, key=len) if len(segs) > 1 else (segs[0] if segs else '')
+        if re.fullmatch(r'\d+[A-Z]*\.|Amend-|ment of|ments of|articles?|[\dA-Z, ]+and \d+[A-Z]*\.', x): x = ''   # a side heading's own line
+        out.append(x)
+    return '\n'.join(out).replace('"', '“')
+
+
+def _fill_dropped(b, gaz):
+    """the compilation now and then drops a word the Gazette copy prints ("the satisfaction of [the] administrator",
+    38th Amendment, s. 4): put back up to three words the Gazette has between two words both copies share, when each
+    is a word the Constitution uses (the Gazette scans have OCR slips, so nothing else is taken from them)"""
+    import difflib
+    g = [x for x in gaz if x['section'] == b['section'] and x['label'] == b['label'] and bool(x.get('words')) == bool(b.get('words'))]
+    if len(g) != 1: return b
+    a, z = b['text'].split(), g[0]['text'].split()
+    key = lambda w: re.sub(r'[^\w]', '', w.lower())
+    out = list(a)
+    for op, i1, i2, j1, j2 in reversed(difflib.SequenceMatcher(None, [key(w) for w in a], [key(w) for w in z], autojunk=False).get_opcodes()):
+        seq = [key(a[i1 - 1])] + [key(w) for w in z[j1:j2]] + [key(a[i1])] if 0 < i1 < len(a) else []
+        if op == 'insert' and seq and j2 - j1 <= 3 and all(key(w) in vocab() and w == key(w) and w not in ('and', 'or') for w in z[j1:j2]) \
+                and all(p + ' ' + q in bigrams() for p, q in zip(seq, seq[1:])):   # and every word pair it makes is one the Constitution uses
+            out[i1:i1] = z[j1:j2]
+    return dict(b, text=' '.join(out)) if out != a else b
+
+
 def blocks(act, art):
     t = act_text(act)
     if not t: return []
     out = _blocks(act, art, t)
+    gt = gazette_text(act)
+    if gt and out: out = [_fill_dropped(b, _blocks(act, art, gt)) for b in out]
     if not out:   # a new article: "after article 342 ... namely:— '342A. ...'"
         num = art.replace('-', '')
         base = re.match(r'\d+', num).group()
@@ -81,8 +140,15 @@ def _blocks(act, art, t):
         # quoted passages: from an opening quotation mark after "namely:—" / "substitute—" / "insert—" to its close
         for m in re.finditer(r'(?:namely\s*:?\s*[—-]+|substitute\s*[—-]+|insert\s*[—-]+|added\s*,?\s*namely\s*:?\s*[—-]+)\s*(?:new articles? [\dA-Z ]{1,8}\.\s*)?(\(\w+\)\s*)?[“"‘\']', s):
             rest = (m.group(1) or '') + s[m.end():]
-            end = re.search(r'[”"’\'](?=\s*\.\s*[”"’\']|\s*[;.,]|\s+and\b|\s*$|\s+[A-Z]{2,}|\s+\d{1,2}\.\s|\s+\([a-z]{1,3}\)\s)', rest)
+            # the closing mark matches the opening one, so a quotation inside the passage does not end it
+            close = '’\'' if s[m.end() - 1] in '‘\'' else '”"'
+            after = r'(?=\s*\.\s*[”"’\']|\s*[;.,]|\s+and\b|\s*$|\s+[A-Z]{2,}|\s+\d{1,2}\.\s|\s+\([a-z]{1,3}\)\s|\s+\(\d{1,2}\)\s)'
+            end = re.search('[' + close + ']' + after, rest) or re.search(r'[”"’\']' + after, rest)
             body = rest[:end.start()] if end else rest
+            if end and body.count('“') > body.count('”') and rest[end.start()] == '”':
+                # the compilation prints the same mark for both quotations, so the passage's own closing mark is lost
+                # where it ends on a quotation: keep that quotation's close and the passage's full stop
+                body = rest[:end.start() + 1] + ('.' if rest[end.start() + 1:end.start() + 2] == '.' else '')
             lab = re.match(r'(\(\w+\)|\d+[A-Z]*\.)', body)
             out.append({'section': no, 'label': lab.group(1) if lab else '', 'text': body.strip(), 'intro': s[max(0, m.start() - 160):m.start()]})
         # word-level instructions: 'for the words "X", the words "Y" shall be substituted' / 'the words "Y" shall be inserted'

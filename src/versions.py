@@ -202,10 +202,15 @@ def events_of(x):
 ACTFILL = {}      # unknown piece -> the Act's own words that fill it (found while undoing the Act's change)
 FILL_DATE = {}    # unknown piece -> the date its filling text reflects
 def para_tokens(paras, src):
-    out = []
+    out, letter = [], ''
     for p in paras:
         lab = re.match(r'\((\d+[A-Z]?|[a-z]{1,2}|[ivx]+)\)', p)
-        lvl = 0 if not lab or re.fullmatch(r'\d+[A-Z]?', lab.group(1)) else (2 if re.fullmatch(r'[ivx]+', lab.group(1)) and lab.group(1) not in ('i', 'v', 'x') else 1)
+        g = lab.group(1) if lab else ''
+        # "(i)", "(v)" and "(x)" are letters only straight after "(h)", "(u)" and "(w)"; otherwise sub-clause numbers
+        roman = re.fullmatch(r'[ivx]+', g) and not (len(g) == 1 and letter == chr(ord(g) - 1))
+        lvl = 0 if not lab or re.fullmatch(r'\d+[A-Z]?', g) else (2 if roman and letter else 1)
+        if lvl == 1 and not roman: letter = g
+        elif lvl == 0: letter = ''
         out.append(Tok('P', lvl)); out += [Tok('w', w, src) for w in p.split()]
     return out
 
@@ -236,6 +241,56 @@ def act_passages(act, art):
     return out
 
 
+FILL_LVL = {}
+def own_level(toks, t):
+    """the level of the paragraph a word starts, or None if the word does not start one"""
+    i = toks.index(t)
+    return toks[i - 1].t if i > 0 and toks[i - 1].k == 'P' else None
+
+
+def same_change(here, j1, j2):
+    """passages that one Amendment changed on one day always appear together, so they can share the gap whole"""
+    ds = {p.src['date'] if isinstance(p.src, dict) else None for p in here}
+    if len(ds) != 1 or None in ds: return None
+    return {p: ((j1, j2) if i == 0 else (j2, j2)) for i, p in enumerate(here)}
+
+
+def split_shared(here, j1, j2, EW, ET):
+    """unknown passages side by side share one gap in the older text: give each its own paragraphs, cut where a
+    paragraph at the gap's outer level starts ("(21) ... (c) ...", then "(22) ..." in article 366); None if the gap
+    does not cut into that many"""
+    lvl, start = {}, {}
+    cur, first = 0, True
+    for t in ET:
+        if t.k == 'P': cur = t.t; first = True
+        elif t.k == 'w':
+            if first: start[id(t)] = cur
+            first = False
+    idx = [j for j in range(j1, j2) if id(EW[j][1]) in start and (j == j1 or EW[j][1] is not EW[j - 1][1])]
+    if not idx or idx[0] != j1: return None
+    # first by what each passage is: the note or Act step names its clause ("cls. (2) and (3)", "Explanation to cl. (1)")
+    def first_label(p):
+        e = p.src if isinstance(p.src, dict) else None
+        if not e: return None
+        txt = (e['row'][8] or '') + ' ' + (T[CUR_ART[0]]['f'][e['k'] - 1] if e.get('k') and T[CUR_ART[0]].get('f') else '')
+        m = re.search(r'\b(Explanation|[Pp]roviso)|\bcl(?:auses?|s?\.)\s*\((\w+)\)', txt)
+        return None if not m else ('Explanation' if m.group(1) == 'Explanation' else 'Provided' if m.group(1) else f'({m.group(2)})')
+    labs = [first_label(p) for p in here]
+    if all(labs):
+        cuts, k = [], 0
+        for lab in labs:
+            hit = next((j for j in idx if j >= k and EW[j][1].t.startswith(lab)), None)
+            if hit is None: break
+            cuts.append(hit); k = hit + 1
+        if len(cuts) == len(here) and cuts[0] == j1:
+            return {p: (a, b) for p, a, b in zip(here, cuts, cuts[1:] + [j2])}
+    top = min(start[id(EW[j][1])] for j in idx)
+    cuts = [j for j in idx if start[id(EW[j][1])] == top]
+    if len(cuts) != len(here): return None
+    ends = cuts[1:] + [j2]
+    return {p: (a, b) for p, a, b in zip(here, cuts, ends)}
+
+
 def align_fill(content, base):
     """line content (with unknown pieces) up against the Act's passage; every known word must match, bar two tiny
     variants; returns {piece: tokens} or None"""
@@ -252,12 +307,17 @@ def align_fill(content, base):
         here = [p for p, at in ph.items() if i1 <= at < i2]
         known = sum(1 for i in range(i1, i2) if not kw[i].startswith('\x00'))
         if here and known <= 2:
+            if len(here) > 1:
+                sp = split_shared(sorted(here, key=lambda p: ph[p]), j1, j2, EW, base) or same_change(here, j1, j2)
+                if sp is None: return None
+                fill.update(sp); continue
             fill[here[0]] = (j1, j2)
-            for p in here[1:]: fill[p] = (j2, j2)       # side by side: they share the one gap
             continue
         if not here and max(i2 - i1, j2 - j1) <= 1 and small < 2: small += 1; continue
         return None
     if set(fill) != set(ph): return None
+    for p, (j1, j2) in fill.items():
+        if j2 > j1: FILL_LVL[p] = own_level(base, EW[j1][1])
     return {p: ([t for t in base[base.index(EW[j1][1]):base.index(EW[j2 - 1][1]) + 1]] if j2 > j1 else []) for p, (j1, j2) in fill.items()}
 
 
@@ -266,7 +326,12 @@ def recover(content, e, art):
     if not any(t.k == '?' for t in content): return True
     act = e['row'][0]
     if not isinstance(act, int): return False
-    for t in act_passages(act, art):
+    ps = act_passages(act, art)
+    lab = re.search(r'\((\w+)\)', e['row'][8] or '')
+    if lab and any(p_.startswith(lab.group(0)) for p_ in ps):
+        # the step names its clause ("clause (26A)"): only that clause's passage, never another this Act also inserted
+        ps = [p_ for p_ in ps if p_.startswith(lab.group(0))]
+    for t in ps:
         f = align_fill(content, para_tokens(split_paras(t), '1950'))
         if f is not None:
             ACTFILL.update(f)
@@ -277,7 +342,7 @@ def recover(content, e, art):
 
 def rebuild(n):
     x = T[n]; heads = set(x.get('h') or [])
-    ACTFILL.clear(); FILL_DATE.clear(); LABEL.clear()
+    ACTFILL.clear(); FILL_DATE.clear(); LABEL.clear(); FILL_LVL.clear()
     paras = [list(p_) for p_ in x.get('p', [])]
     heads = set(heads)
     if paras and re.match(r'^[^()]{0,160}?\.—', re.sub(r'\{\d+\}', '', paras[0][1])):
@@ -495,8 +560,12 @@ def check(n, toks, floating, base=None):
             if len(here) > 1 and max(sides) - min(sides) != len(here) - 1:
                 raise ValueError(f'two unknown passages meet near "{" ".join(ew[max(0, j1 - 4):j1 + 4])}"')
             if known > 3: raise ValueError(f'{known} rebuilt words do not match near "{" ".join(w for w in kw[i1:i1 + 6] if not w.startswith(chr(0)))}"')
+            if len(here) > 1:                               # side by side: each takes its own paragraphs
+                SIDE[0] += 1
+                sp = split_shared(sorted(here, key=lambda p: ph[p]), j1, j2, EW, ET) or same_change(here, j1, j2)
+                if sp is None: raise ValueError(f'two unknown passages share one gap near "{" ".join(ew[max(0, j1 - 4):j1 + 4])}"')
+                fill.update(sp); continue
             fill[here[0]] = (j1, j2)
-            for p in here[1:]: fill[p] = (j2, j2)           # side by side: they share the one gap
             continue
         SMALL = {'the', 'a', 'an', 'of', 'and', 'or', 'in', 'to'}
         if i1 == i2 and 0 < i1 < len(kt) and kt[i1 - 1].src is not None and kt[i1 - 1].src is kt[i1].src and j2 - j1 == 1 and ew[j1] in SMALL:
@@ -546,6 +615,8 @@ def check(n, toks, floating, base=None):
     for p in ph:
         if p not in fill: raise ValueError('an unknown passage lines up with nothing in the 1950 text')
     fills = {p: [t for t in ET[ET.index(EW[j1][1]):ET.index(EW[j2 - 1][1]) + 1]] if j2 > j1 else [] for p, (j1, j2) in fill.items()}
+    for p, (j1, j2) in fill.items():
+        if j2 > j1: FILL_LVL[p] = own_level(ET, EW[j1][1])
     return fills, prefer, restore, printing
 
 
@@ -598,6 +669,7 @@ def scope(region, w):
     return subtree(P, hit[0])
 
 
+SIDE = [0]
 CUR_ART = ['']
 CUR_ACT = [None]
 def apply_forward(region, e):
@@ -611,7 +683,12 @@ def apply_forward(region, e):
         if len(pos) != 1: return None
         i = pos[0]; idx = [j for j, _ in tw]; k = idx.index(i)
         end = idx[k + ln - 1]
-        part = part[:i] + (words(nw, e) if v != 'omit' else []) + part[end + 1:]
+        new = words(nw, e) if v != 'omit' else []
+        # punctuation printed on the last replaced word but outside the quoted words ("Assam;" for "... Assam") stays
+        tail = re.search(r'[;:,.]+$', part[end].t) if part[end].k == 'w' else None
+        if tail and new and not re.search(r'[;:,.]$', o.strip()) and not re.search(r'[;:,.]$', new[-1].t):
+            new[-1].t += tail.group()
+        part = part[:i] + new + part[end + 1:]
         return region[:lo] + part + region[hi:]
     m = re.search(r'after the words? [“"]([^”"]+)[”"]', w or '')
     if v in ('ins', 'add') and nw and m:
@@ -698,7 +775,14 @@ def render(toks, frm, e_of_state, fills, prefer, restore, deferred):
             WHY.append(f"the {e['row'][0]} Amendment's change ({e['row'][1]} {e['row'][8]}) cannot be applied to the 1950 wording"); return None
     res = []
     for t in out:
-        if t.k == '?': res += regions[t]
+        if t.k == '?':
+            reg = regions[t]
+            # a whole paragraph filled from another print, whose levels count differently (article 366 numbers its
+            # definitions one level in): its paragraphs keep their places relative to the one it stands in
+            if reg and res and res[-1].k == 'P' and FILL_LVL.get(t) is not None and res[-1].t != FILL_LVL[t]:
+                d = res[-1].t - FILL_LVL[t]
+                reg = [Tok('P', max(0, x.t + d)) if x.k == 'P' else x for x in reg]
+            res += reg
         elif t in prefer:
             if prefer[t]: res += prefer[t]
         else: res.append(t)
@@ -744,7 +828,8 @@ def act_article_text(act, art):
     if act not in _LS_LINES:
         end = LS_PAGES.get(act + 1, LS_PAGES[act] + 40)
         _LS_LINES[act] = [t for p in range(LS_PAGES[act], end + 1) for _, t in make_1950.page_lines(p)
-                          if not (t.isupper() and len(t) > 3) and not re.match(r'^(PART|CHAPTER)\b', t)]
+                          if not (t.isupper() and len(t) > 3) and not re.match(r'^(PART|CHAPTER)\b', t)
+                          and not re.fullmatch(r'[IVXLC]+', t.strip())]          # the next Act's number above its title
     text = ''
     for t in _LS_LINES[act]:   # join lines; keep a line-end hyphen unless the joined word is a real word
         if text.endswith('-'):
@@ -752,6 +837,8 @@ def act_article_text(act, art):
             text = text[:-1] + ('' if (a_ + b_).lower().strip('.,;:') in VOCAB else '-') + t
         else: text = (text + '\n' + t) if text else t
     text = re.sub(r'\b(\d{2,3})[ -]([A-Z]{1,3})\.', r'\1\2.', text)         # "243 B." and "243-O." -> "243B.", "243O."
+    import actblocks
+    text = actblocks.fix_act(act, text)
     num = art.replace('-', '')
     m = [x for x in re.finditer(r'(?:^|\n)[“"‘\']?' + re.escape(num) + r'\.\s', text)]
     if len(m) != 1: return None
@@ -847,7 +934,78 @@ def versions(n):
         WHY.clear()
         res = None if unavail else render(toks, frm, e, fills, prefer, restore, deferred)
         out.append({'from': frm, 'to': to, 'acts': acts, 'p': paras_of(res, today_words, today_ids) if res is not None else None, 'why': None if res is not None else (WHY[-1] if WHY else 'a change whose wording no note or Act records')})
+    for v in out[1:]:
+        if v['p']: v['p'] = tidy(v['p'], out[0]['p'])
+    # a change dated before the article itself came into force (the 70th Amendment changed article 239AA on 21 December
+    # 1991; the 69th brought it into force on 1 February 1992) is part of the text from its first day
+    k = len(out) - 1
+    while k > 0:
+        older, newer = out[k], out[k - 1]
+        if older['from'] > newer['from']:
+            newer['from'] = older['from']
+            if added: newer['acts'] = older['acts'] + [a for a in newer['acts'] if a not in older['acts']]
+            del out[k]
+        k -= 1
+    for newer, older in zip(out, out[1:]):
+        assert older['to'] == day_before(newer['from']) and older['from'] <= older['to'], ('versions out of order', n, older['from'], older['to'], newer['from'])
     return out, None
+
+
+def _ptext(p):
+    return ' '.join(r[0] for r in p[1])
+
+
+def _end_rule(ps, i):
+    """the full stop a paragraph should end with once the words that followed it are gone: a colon or semicolon left
+    with no proviso or item after it, or a paragraph whose closing words (and full stop) a later Act added"""
+    l, s, nx = ps[i][0], _ptext(ps[i]), ps[i + 1] if i + 1 < len(ps) else None
+    open_ = nx is None or (nx[0] <= l and not re.match(r'(Provided|Explanation)', _ptext(nx), re.I))
+    if not open_: return None
+    if nx is None and re.search(r'(?:;|; and|; or|,|:)$', s): return re.search(r'(?:;|; and|; or|,|:)$', s).group()
+    if s.endswith(':'): return ':'
+    # a sentence cut short where a later Act's closing words were undone ("make a declaration to that effect")
+    last = (s.split() or [''])[-1].lower()
+    if re.search(r'\w$', s) and last not in FUNCTION and (nx is None or re.match(r'\(\d+[A-Z]?\)', _ptext(nx))): return ''
+    return None
+
+
+FUNCTION = set('and or nor but to of the a an by with for in on at as from under into upon than that which who whose any such this these those its his her their be being been is are was were shall may'.split())
+
+
+def tidy(ps, today):
+    """brackets and ends of paragraphs in an earlier version. The official text brackets words an Act inserted; a
+    bracket opened in an earlier paragraph (or the heading) can close at the end of a paragraph the version keeps.
+    The official text's own brackets ("[whether before or after ...]") always pair up within a paragraph."""
+    out = []
+    for l, runs in ps:
+        depth, rs = 0, []
+        for t, ch in runs:
+            keep = []
+            for c in t:
+                if c == '[': depth += 1
+                elif c == ']':
+                    if depth == 0: continue
+                    depth -= 1
+                keep.append(c)
+            x = re.sub(r'\s+(?=[.,;:])|\s+$', '', ''.join(keep)).strip()
+            x = re.sub(r'(”?)\.\.(?!\.)', r'\1.', x)      # a full stop from the restored words and one from today's
+            x = re.sub(r',,', ',', x)
+            rs.append([x, ch])
+        if depth:   # an unclosed "[" opens words a later Act added
+            for r in rs: r[0] = r[0].replace('[', '')
+        out.append([l, [r for r in rs if r[0]]])
+    out = [p for p in out if p[1]]
+    for p in out:   # a note quotes a proviso's opening in lower case ("for “provided further that”", article 124)
+        p[1][0][0] = re.sub(r'^(provided|explanation)\b', lambda m: m.group(1).capitalize(), p[1][0][0])
+    same = {_ptext(today[i]) for i in range(len(today)) if _end_rule(today, i) is not None}   # how today's text ends its own
+    for i in range(len(out)):
+        e = _end_rule(out, i)
+        if e is None or _ptext(out[i]) in same: continue
+        last = out[i][1][-1]
+        last[0] = last[0][:len(last[0]) - len(e)].rstrip() if e else last[0]
+        if not last[0]: out[i][1].pop()
+        if not _ptext(out[i]).endswith('.'): out[i][1].append(['.', 1])
+    return out
 
 
 def transition_check(data):
