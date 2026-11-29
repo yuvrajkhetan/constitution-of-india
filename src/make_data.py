@@ -333,6 +333,8 @@ def _other_step(st):
     elif st.get('o'): assert core['o'] in q, ('hist_acts other: words before not in the Act', st['o'])
     if st.get('nw'): assert core['nw'] in q or any(core['nw'] in ft(f) for f in st.get('nwfiles',[])), ('hist_acts other: words after not in the Act', st['nw'])
     if st.get('dact'): assert _nz(st['dact']) in ft(st.get('tfile',st['file'])), ('hist_acts other: date not in the Act', st['dact'])
+    elif st.get('dpub'):    # the Act left the date to an order we do not hold: official publications that give it
+        for f,phrase in st['dpub']: assert re.sub(r'\s+',' ',phrase) in re.sub(r'\s+',' ',ft(f)), ('hist_acts other: date not in the publication', f, phrase)
     else: assert st['d'] in _note_dates[st['dnote']], ('hist_acts other: no official note gives this date', st['dnote'], st['d'])
     x=st.get('x',''); assert '—' not in x
     TA[art].setdefault('fa',[]).append([st['name'],st['v'],st.get('o',''),st['d'],0,'',0,x,st.get('w',''),st.get('nw',''),0,st['sec'],'src/source/acts/other/'+st['file'],st['chip']])
@@ -390,7 +392,7 @@ for P in c['parts']:
     ids=[n for C in P['ch'] for S in C['s'] for n in S['a'] if n in VER]
     if not ids: continue
     # newest first; today's version carries no text (the page shows the official text itself)
-    out={n:[dict(f=x['from'],t=x['to'],a=x['acts'],**({'p':x['p']} if i and x['p'] is not None else {}),**({'w':x['why']} if i and x['p'] is None else {}),**({'nf':1} if x.get('nf') else {})) for i,x in enumerate(VER[n])] for n in ids}
+    out={n:[dict(f=x['from'],t=x['to'],a=x['acts'],**({'p':x['p']} if i and x['p'] is not None else {}),**({'w':x['why']} if i and x['p'] is None else {}),**({'nf':1} if x.get('nf') else {}),**({'pre':x['pre']} if x.get('pre') else {})) for i,x in enumerate(VER[n])] for n in ids}
     json.dump(dict(a=out),open(f"site/v/{P['n']}.json",'w'),ensure_ascii=False,separators=(',',':'))
 print('core',os.path.getsize('site/core.json'),'text',os.path.getsize('site/text.json'))
 for f in facts: print(f)

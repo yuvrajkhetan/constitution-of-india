@@ -1649,7 +1649,7 @@ function vActs(a) {
   oth.forEach(x => out.push("the " + x));
   return out.join(" and ");
 }
-const vShort = (n, v, i) => i === VF[n].length - 1 && !v.a.length ? "As adopted" : v.a.length ? (typeof v.a[0] === "number" ? nth(v.a[0]) + " Amendment" : "Act of Parliament") + (v.a.length > 1 ? " and more" : "") : "";
+const vShort = (n, v, i) => i === VF[n].length - 1 && !v.a.length ? "As adopted" : v.a.length ? (typeof v.a[0] === "number" ? nth(v.a[0]) + " Amendment" : / Order,/.test(v.a[0]) ? "Order" : "Act of Parliament") + (v.a.length > 1 ? " and more" : "") : "";
 const vLongDate = d => `${+d.slice(8, 10)} ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 const vRuns = (runs, plain) => runs.map(([t, c], k) => (k && !/^[.,;:)\]’”—]/.test(t) ? " " : "") + (c && !plain ? `<mark class="chg">${esc(t)}</mark>` : esc(t))).join("");
 const HISTI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>';
@@ -1682,7 +1682,8 @@ function vLabel(n, i) {
 function vBanner(n) {
   const i = VS.i; if (!i) return "";
   const D = vData(n), v = D[i], L = VF[n].length, first = i === L - 1;
-  const by = first && !v.a.length ? "as adopted" : first ? "as added by " + vActs(v.a) : "after " + vActs(v.a);
+  // 168: the text as adopted, with the change an Order made the day before the Constitution came into force
+  const by = (first && !v.a.length ? "as adopted" : first ? "as added by " + vActs(v.a) : "after " + vActs(v.a)) + (v.pre ? `, with the change ${vActs(v.pre)} made the day before the Constitution came into force` : "");
   const marked = v.p && !vOmitted(n) && v.p.some(p => p[1].some(r => r[1]));   // an omitted article has no text today to compare with
   const hist = $("#hh") ? ` <button class="lnk" type="button" data-vhist>What changed: History</button>` : "";
   // an article whose text today still prints words the Supreme Court struck down (the box above the text explains)

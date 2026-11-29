@@ -137,6 +137,8 @@ Supplied by the owner on 29 November 2026. `acts/other/*.txt` are their text lay
 
 - Supplied 29 November 2026 (third batch): `acts/other/Goa_Daman_and_Diu_Reorganisation_Act_1987_Goa_Gazette.pdf`, the Act as passed (assent 23 May 1987), republished by the Government of Goa, Law Department, in the Official Gazette, Series I No. 15 (Extraordinary), 9 July 1987, with s. 63 in full; `acts/other/State_of_Mizoram_Act_1986_Mizoram_Gazette.pdf`, the Act as passed, republished in The Mizoram Gazette, Extraordinary, Vol. XV, Issue No. 68, 24 October 1986 (notification No. LJA. 13/82/144), with s. 39 (transcribed from the page images in `..._s39.txt`: its text layer is garbled); `acts/other/Madras_State_Alteration_of_Name_Act_1968_Acts_of_Parliament_1968_pp423-424.pdf`, pages 423 and 424 of Acts of Parliament, 1968 (the owner's copy of the volume), with s. 4 and the commencement footnote (14 January 1969, S.O. 4653 of 30 December 1968), transcribed in the matching `.txt`; `acts/other/Legislative_Councils_Act_1957_p274.png` and `_p275.png`, the Legislative Councils Act, 1957 (37 of 1957), s. 3(1), which added "Andhra Pradesh" to article 168 "as from such date as the President may by order appoint" (transcribed in `Legislative_Councils_Act_1957.txt`).
 
+- Supplied 29 November 2026 (fourth batch), for the date the Legislative Councils Act, 1957 left to an order of the President: `acts/other/CEO_Andhra_Pradesh_Handbook_for_Candidates_APLC_2011_cover_and_p7.pdf`, Chief Electoral Officer, Andhra Pradesh, *Handbook for Candidates at Elections to the Andhra Pradesh Legislative Council* (reprinted February 2011), cover and page 7, para. 2.1: "The Council was thus constituted from the 1st day of July, 1958"; and `acts/other/ECI_Electoral_Statistics_Pocket_Book_2022_cover_and_p89.pdf`, Election Commission of India, *Electoral Statistics Pocket Book 2022*, cover and page 89, Table 9.1: Andhra Pradesh Legislative Council, "Constitution on 1st July, 1958". Only these pages are kept from the owner's full copies.
+
 ## Judgments
 
 - `judgments/Special_Reference_1_of_2025_opinion_2025-11-20.pdf`: *In re Assent, Withholding or Reservation of Bills* (Special Reference No. 1 of 2025), opinion of 20 November 2025, 2025 INSC 1333, from https://api.sci.gov.in/supremecourt/2025/39157/39157_2025_1_1501_66169_Judgement_20-Nov-2025.pdf .
@@ -145,7 +147,7 @@ Supplied by the owner on 29 November 2026. `acts/other/*.txt` are their text lay
 
 ## Not found (28 November 2026)
 
-- Still needed (29 November 2026): the President's order under s. 3(1) of the Legislative Councils Act, 1957 appointing the date the Andhra Pradesh Legislative Council came into being (secondary sources say 1 July 1958). Without it, article 168's earlier versions cannot be dated.
+- The President's order under s. 3(1) of the Legislative Councils Act, 1957 itself (1958) was not found; the date, 1 July 1958, comes from the Election Commission and the Chief Electoral Officer of Andhra Pradesh (above).
 
 - The Hindi half of the 10 September 2026 diglot edition: only on legislative.gov.in, which refuses automated downloads.
 - Individual official copies of Acts 21, 35, 36, 37, 42, 70, 77, 85, 86 and 87 (all are in the Lok Sabha compilation).

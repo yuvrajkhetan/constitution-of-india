@@ -384,7 +384,12 @@ def rebuild(n):
         root = Node(None, 'root')                                    # only an editorial line: no wording today
     ev = events_of(x)
     for e in ev:      # words an official note leaves unquoted, given by the Act that last wrote them
-        if e['k'] and (n, e['k']) in OMIT_WORDS and e['row'][1] == 'omit' and not e['row'][2]: e['row'][2] = OMIT_WORDS[(n, e['k'])]
+        if e['k'] and (n, e['k']) in OMIT_WORDS and e['row'][1] == 'omit' and (not e['row'][2] or OMIT_WORDS[(n, e['k'])].rstrip(',;') == e['row'][2]):
+            e['row'][2] = OMIT_WORDS[(n, e['k'])]
+        elif e['k'] and e['row'][1] == 'omit' and e['row'][2]:
+            # the History keeps the words without the comma the note quotes with them ("The words "Tamil Nadu," omitted")
+            q = re.search(r'[“"]([^”"]+)[”"]', x['f'][e['k'] - 1])
+            if q and q.group(1).rstrip(',;') == e['row'][2] and q.group(1) != e['row'][2]: e['row'][2] = q.group(1)
     # an article cannot change before it exists: a change deemed in force before the article was inserted (the 70th
     # Amendment's change to 239AA, deemed from 21 December 1991, before the 69th's 239AA took effect) comes after it
     ins = [e for e in ev if e['row'][1] in ('ins', 'add') and ((e['k'] in heads and e['step'] == 0 and e['k'] == 1) or (e['k'] is None and (not e['row'][8] or str(e['row'][8]).startswith('a new article'))))]
@@ -546,6 +551,9 @@ def rebuild(n):
                 if len(pos) != 1: return None, f"the {a} Amendment's new words \"{nw}\" are found {len(pos)} times"
                 i = pos[0]
                 rep = [] if v in ('ins', 'add') else (words(o, e) if o else [Tok('?', 'gap', e)])
+                last = seq[i + len(tgt) - 1]      # "Tamil Nadu," became "Madras": the comma that followed stays
+                if rep and rep[-1].k == 'w' and last.k == 'w' and last.t != tgt[-1] and last.t.startswith(tgt[-1].rstrip('.;:,')) and not re.search(r'[.;:,]$', rep[-1].t):
+                    rep[-1].t += last.t[len(tgt[-1].rstrip('.;:,')):]
                 if not splice(root, seq[i], len(tgt), rep):
                     root = Node(None, 'root', seq[:i] + rep + seq[i + len(tgt):])
             elif v in ('omit', 'renum') and not o and re.search(r'\((\w+)\)', w or '') and not any(t.k == '?' for t in seq):
@@ -926,7 +934,10 @@ def day_before(d):
 # Words an official note's omission does not quote, from the Act that put them there (article, note): article 240's
 # entry (d), omitted in 2020, as the Goa, Daman and Diu Reorganisation Act, 1987, s. 63(e)(i) wrote it. The edition
 # prints the whole entry's place in the bracket ("[(d) **** ;]"), so the whole entry comes back
-OMIT_WORDS = {('240', 4): '(d) Daman and Diu;'}
+OMIT_WORDS = {('240', 4): '(d) Daman and Diu;',
+              # 168's note 3 quotes "Bombay" without the comma that followed it in the list (the 1950 text: "Bihar,
+              # Bombay, Madras"); the edition took the comma out with the word
+              ('168', 3): 'Bombay,'}
 NOT_IN_FORCE = {'268A': (88, '2004-01-15')}
 LEAVE_OUT = {'370': 'changed in 2019 by Presidential orders declaring most of it inoperative, which a "text as it stood" view cannot show fairly'}
 def versions(n):
@@ -983,7 +994,9 @@ def versions(n):
         out = []
         while i < len(states) and states[i][0]['date'] == d:
             a_ = states[i][0]['row'][0]   # a step two Acts made the same day names both ("... Act, 1986 and ... Act, 1986")
-            out += re.split(r'(?<=, \d{4}) and ', a_) if isinstance(a_, str) else [a_]; i += 1
+            if not states[i][0].get('pendins'):          # an Act whose words never came into force made no version
+                out += re.split(r'(?<=, \d{4}) and ', a_) if isinstance(a_, str) else [a_]
+            i += 1
         return list(dict.fromkeys(out))
     first = states[1][0]['date'] if len(states) > 1 else start
     groups = [(first, None, states[0][1], states[0][2], None, acts_on(1, first) if len(states) > 1 else start_acts)]
@@ -1010,6 +1023,7 @@ def versions(n):
         if older['from'] > newer['from']:
             newer['from'] = older['from']
             if added: newer['acts'] = older['acts'] + [a for a in newer['acts'] if a not in older['acts']]
+            else: newer['pre'], newer['acts'] = newer['acts'], older['acts']   # 168: C.O. 3, the day before 26 January 1950
             del out[k]
         k -= 1
     for newer, older in zip(out, out[1:]):
@@ -1055,7 +1069,9 @@ def tidy(ps, today):
                 keep.append(c)
             x = re.sub(r'\s+(?=[.,;:])|\s+$', '', ''.join(keep)).strip()
             x = re.sub(r'(”?)\.\.(?!\.)', r'\1.', x)      # a full stop from the restored words and one from today's
-            x = re.sub(r',,', ',', x)
+            x = re.sub(r',{2,}', ',', x)
+            # "the States of, Bihar": a name taken out from in front of its comma (168); "of, or" and "and, until" stay
+            x = re.sub(r'\bStates of\s*,(?=\s+[A-Z])', 'States of', x)
             rs.append([x, ch])
         if depth:   # an unclosed "[" opens words a later Act added
             for r in rs: r[0] = r[0].replace('[', '')
