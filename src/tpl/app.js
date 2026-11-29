@@ -1661,7 +1661,7 @@ const vLongDate = d => `${+d.slice(8, 10)} ${["January", "February", "March", "A
 const vRuns = (runs, plain) => runs.map(([t, c], k) => c === 2 ? (plain ? "" : `<button class="addl" type="button" data-addl="${esc(t)}" aria-expanded="false" aria-label="Words added here later"></button>`) : (k && !/^[.,;:)\]’”—]/.test(t) ? " " : "") + (c && !plain ? `<mark class="chg">${esc(t)}</mark>` : esc(t))).join("");
 const HISTI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/></svg>';
 // the way in: a small link in the heading row (an omitted article, which has no text today, gets a full line)
-const vEntry = n => `<button class="vbtn" type="button" data-vopen aria-expanded="false">${HISTI}<span>Earlier versions</span></button>`;
+const vEntry = n => `<button class="vbtn" type="button" data-vopen aria-expanded="false">${HISTI}<span>Earlier wording</span></button>`;
 const vLine = n => `<button class="tl1" type="button" data-vopen aria-expanded="false">${HISTI}<span>See the text before it was omitted</span><span class="n">${VF[n].length - 1} version${VF[n].length > 2 ? "s" : ""}</span></button>`;
 // "25 January 1980 to 19 December 1989" / "25 January 2020 to today"
 const vRange = (n, i) => `${vLongDate(vFrom(n, i))} to ${i ? vLongDate(vData(n)[i].t) : "today"}`;
@@ -1675,12 +1675,13 @@ function vLabel(n, i) {
   return `${vRange(n, i)}, ${vBy(n, i)}${vData(n)[i].p ? "" : " (not available)"}`;
 }
 const vYear = (n, i) => i === 0 ? (vOmitted(n) ? "Now" : "Today") : vFrom(n, i).slice(0, 4);
+const VCH = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}"/></svg>`;
 function vCard(n) {
   const L = VF[n].length, i = VS.i, D = vData(n);
-  const top = `<div class="vtop"><span>${vOmitted(n) ? "The text before it was omitted" : "Earlier versions"}</span><button class="lnk" type="button" data-vclose>Close</button></div>`;
-  if (!D) return `<div class="vcard">${top}<p class="vload">${vErr ? "The earlier versions didn't load. <button class=\"lnk\" type=\"button\" data-vopen>Try again</button>" : "Loading the earlier versions…"}</p></div>`;
+  const top = `<div class="vtop"><span>${vOmitted(n) ? "The text before it was omitted" : n === "Preamble" ? "Earlier wording of the Preamble" : "Earlier wording of Article " + esc(n)}</span><button class="lnk" type="button" data-vclose>Close</button></div>`;
+  if (!D) return `<div class="vcard">${top}<p class="vload">${vErr ? "The earlier wording didn't load. <button class=\"lnk\" type=\"button\" data-vopen>Try again</button>" : "Loading the earlier wording…"}</p></div>`;
   const dots = VF[n].map((d, j) => `<button type="button" class="vdot${j === i ? " sel" : ""}" data-vi="${j}" aria-label="${esc(vYear(n, j) + ": " + vLabel(n, j))}"${j === i ? ' aria-current="true"' : ""}><i></i></button>`).reverse().join("");
-  return `<div class="vcard">${top}<div class="vstep"><button type="button" class="vs-b" data-vstep="1" aria-label="Earlier version"${i === L - 1 ? " disabled" : ""}>‹</button><div class="vs-m" aria-live="polite"><div class="vs-y">${vYear(n, i)}</div><div class="vs-s">${esc(i ? vRange(n, i) : vLabel(n, 0))}</div></div><button type="button" class="vs-b" data-vstep="-1" aria-label="Later version"${i === 0 ? " disabled" : ""}>›</button></div><div class="vdots" role="group" aria-label="All versions, oldest first">${dots}</div>${n === "370" ? V370 : ""}</div>`;
+  return `<div class="vcard">${top}<div class="vstep"><button type="button" class="vs-b" data-vstep="1" aria-label="Earlier version"${i === L - 1 ? " disabled" : ""}>${VCH(1)}</button><div class="vs-m" aria-live="polite"><div class="vs-y">${vYear(n, i)}</div><div class="vs-s">${esc(i ? vRange(n, i) : vLabel(n, 0))}</div></div><button type="button" class="vs-b" data-vstep="-1" aria-label="${i === 1 ? "Back to today's text" : "Later version"}"${i === 0 ? " disabled" : ""}>${VCH(0)}</button></div><div class="vdots" role="group" aria-label="All versions, oldest first">${dots}</div>${n === "370" ? V370 : ""}</div>`;
 }
 function vBanner(n) {
   const i = VS.i; if (!i) return "";
@@ -1690,7 +1691,7 @@ function vBanner(n) {
   if (v.nf) return `<div class="ban" role="status"><div><b>The text ${esc(vActs(v.a))} added, printed from ${esc(vLongDate(v.f))} to ${esc(vLongDate(v.t))}.</b> It was never brought into force: no date was ever notified, and ${esc(vActs(D[i - 1].a))} removed it.<small>Rebuilt by us from the Amendment Act. Not an official text.${hist}</small></div></div>`;
   if (!v.p) return `<div class="ban na" role="status"><div><b>We could not rebuild the text from ${esc(vRange(n, i))}</b>, ${esc(vBy(n, i))}.<small>The official notes and the Amendment Acts we hold do not record all of its wording for this period.${hist}</small></div></div>`;
   const plain = vOmitted(n), marked = !plain && v.p.some(p => p[1].some(r => r[1] === 1)), carets = !plain && v.p.some(p => p[1].some(r => r[1] === 2));
-  const how = [marked ? "words that differ from today's are marked" : "", carets ? "a small bar shows where words were added later (tap it to see them)" : ""].filter(Boolean).join(", and ");
+  const how = [marked ? "words that differ from today's are marked" : "", carets ? "a + shows where words were added later (tap it to see them)" : ""].filter(Boolean).join(", and ");
   return `<div class="ban" role="status"><div><b>The text as it stood from ${esc(vRange(n, i))}</b>, ${esc(vBy(n, i))}.${how ? " " + how.charAt(0).toUpperCase() + how.slice(1) + "." : ""}<small>Rebuilt by us from the text as adopted and the Amendment Acts. Not an official text.${sd}${hist}</small></div></div>`;
 }
 // draw the way in, or the card, the banner and the earlier text, for the page on screen
@@ -1703,7 +1704,7 @@ function vDraw() {
   box.innerHTML = vCard(n) + (vData(n) ? vBanner(n) : "");
   if (!vData(n) && VS.i) {   // an earlier version still loading: hold its place, so nothing below jumps when it arrives
     if (txt) txt.hidden = true;
-    if (vt) { vt.hidden = false; vt.innerHTML = `<p class="vload" style="min-height:100vh">Loading the earlier versions…</p>`; }
+    if (vt) { vt.hidden = false; vt.innerHTML = `<p class="vload" style="min-height:100vh">Loading the earlier wording…</p>`; }
     if (sec) sec.classList.add("vpast");
     vBarSync(); return;
   }
@@ -1715,7 +1716,15 @@ function vDraw() {
   if (vt) { vt.hidden = !(past && v.p); vt.innerHTML = past && v.p ? v.p.map(([l, r]) => `<p class="l${Math.min(4, l)}">${vRuns(r, vOmitted(n))}</p>`).join("") : ""; }
   vBarSync();
 }
+// back to today's text: the card closes, as Close does
+function vClose() {
+  const n = vKey(route), h = vHash(n, 0);
+  if (location.hash !== h) { history.replaceState(history.state, "", h); lastKey = location.hash; }
+  route.at = null; VS = null; stopSpeak(); vDraw();
+  const b = $("#ot ~ .vbtn, .sechead .vbtn, #vbox [data-vopen]"); if (b) b.focus({ preventScroll: true });
+}
 function vSet(i, focus) {
+  if (!i) { vClose(); return; }
   const n = vKey(route); VS = { n, i, open: true };
   const h = vHash(n, i);
   if (location.hash !== h) { history.replaceState(history.state, "", h); lastKey = location.hash; }
@@ -1724,6 +1733,7 @@ function vSet(i, focus) {
   if (focus) { const b = $(`#vbox [data-vstep="${focus}"]:not([disabled])`) || $("#vbox .vdot.sel"); if (b) b.focus({ preventScroll: true }); }
 }
 function vOpen(n, i) {
+  if (!i) { VS = null; vDraw(); return; }   // today's text: the card stays closed
   VS = { n, i, open: true }; vErr = false;
   const h = vHash(n, i);
   if (location.hash !== h) { history.replaceState(history.state, "", h); lastKey = location.hash; route.at = i ? vToken(n, i) : null; }
@@ -1765,8 +1775,8 @@ document.addEventListener("click", e => {
   if (t.hasAttribute("data-vopen")) { vOpen(n, VS && VS.n === n && VS.i ? VS.i : Math.min(1, VF[n].length - 1)); const c = $("#vbox [data-vstep]:not([disabled])"); if (c) c.focus({ preventScroll: true }); }
   else if (t.hasAttribute("data-vi")) vSet(+t.dataset.vi);
   else if (t.hasAttribute("data-vstep")) vSet(Math.max(0, Math.min(VF[n].length - 1, VS.i + +t.dataset.vstep)), t.dataset.vstep);
-  else if (t.hasAttribute("data-vnow")) { const inBar = !!t.closest(".vbar"); vSet(0); if (inBar) vScrollTo(); }
-  else if (t.hasAttribute("data-vclose")) { vSet(0); VS = null; vDraw(); const b = $("#ot .vbtn, #vbox [data-vopen]"); if (b) b.focus({ preventScroll: true }); }
+  else if (t.hasAttribute("data-vnow")) { const inBar = !!t.closest(".vbar"); vClose(); if (inBar) vScrollTo(); }
+  else if (t.hasAttribute("data-vclose")) vClose();
   else if (t.hasAttribute("data-vhist")) { const h = $("#hh"); if (h) h.scrollIntoView({ block: "start" }); }
   else if (t.hasAttribute("data-vtop")) vScrollTo();
   else if (t.hasAttribute("data-addl")) {   // show or hide the words added here later
@@ -1830,7 +1840,7 @@ function vAbout() {
         <li><b>Themes</b>, which group related provisions by subject. The grouping is ours.</li>
         <li><b>Connections</b> between articles, found by reading where one article's text names another.</li>
         <li><b>History</b> on each article, built from its official notes: which Act changed what, when, and the earlier wording where the note gives it. The official edition usually keeps a note only for the latest change, so where an earlier change has no note we took it from the Amendment Act itself, and the timeline names the Act's section and links to our copy of it. The full notes are always one tap away. We don't yet show the whole 1950 text side by side, because we haven't found an official copy of it that can be read reliably by machine. We will add it if one becomes available.</li>
-        <li><b>The text as it stood</b>: on each article that has changed, and on the Preamble, “Earlier versions” shows every earlier version. Words that differ from today's text are marked, and a small bar shows where today's text has words added since (tap it to see them). We rebuilt each one ourselves by undoing the recorded changes on today's text, newest first, using the wording the official notes and the Amendment Acts give. We then checked the result word by word against the text as adopted (the Lok Sabha Secretariat's 2008 print of it, with its few misprints corrected against the Gazette of India of 26 November 1949) and each change against the words of its Act. Words that no amendment changed are shown as today's official edition prints them. Where the notes and Acts we hold do not give all the wording for a period, that version is marked as not available. These earlier versions are not an official text.</li>
+        <li><b>The text as it stood</b>: on each article that has changed, and on the Preamble, “Earlier wording” shows how its text read at every earlier time. Words that differ from today's text are marked, and a small + shows where today's text has words added since (tap it to see them). We rebuilt each one ourselves by undoing the recorded changes on today's text, newest first, using the wording the official notes and the Amendment Acts give. We then checked the result word by word against the text as adopted (the Lok Sabha Secretariat's 2008 print of it, with its few misprints corrected against the Gazette of India of 26 November 1949) and each change against the words of its Act. Words that no amendment changed are shown as today's official edition prints them. Where the notes and Acts we hold do not give all the wording for a period, that version is marked as not available. These earlier versions are not an official text.</li>
         <li><b>The glossary</b> quotes the Constitution's own definitions. Only the grouping and links are ours.</li>
         <li><b>Facts and charts</b>, counted directly from the official text.</li>
         <li><b>The next amendment</b>, our estimate of when the Constitution may next be amended and on what, from the Bills in Parliament, the Constitution's own deadlines and the record of past amendments. <a href="#next-amendment">See the forecast and its method</a>.</li>
