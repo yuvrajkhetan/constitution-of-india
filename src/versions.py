@@ -1075,7 +1075,7 @@ VERSION_FIX = [
     ('31A', '1956-11-01', 'similar grant; and in the States of', 'similar grant and in the States of', 'acts/004.pdf, page 2'),
     # the 30th Amendment prints "certifies—"; the edition's note quotes "certifies.—"
     ('133', '1973-02-27', 'the High Court certifies.—', 'the High Court certifies—', 'acts/030.pdf, page 1'),
-    # the spot-check of 30 November 2026: punctuation and capitals the Acts print, which the official notes quote without
+    # the spot-check of 29 November 2026: punctuation and capitals the Acts print, which the official notes quote without
     ('31', '1972-04-20', 'shall affect any such law as is referred to in clause (2)', 'shall affect any such law as is referred to in clause (2).', 'acts/025.pdf, Gazette page 80'),
     ('31C', '1972-04-20', 'or article 31', 'or article 31;', 'acts/025.pdf, page 2, s. 3'),
     ('31C', '1977-01-03', 'or article 31', 'or article 31;', 'acts/025.pdf, page 2, s. 3'),

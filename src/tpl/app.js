@@ -1131,7 +1131,7 @@ function vAmend(r) {
       <div class="no">${nth(a.n)}<small>${a.y}</small></div>
       <div><h2>The Constitution (${ordw(a.n)} Amendment) Act, ${a.y}</h2><p>${lx(a.h)}</p>
         ${a.nc ? `<div class="gone"><b>What happened to it</b><p>${lx(a.what)}</p><p class="src">Source: ${a.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</p></div>` : ""}
-        <div class="meta">${a.nc ? `<span class="tag nc">Not in the official notes</span>` : ""}${a.wef ? `<span class="tag g">${a.wl || "In force"} ${fmtDate(a.wef)}</span>` : ""}${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}${a.nc ? "" : `<span class="tag n">${a.refs.length} provision${a.refs.length > 1 ? "s" : ""}</span>`}</div>
+        <div class="meta">${a.nc ? `<span class="tag nc">Not in the official notes</span>` : ""}${a.wef ? (a.wl === "Assent" ? `<span class="tag nc">Never in force</span><span class="tag">Assent ${fmtDate(a.wef)}</span>` : `<span class="tag g">${a.wl || "In force"} ${fmtDate(a.wef)}</span>`) : ""}${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}${a.nc ? "" : `<span class="tag n">${a.refs.length} provision${a.refs.length > 1 ? "s" : ""}</span>`}</div>
         <details data-amd="${a.n}"${r.id === a.n ? " open" : ""}><summary>${a.nc ? "Where to look today" : "Provisions changed"}</summary>${r.id === a.n ? amdRefs(a) : ""}</details>
       </div></article>`).join("") || `<div class="empty">No amendments match this filter.</div>`}</div>
   </section>`;
