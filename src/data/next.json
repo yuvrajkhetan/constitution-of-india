@@ -1,19 +1,19 @@
 {
-  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026.",
-  "asOn": "22 November 2026",
-  "headline": "No amendment Bill is close to a final vote. The next amendment is most likely to be about how Lok Sabha seats are shared among the States and when seats reserved for women start. The surest date is 25 January 2030: reserved seats for Scheduled Castes and Scheduled Tribes end then unless Parliament extends them, and it has extended them every time before.",
+  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November 2026 from the Lok Sabha List of Business and bulletins.",
+  "asOn": "29 November 2026",
+  "headline": "The Government has listed the Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026 for introduction and passing in the Lok Sabha on 30 November 2026, with a Bill on women's reservation and Lok Sabha seat shares. It needs two-thirds of members present and voting in each House, which the last such Bill did not get in April 2026. Parliament sits until 3 December. The Bill's text is not yet public.",
   "when": [
     {
       "by": "By the end of 2027",
-      "band": 4,
-      "why": "At the pace of the last ten years, six Acts in ten years, there would be about a 45% chance of at least one Act in any year. The chance is lower now. No Bill is near a final vote, the Government's last attempt failed in April 2026, and the main open question waits for Census 2027, whose counting runs into March 2027.",
+      "band": 3,
+      "why": "The Bill listed for 30 November 2026 could meet this within days: Parliament sits until 3 December. It needs two-thirds of members present and voting in each House, which the April 2026 Bill on the same subject did not get, and there is no official sign yet of wider support. If it fails, the Government may try again after Census 2027.",
       "until": "2027-12-31",
       "short": "By end of 2027"
     },
     {
       "by": "By June 2029, when this Lok Sabha's term ends",
-      "band": 3,
-      "why": "Seats reserved for women can start only after constituencies are redrawn on the new census, and the freeze on seat shares ends with the same census. Both make seats a likely subject before the next general election. The April 2026 vote showed there is no agreement yet on how.",
+      "band": 2,
+      "why": "The Government has now tried twice in 2026 to change how seats are shared and when seats reserved for women start. Seats reserved for women can start only after constituencies are redrawn on the new census, so the subject is likely to come back before the next general election even if the December Bill fails.",
       "until": "2029-06-23",
       "short": "By June 2029"
     },
@@ -53,9 +53,9 @@
       "id": "seats",
       "band": 2,
       "t": "How Lok Sabha seats are shared, and when seats reserved for women start",
-      "stage": "No Bill now. The Constitution (131st Amendment) Bill, 2026 on this subject was introduced on 16 April 2026 and did not get the two-thirds majority it needed in the Lok Sabha.",
+      "stage": "Listed for introduction, consideration and passing in the Lok Sabha on 30 November 2026, with the Delimitation (Second) Bill, 2026, which is to give effect to seats reserved for women and readjust Lok Sabha seats among the States. The Lok Sabha sits until 3 December and the Rajya Sabha on 2 and 3 December. The 131st Amendment Bill on this subject did not get the two-thirds majority it needed on 17 April 2026.",
       "what": "Lok Sabha seats are shared among the States on the 1971 census, and constituencies follow the 2001 census, until figures from the first census taken after 2026 are published (Articles 81, 82 and 170). Census 2027 is expected to be that census. Seats reserved for women, a third of the total, start only after constituencies are redrawn on it (Article 334A).",
-      "why": "Parliament has changed this rule each time it came up: the 42nd Amendment (1976) set the freeze, the 84th (2001) extended it to 2026, and the 87th (2003) moved constituencies to the 2001 census. The Government's April 2026 Bill shows a change is being sought. Its defeat shows any change needs support across parties.",
+      "why": "Parliament has changed this rule each time it came up: the 42nd Amendment (1976) set the freeze, the 84th (2001) extended it to 2026, and the 87th (2003) moved constituencies to the 2001 census. The Government's April 2026 Bill was defeated; it has now listed a new one. Any change needs support across parties.",
       "arts": [
         "81",
         "82",
@@ -72,6 +72,18 @@
       ],
       "src": [
         [
+          "Lok Sabha List of Business, 30 November 2026 (revised, 29 November)",
+          "https://sansad.in/getFile/dms/fetch/84201b08-4779-49fd-a7e2-1cb40111a63c?source=dsp2"
+        ],
+        [
+          "Lok Sabha Secretariat, Office Memorandum, 26 November 2026",
+          "https://sansad.in/getFile/lsadmin/loksabha/writereaddata/Updates/Updates_20261126230557348.pdf?source=lsadmin"
+        ],
+        [
+          "Rajya Sabha Bulletin Part II No. 66854, 26 November 2026",
+          "https://sansad.in/getFile/dms/fetch/84e68667-de1a-4452-b808-b809c4e5bdbb?source=dsp2rs"
+        ],
+        [
           "Press release on the 131st Amendment Bill, PIB, 18 April 2026",
           "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253254"
         ],
@@ -85,14 +97,15 @@
         ]
       ],
       "s": "Seat shares and women's reservation",
-      "tag": "No Bill now; April 2026 Bill defeated"
+      "tag": "Listed for 30 November 2026",
+      "bill": "Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026"
     },
     {
       "id": "elections",
       "band": 4,
       "t": "Holding Lok Sabha and State Assembly elections together",
       "bill": "Constitution (129th Amendment) Bill, 2024",
-      "stage": "Introduced in the Lok Sabha on 17 December 2024 and sent to a Joint Committee of both Houses. No report yet.",
+      "stage": "Introduced in the Lok Sabha on 17 December 2024 and sent to a Joint Committee of both Houses. No report yet; its time to report runs to the first day of the last week of the Winter Session, 2026.",
       "what": "Would add a new Article 82A and change Articles 83, 172 and 327 so that elections to the Lok Sabha and all State Assemblies are held at the same time.",
       "why": "Recent Bills sent to a committee took about a year and a half to become law. Like the April 2026 Bill, it needs two-thirds of members present and voting in each House, so it needs support across parties. It lapses if the Lok Sabha is dissolved before it passes.",
       "arts": [
@@ -119,7 +132,7 @@
       "band": 4,
       "t": "Removing ministers held in custody",
       "bill": "Constitution (130th Amendment) Bill, 2025",
-      "stage": "Introduced in the Lok Sabha on 20 August 2025 and sent to a Joint Committee of both Houses. No report yet.",
+      "stage": "Introduced in the Lok Sabha on 20 August 2025 and sent to a Joint Committee of both Houses. No report yet; its time to report runs to the first day of the last week of the Winter Session, 2026.",
       "what": "Would require the removal of the Prime Minister, a Chief Minister or another Minister held in custody for 30 days in a row on a charge that can carry five years or more in prison. It changes Articles 75, 164 and 239AA.",
       "why": "The same as above: a committee stage that has usually taken a long time, a two-thirds majority in each House, and lapse if the Lok Sabha is dissolved first.",
       "arts": [
@@ -190,7 +203,7 @@
     },
     {
       "id": "new",
-      "band": 3,
+      "band": 4,
       "t": "Something not yet introduced",
       "stage": "No Bill yet.",
       "what": "An amendment that has not been introduced at the time of writing.",
@@ -206,11 +219,15 @@
     {
       "d": "1 March 2027",
       "t": "Census 2027 reference date",
-      "s": "Counting in most of India runs from 25 January to 5 March 2027. No date has been announced for publishing the figures.",
+      "s": "Counting in most of India runs from 25 January to 28 February 2027, with 1 March 2027 as the reference date. In Goa, Punjab, Uttar Pradesh and parts of Uttarakhand it runs from 1 December 2026 to 4 January 2027. No date has been announced for publishing the figures.",
       "src": [
         [
           "Gazette S.O. 5913(E), 30 October 2026",
           "https://censusindia.gov.in/nada/index.php/catalog/47179/download/51426/GAZ_NOTIFICATION_20.pdf"
+        ],
+        [
+          "Census 2027, PIB, 16 November 2026",
+          "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2337054"
         ]
       ],
       "iso": "2027-03-01",
@@ -381,5 +398,5 @@
       "src": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/const%20128th%20amend104202340415PM.pdf?source=legislation"
     }
   ],
-  "asOnIso": "2026-11-22"
+  "asOnIso": "2026-11-29"
 }
