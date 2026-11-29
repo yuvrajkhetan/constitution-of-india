@@ -42,7 +42,20 @@ PRINT_FIX = [
     ('314', 'immmediately', 'immediately', 151),
     ('366', 'correspon-ding', 'corresponding', 183),
     ('388', 'Schedueld', 'Scheduled', 201),
+    ('272', 'but if, Parliament by law so provides there', 'but, if Parliament by law so provides, there', 130),
 ]
+# A line the 2008 print runs into the paragraph above, printed in the Gazette as its own line at clause level
+# (article, the words it starts with, Gazette PDF page)
+PARA_SPLIT = [('240', 'or both with such constitution', 114)]
+
+
+# The Preamble, which the extract below skips (its capitals read as headings): from the Gazette of India of
+# 26 November 1949, page 2347 (PDF page 1 of source/original_1949), checked against the page image
+PREAMBLE_1949 = ['WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN DEMOCRATIC REPUBLIC and to secure to all its citizens:',
+                 'JUSTICE, social, economic and political;', 'LIBERTY of thought, expression, belief, faith and worship;',
+                 'EQUALITY of status and of opportunity;', 'and to promote among them all',
+                 'FRATERNITY assuring the dignity of the individual and the unity of the Nation;',
+                 'IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION.']
 
 
 def build(vocab):
@@ -87,6 +100,11 @@ def build(vocab):
         hits = [i for i, p in enumerate(out[art]) if bad in p]
         assert len(hits) == 1, ('PRINT_FIX', art, bad)   # one paragraph (238 has the misprint twice in it)
         out[art][hits[0]] = out[art][hits[0]].replace(bad, good)
+    for art, at, _ in PARA_SPLIT:
+        hits = [i for i, p in enumerate(out[art]) if at in p and not p.startswith(at)]
+        assert len(hits) == 1, ('PARA_SPLIT', art, at)
+        a, b = out[art][hits[0]].split(at, 1)
+        out[art][hits[0]:hits[0] + 1] = [a.rstrip(), at + b]
     return out, start
 
 
@@ -97,5 +115,6 @@ if __name__ == '__main__':
         for _, s in x.get('p', []):
             vocab |= {w.lower().strip('.,;:()“”"') for w in re.sub(r'\{\d+\}|\[|\]|\*', ' ', s).split()}
     arts, start = build(vocab)
+    arts['Preamble'] = PREAMBLE_1949
     json.dump({'_about': __doc__.strip().split('\n')[0], 'pages': start, 'a': arts}, open('data/text1950.json', 'w'), ensure_ascii=False, indent=0)
     print(len(arts), 'articles; first', list(arts)[:3], 'last', list(arts)[-3:])

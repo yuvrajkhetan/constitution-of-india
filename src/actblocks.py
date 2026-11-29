@@ -120,6 +120,7 @@ def blocks(act, art):
     out = _blocks(act, art, t)
     gt = gazette_text(act)
     if gt and out: out = [_fill_dropped(b, _blocks(act, art, gt)) for b in out]
+    if not out and not re.match(r'\d', art): return out   # the Preamble: only its own sections
     if not out:   # a new article: "after article 342 ... namely:— '342A. ...'"
         num = art.replace('-', '')
         base = re.match(r'\d+', num).group()
@@ -133,6 +134,7 @@ def blocks(act, art):
 def _blocks(act, art, t):
     num = art.replace('-', '')
     pat = re.compile(r'(?:\bIn|\bFor|\bin|\bfor|\bAfter|\bafter|\bBefore|\bbefore|\bof) (?:the said )?articles? (?:[\dA-Z]+,? (?:and )?)*' + re.escape(num) + r'\b|Article ' + re.escape(num) + r'\.—')
+    if art == 'Preamble': pat = re.compile(r'\b[Ii]n the Preamble\b')
     out = []
     for no, sec in sections(t):
         if not pat.search(join(sec)): continue

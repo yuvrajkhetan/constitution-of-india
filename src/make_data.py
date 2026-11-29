@@ -367,7 +367,8 @@ os.makedirs('site',exist_ok=True)
 import hashlib
 def _vfp(x): return hashlib.sha1(json.dumps([x.get(k) for k in ('p','f','fh','fa','h','st')],ensure_ascii=False).encode()).hexdigest()[:12]
 _V=json.load(open('data/versions.json')) if os.path.exists('data/versions.json') else {'a':{},'fp':{}}
-VSTALE=[n for n in _V['a'] if n not in TA or _V.get('fp',{}).get(n)!=_vfp(TA[n])]
+_VT=dict(TA,Preamble={'p':core['pre']['p'],'f':core['pre']['f'],'fh':core['pre']['fh']})   # the Preamble too, as versions.py sees it
+VSTALE=[n for n in _V['a'] if n not in _VT or _V.get('fp',{}).get(n)!=_vfp(_VT[n])]
 if VSTALE: print(f'versions out of date for {len(VSTALE)} articles (run versions.py, then make_data.py again):',VSTALE[:12])
 VER={n:v for n,v in _V['a'].items() if n not in VSTALE and len(v)>1}
 for n,v in VER.items():
@@ -394,5 +395,7 @@ for P in c['parts']:
     # newest first; today's version carries no text (the page shows the official text itself)
     out={n:[dict(f=x['from'],t=x['to'],a=x['acts'],**({'p':x['p']} if i and x['p'] is not None else {}),**({'w':x['why']} if i and x['p'] is None else {}),**({'nf':1} if x.get('nf') else {}),**({'pre':x['pre']} if x.get('pre') else {})) for i,x in enumerate(VER[n])] for n in ids}
     json.dump(dict(a=out),open(f"site/v/{P['n']}.json",'w'),ensure_ascii=False,separators=(',',':'))
+if 'Preamble' in VER:   # the Preamble's own file
+    json.dump(dict(a={'Preamble':[dict(f=x['from'],t=x['to'],a=x['acts'],**({'p':x['p']} if i and x['p'] is not None else {})) for i,x in enumerate(VER['Preamble'])]}),open('site/v/PRE.json','w'),ensure_ascii=False,separators=(',',':'))
 print('core',os.path.getsize('site/core.json'),'text',os.path.getsize('site/text.json'))
 for f in facts: print(f)

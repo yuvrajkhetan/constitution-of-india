@@ -29,6 +29,8 @@ import json, re, difflib, collections, datetime, os, hashlib
 SPLIT = r"""(?<=[.;:—-])\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] and)\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] or)\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|\s(?=Provided (?:that|further|also))|\s(?=Explanation)"""
 
 T = json.load(open('site/text.json'))['a']
+_PRE = json.load(open('site/core.json'))['pre']
+T['Preamble'] = {'p': _PRE['p'], 'f': _PRE['f'], 'fh': _PRE['fh']}      # the Preamble's versions are built like an article's
 E1950 = json.load(open('data/text1950.json'))['a']
 AMD = {a['n']: a for a in json.load(open('site/core.json'))['amd']}
 TITLES = {a_[0]: a_[1] for a_ in json.load(open('site/core.json'))['arts']}
@@ -187,6 +189,7 @@ def e_tokens(n, base=None):
     """the 1950 article (or another base text) as tokens, with paragraph starts"""
     out = []
     for p in (base if base is not None else E1950[n]):
+        if isinstance(p, tuple): out.append(Tok('P', p[0])); out += words(p[1], '1950'); continue   # a level given by hand
         lab = re.match(r'\((\d+[A-Z]?|[a-z]{1,2}|[ivx]+)\)', p)
         lvl = 0 if not lab or re.fullmatch(r'\d+[A-Z]?', lab.group(1)) else (2 if re.fullmatch(r'[ivx]+', lab.group(1)) and lab.group(1) not in ('i', 'v', 'x') else 1)
         out.append(Tok('P', lvl)); out += words(p, '1950')
@@ -384,8 +387,11 @@ def rebuild(n):
         root = Node(None, 'root')                                    # only an editorial line: no wording today
     ev = events_of(x)
     for e in ev:      # words an official note leaves unquoted, given by the Act that last wrote them
-        if e['k'] and (n, e['k']) in OMIT_WORDS and e['row'][1] == 'omit' and (not e['row'][2] or OMIT_WORDS[(n, e['k'])].rstrip(',;') == e['row'][2]):
-            e['row'][2] = OMIT_WORDS[(n, e['k'])]
+        ow_ = OMIT_WORDS.get((n, e['k'])) if e['k'] else None
+        if isinstance(ow_, list) and e['row'][1] == 'omit' and not e['row'][2]:
+            e['row'][2] = ''; e['each'] = ow_                       # one set of words for each mark, in order
+        elif ow_ and e['row'][1] == 'omit' and (not e['row'][2] or ow_.rstrip(',;') == e['row'][2]):
+            e['row'][2] = ow_
         elif e['k'] and e['row'][1] == 'omit' and e['row'][2]:
             # the History keeps the words without the comma the note quotes with them ("The words "Tamil Nadu," omitted")
             q = re.search(r'[“"]([^”"]+)[”"]', x['f'][e['k'] - 1])
@@ -478,7 +484,9 @@ def rebuild(n):
                             parent.kids[i] = Node(e['k'], 'br', seq_[:t0] + words(o, e) + seq_[t1 + 1:]); done = True; break
                 if done:
                     states.append((e, flat(root), holes > 0)); continue
-            for parent, i in hits:
+            for h_, (parent, i) in enumerate(hits):
+                if e.get('each') and len(e['each']) == len(hits):
+                    parent.kids[i] = Node(e['k'], 'br', words(e['each'][h_], e)); continue
                 if v == 'renum' and o:
                     seq_ = flat(parent.kids[i])
                     fw = next((t for t in seq_ if t.k == 'w'), None)
@@ -598,7 +606,12 @@ def check(n, toks, floating, base=None):
     ew = [w for w, _ in EW]
     fill, prefer, restore, printing = {}, {}, [], []
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, kw, ew, autojunk=False).get_opcodes():
-        if op == 'equal': continue
+        if op == 'equal':
+            # a note quotes the words with other capitals ("Unity of the Nation"): the text's own capitals are used
+            for i_, j_ in zip(range(i1, i2), range(j1, j2)):
+                kt_, et_ = kt[i_], EW[j_][1]
+                if isinstance(kt_.src, dict) and kt_.t != et_.t and kt_.t.lower() == et_.t.lower() and kt_ not in prefer: prefer[kt_] = [et_]
+            continue
         here = [p for p, at in ph.items() if i1 <= at < i2]
         etoks = list(dict.fromkeys(t for _, t in EW[j1:j2]))
         if here:
@@ -849,27 +862,34 @@ def render(toks, frm, e_of_state, fills, prefer, restore, deferred):
 
 def paras_of(res, today_words, today_ids):
     vt = [t for t in res if t.k == 'w']; vw = [t.t for t in vt]
-    diff = set()
+    diff, later = set(), {}
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [' '.join(norm(w)) for w in vw], [' '.join(norm(w)) for w in today_words], autojunk=False).get_opcodes():
         if op != 'equal': diff.update(range(i1, i2))
-    # a word is marked if it is not today's own word: words restored from a note or Act always, 1950 words where they differ
-    changed = {i for i, t in enumerate(vt) if id(t) not in today_ids and (t.src != '1950' or i in diff)}
+        # words today's text has that this version lacks, with nothing here in their place: shown as a caret
+        if op == 'insert' and any(re.search(r'\w', w) for w in today_words[j1:j2]):
+            later[i1] = re.sub(r'\s+', ' ', ' '.join(today_words[j1:j2])).strip(' ,;:')
+    # a word is marked if it differs from today's text (the banner says so): a restored word that reads the same as today's
+    # in the same place ("of the Nation" in the Preamble) is not
+    changed = {i for i, t in enumerate(vt) if id(t) not in today_ids and i in diff}
     paras, wi = [], 0
     for t in res:
         if t.k == 'P': paras.append([t.t, []]); continue
         if t.k != 'w': continue
         if not paras: paras.append([0, []])
+        if wi in later and wi: paras[-1][1].append([later.pop(wi), 2])   # run kind 2: words added later, before this word
         ch = 1 if wi in changed else 0; wi += 1
         runs = paras[-1][1]
         glue = re.fullmatch(r'[.,;:)\]’”]+', t.t) is not None or t.g
-        if runs and (runs[-1][1] == ch or glue): runs[-1][0] += ('' if glue else ' ') + t.t
+        if runs and runs[-1][1] != 2 and (runs[-1][1] == ch or glue): runs[-1][0] += ('' if glue else ' ') + t.t
         else: runs.append([t.t, ch])
+    if len(vt) in later and paras: paras[-1][1].append([later.pop(len(vt)), 2])   # added at the very end
     for p in paras:                      # a semicolon left beside a removed clause's own: "articles; ;"
-        for r in p[1]: r[0] = re.sub(r';\s*;', ';', r[0])
+        for r in p[1]:
+            if r[1] != 2: r[0] = re.sub(r';\s*;', ';', r[0])
         for a_, b_ in zip(p[1], p[1][1:]):
-            if a_[0].endswith(';') and b_[0].startswith(';'): b_[0] = b_[0][1:].lstrip()
+            if a_[0].endswith(';') and b_[0].startswith(';') and b_[1] != 2: b_[0] = b_[0][1:].lstrip()
         p[1] = [r for r in p[1] if r[0]]
-    paras = [p for p in paras if not all(re.fullmatch(r'[;.,:\s]*', r[0]) for r in p[1])]   # a lone ";" left by a removed bracket
+    paras = [p for p in paras if not all(r[1] == 2 or re.fullmatch(r'[;.,:\s]*', r[0]) for r in p[1])]   # a lone ";" left by a removed bracket
     return [p for p in paras if p[1]]
 
 
@@ -881,6 +901,7 @@ BIGRAMS = {a + ' ' + b for a, b in zip(_TODAY, _TODAY[1:])}
 def act_article_text(act, art):
     """the text of article art as the Act inserted it (Acts 1 to 94, from the Lok Sabha compilation's digital text),
     as paragraphs; None if it cannot be found cleanly"""
+    if (act, art) in ACT_TEXT: return list(ACT_TEXT[(act, art)])
     if act not in LS_PAGES: return None
     import make_1950
     if act not in _LS_LINES:
@@ -935,9 +956,44 @@ def day_before(d):
 # entry (d), omitted in 2020, as the Goa, Daman and Diu Reorganisation Act, 1987, s. 63(e)(i) wrote it. The edition
 # prints the whole entry's place in the bracket ("[(d) **** ;]"), so the whole entry comes back
 OMIT_WORDS = {('240', 4): '(d) Daman and Diu;',
+              # 217's note 5 marks two places: the word "or" after sub-clause (b), and sub-clause (c) (42nd Amendment, s. 36)
+              ('217', 5): ['or', '(c) is, in the opinion of the President, a distinguished jurist.'],
               # 168's note 3 quotes "Bombay" without the comma that followed it in the list (the 1950 text: "Bihar,
               # Bombay, Madras"); the edition took the comma out with the word
               ('168', 3): 'Bombay,'}
+# An article as its Act put it in, transcribed from the Gazette page image where the 2008 print is wrong or deeply
+# nested, with each paragraph's level: (act, article): [(level, text)]
+ACT_TEXT = {
+    # the 59th Amendment, s. 3(1) (source/acts/059.pdf, pages 1 and 2): the 2008 print misnumbers its items and runs
+    # on into s. 3(2), which is not part of the article
+    (59, '359A'): [
+        (0, 'Notwithstanding anything in this Constitution, this Part shall, in relation to the State of Punjab, be subject to the following modifications, namely:—'),
+        (1, '(a) in article 352,—'), (2, '(i) in clause (1),—'),
+        (3, '(A) for the opening portion, the following shall be substituted, namely:—'),
+        (3, '“If the President is satisfied that a grave emergency exists whereby—'),
+        (4, '(a) the security of India or of any part of the territory thereof is threatened, whether by war or external aggression or armed rebellion; or'),
+        (4, '(b) the integrity of India is threatened by internal disturbance in the whole or any part of the territory of Punjab,'),
+        (3, 'he may, by Proclamation, make a declaration to that effect in respect of the whole of Punjab or of such part of the territory thereof as may be specified in the Proclamation.”;'),
+        (3, '(B) in the Explanation,—'),
+        (4, '(1) after the words “armed rebellion”, the words “, or that the integrity of India is threatened by internal disturbance in the whole or any part of the territory of Punjab,” shall be inserted;'),
+        (4, '(2) after the words “or rebellion”, the words “or disturbance” shall be inserted;'),
+        (2, '(ii) in clause (9), after the words “armed rebellion”, at both the places where they occur, the words “or internal disturbance” shall be inserted;'),
+        (1, '(b) in article 358, in clause (1), after the words “or by external aggression”, the words “or by armed rebellion, or that the integrity of India is threatened by internal disturbance in the whole or any part of the territory of Punjab,” shall be inserted;'),
+        (1, '(c) in article 359, for the words and figures “articles 20 and 21”, at both the places where they occur, the word and figures “article 20” shall be substituted.')],
+    # the 88th Amendment, s. 2 (source/acts/088.pdf, page 2): the closing words apply to both (a) and (b)
+    (88, '268A'): [
+        (0, '(1) Taxes on services shall be levied by the Government of India and such tax shall be collected and appropriated by the Government of India and the States in the manner provided in clause (2).'),
+        (0, '(2) The proceeds in any financial year of any such tax levied in accordance with the provisions of clause (1) shall be—'),
+        (1, '(a) collected by the Government of India and the States;'),
+        (1, '(b) appropriated by the Government of India and the States,'),
+        (0, 'in accordance with such principles of collection and appropriation as may be formulated by Parliament by law.')],
+}
+# Changes to a rebuilt version's punctuation or capitals that an Act's own words require, where the edition's print
+# carried into it: (article, version start, words as rebuilt, words as the Act gives them, source)
+VERSION_FIX = [
+    ('217', '1977-01-03', 'in succession.', 'in succession;', '42nd Amendment, s. 36(a): "or" inserted at the end of sub-clause (b)'),
+    ('80', '1975-03-01', 'The Council of States', 'the Council of States', '35th Amendment, s. 3: "...Tenth Schedule, the Council of States"'),
+]
 NOT_IN_FORCE = {'268A': (88, '2004-01-15')}
 LEAVE_OUT = {'370': 'changed in 2019 by Presidential orders declaring most of it inoperative, which a "text as it stood" view cannot show fairly'}
 def versions(n):
@@ -948,8 +1004,9 @@ def versions(n):
         om = [r for r in T[n].get('fa', []) if r[1] == 'omit']
         base = act_article_text(act, n)
         if len(om) != 1 or not base: return None, 'never in force, and its text or removal cannot be found'
+        paras_ = [list(p_) if isinstance(p_, tuple) else [[t_ for t_ in para_tokens([p_], 'act') if t_.k == 'P'][0].t, p_] for p_ in base]
         return [{'from': om[0][3], 'to': None, 'acts': [om[0][0]], 'p': [], 'why': None},
-                {'from': frm, 'to': day_before(om[0][3]), 'acts': [act], 'p': [[t_.t, [[p_, 0]]] for t_, p_ in zip([t_ for t_ in para_tokens(base, 'act') if t_.k == 'P'], base)], 'why': None, 'nf': 1}], None
+                {'from': frm, 'to': day_before(om[0][3]), 'acts': [act], 'p': [[l_, [[t_, 0]]] for l_, t_ in paras_], 'why': None, 'nf': 1}], None
     res, err = rebuild(n)
     if err: return None, err
     states, floating, deferred = res
@@ -964,7 +1021,7 @@ def versions(n):
         single = states.index(ins) == 1     # never changed after it was added: its only version is today's text
         base = act_article_text(act, n)
         title = TITLES.get(n, '')
-        if base and title and norm(base[0])[:len(norm(title))] == norm(title):
+        if base and title and isinstance(base[0], str) and norm(base[0])[:len(norm(title))] == norm(title):
             base[0] = ' '.join(base[0].split()[len(title.split()):]).lstrip('.—- ')   # the heading, printed inline
         if not base:
             ps = [p_ for p_ in act_passages(act, n)]
@@ -1014,7 +1071,7 @@ def versions(n):
         res = None if unavail else render(toks, frm, e, fills, prefer, restore, deferred)
         out.append({'from': frm, 'to': to, 'acts': acts, 'p': paras_of(res, today_words, today_ids) if res is not None else None, 'why': None if res is not None else (WHY[-1] if WHY else 'a change whose wording no note or Act records')})
     for v in out[1:]:
-        if v['p']: v['p'] = tidy(v['p'], out[0]['p'])
+        if v['p']: v['p'] = tidy(v['p'], out[0]['p']); version_fix(n, v)
     # a change dated before the article itself came into force (the 70th Amendment changed article 239AA on 21 December
     # 1991; the 69th brought it into force on 1 February 1992) is part of the text from its first day
     k = len(out) - 1
@@ -1032,20 +1089,33 @@ def versions(n):
 
 
 def _ptext(p):
-    return ' '.join(r[0] for r in p[1])
+    return ' '.join(r[0] for r in p[1] if r[1] != 2)
 
 
 def _end_rule(ps, i):
-    """the full stop a paragraph should end with once the words that followed it are gone: a colon or semicolon left
-    with no proviso or item after it, or a paragraph whose closing words (and full stop) a later Act added"""
+    """how a paragraph should end once the words around it have changed: (marks to take off, mark to put on), or None.
+    A colon or semicolon left with no proviso or item after it, or a sentence whose closing words (and full stop) a
+    later Act added, ends with a full stop; a paragraph a proviso follows ends with a colon; and a list ends its
+    entries the way the edition does: a semicolon between entries, a full stop (or a colon before a proviso) after the
+    last. An Act that added an entry printed it with the full stop of a last entry, and no Act records the change."""
     l, s, nx = ps[i][0], _ptext(ps[i]), ps[i + 1] if i + 1 < len(ps) else None
-    open_ = nx is None or (nx[0] <= l and not re.match(r'(Provided|Explanation)', _ptext(nx), re.I))
-    if not open_: return None
-    if nx is None and re.search(r'(?:;|; and|; or|,|:)$', s): return re.search(r'(?:;|; and|; or|,|:)$', s).group()
-    if s.endswith(':'): return ':'
-    # a sentence cut short where a later Act's closing words were undone ("make a declaration to that effect")
+    nt = _ptext(nx) if nx else ''
+    # a list of phrases or names ("(b) the Laccadive, Minicoy and Amindivi Islands", "(c) Dadra and Nagar Haveli"), not
+    # one whose entries are sentences ("(b) For the purpose of sub-clause (a), ..." in article 81, 1950)
+    m_ = re.match(r'\(\w{1,4}\)\s*(\S+)', s)
+    item = l >= 1 and m_ and (m_.group(1)[:1].islower() or len(s.split()) <= 7)
+    if item and nx and nx[0] == l and re.match(r'\(\w{1,4}\)', nt) and s.endswith('.') and not s.endswith('..'): return ('.', ';')
+    if item and re.search(r'[^;]; ?$|^[^;]*;$', s) and not re.search(r'; (and|or)$', s) and not (nx and nx[0] == l and re.match(r'\(\w{1,4}\)', nt)):
+        if nx and re.match(r'Provided', nt): return (';', ':')
+        if nx is None or (nx[0] == 0 and re.match(r'\(\d+[A-Z]?\)', nt)): return (';', '.')   # the clause ends; not a definition list going on
     last = (s.split() or [''])[-1].lower()
-    if re.search(r'\w$', s) and last not in FUNCTION and (nx is None or re.match(r'\(\d+[A-Z]?\)', _ptext(nx))): return ''
+    if nx and re.match(r'Provided', nt) and nx[0] <= l and re.search(r'\w$', s) and last not in FUNCTION: return ('', ':')
+    open_ = nx is None or (nx[0] <= l and not re.match(r'(Provided|Explanation)', nt, re.I))
+    if not open_: return None
+    if nx is None and re.search(r'(?:;|; and|; or|,|:)$', s): return (re.search(r'(?:;|; and|; or|,|:)$', s).group(), '.')
+    if s.endswith(':'): return (':', '.')
+    # a sentence cut short where a later Act's closing words were undone ("make a declaration to that effect")
+    if re.search(r'\w$', s) and last not in FUNCTION and (nx is None or re.match(r'\(\d+[A-Z]?\)', nt)): return ('', '.')
     return None
 
 
@@ -1060,6 +1130,7 @@ def tidy(ps, today):
     for l, runs in ps:
         depth, rs = 0, []
         for t, ch in runs:
+            if ch == 2: rs.append([t, ch]); continue     # words added later: today's own, left as they are
             keep = []
             for c in t:
                 if c == '[': depth += 1
@@ -1075,6 +1146,11 @@ def tidy(ps, today):
             rs.append([x, ch])
         if depth:   # an unclosed "[" opens words a later Act added
             for r in rs: r[0] = r[0].replace('[', '')
+        # across a caret (words added later sit between): "Constitution.‸." and "States of‸, Bihar" read as one
+        words_ = [r for r in rs if r[1] != 2]
+        for r0, r1 in zip(words_, words_[1:]):
+            if r1[0][:1] in '.,;:' and (r0[0].endswith(r1[0][:1]) or r0[0].endswith('States of') and r1[0][:1] == ','):
+                r1[0] = r1[0][1:].lstrip()
         out.append([l, [r for r in rs if r[0]]])
     out = [p for p in out if p[1]]
     for p in out:   # a note quotes a proviso's opening in lower case ("for “provided further that”", article 124)
@@ -1083,11 +1159,21 @@ def tidy(ps, today):
     for i in range(len(out)):
         e = _end_rule(out, i)
         if e is None or _ptext(out[i]) in same: continue
-        last = out[i][1][-1]
-        last[0] = last[0][:len(last[0]) - len(e)].rstrip() if e else last[0]
-        if not last[0]: out[i][1].pop()
-        if not _ptext(out[i]).endswith('.'): out[i][1].append(['.', 1])
+        cut, put = e
+        k_ = max(j for j, r in enumerate(out[i][1]) if r[1] != 2); last = out[i][1][k_]
+        last[0] = last[0][:len(last[0]) - len(cut)].rstrip() if cut else last[0]
+        if not last[0]: out[i][1].pop(k_)
+        if not _ptext(out[i]).endswith(put): out[i][1].append([put, 1])
     return out
+
+
+def version_fix(n, v):
+    """apply VERSION_FIX to a version: each correction must find its words exactly once, in one run"""
+    for art, frm, old, new, _ in VERSION_FIX:
+        if art != n or frm != v['from'] or not v['p']: continue
+        hits = [r for p in v['p'] for r in p[1] if r[1] != 2 and old in r[0]]
+        assert len(hits) == 1 and hits[0][0].count(old) == 1, ('VERSION_FIX', n, frm, old)
+        hits[0][0] = hits[0][0].replace(old, new)
 
 
 def transition_check(data):
@@ -1099,8 +1185,8 @@ def transition_check(data):
             if not newer['p'] or not older['p']: continue
             acts = [a for a in newer['acts'] if isinstance(a, int)]
             if not acts or len(acts) != len(newer['acts']): skipped += 1; continue
-            nw = [x for p in newer['p'] for r in p[1] for w in r[0].split() for x in norm(w)]
-            ow = [x for p in older['p'] for r in p[1] for w in r[0].split() for x in norm(w)]
+            nw = [x for p in newer['p'] for r in p[1] if r[1] != 2 for w in r[0].split() for x in norm(w)]
+            ow = [x for p in older['p'] for r in p[1] if r[1] != 2 for w in r[0].split() for x in norm(w)]
             pool = [w for a in acts for w in (act_words(a) or [])]
             fails = []
             for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ow, nw, autojunk=False).get_opcodes():

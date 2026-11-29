@@ -8,6 +8,7 @@ const FEAT = new Set(Object.keys(text.bs.feat).concat(['method']));
 function valid(h) {
   const x = decodeURIComponent(h.slice(1)); let m;
   if (['', 'contents', 'schedules', 'themes', 'amendments', 'glossary', 'saved', 'about', 'preamble', 'basic-structure', 'next-amendment'].includes(x)) return true;
+  if (/^preamble@\d{4}(-\d\d-\d\d)?$/.test(x)) return !!(core.vf || {}).Preamble;
   if ((m = x.match(/^art-([^.@]+)(?:\.([^@]+))?(?:@(\d{4}(?:-\d\d-\d\d)?))?$/))) return ARTS.has(norm(m[1])) && (!m[3] || !!(core.vf || {})[m[1]]);
   if ((m = x.match(/^sch-([A-Z]+)(?:-b(\d+))?$/))) { const s = text.s[m[1]]; return !!s && (!m[2] || +m[2] < s.b.length); }
   if ((m = x.match(/^part-(.+)$/))) return core.parts.some(p => p.n === m[1]);
@@ -25,7 +26,7 @@ function valid(h) {
   core.themes.forEach(t => routes.push('#theme-' + t.id));
   [1, 7, 42, 44, 99, 106].forEach(n => routes.push('#amend-' + n));
   // each article's oldest version, opened from its link (the text as it stood)
-  Object.entries(core.vf || {}).forEach(([n, f]) => routes.push('#art-' + n + '@' + f[f.length - 1].slice(0, 4)));
+  Object.entries(core.vf || {}).forEach(([n, f]) => routes.push((n === 'Preamble' ? '#preamble' : '#art-' + n) + '@' + f[f.length - 1].slice(0, 4)));
   const b = await chromium.launch();
   const envs = [['desktop', { viewport: { width: 1366, height: 860 } }], ['iphone', devices['iPhone 13']], ['android', devices['Pixel 7']], ['small', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }], ['tablet', devices['iPad (gen 7)']]];
   const report = {};

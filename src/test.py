@@ -30,7 +30,7 @@ async def main():
       const wait=async f=>{for(let i=0;i<100&&!f();i++)await new Promise(r=>setTimeout(r,20));return f();};
       for(const [n,fs] of Object.entries(C.vf)){for(let i=1;i<fs.length;i++){
         const y=fs[i].slice(0,4), tok=(fs.findIndex(x=>x<=y+'-12-31')===i)?y:fs[i];
-        location.hash='#art-'+n+'@'+tok;
+        location.hash=(n==='Preamble'?'#preamble':'#art-'+n)+'@'+tok;
         const ok=await wait(()=>document.querySelector('#vbox .ban'));
         const vt=document.querySelector('#vtext'), na=document.querySelector('#vbox .ban.na');
         const sel=document.querySelector('#vbox .st.sel, #vbox .vs-y');

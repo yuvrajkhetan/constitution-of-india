@@ -1714,7 +1714,8 @@
 "240": [
 "(1) Parliament may by law create or continue for any State specified in Part C of the First Schedule and administered through a Chief Commissioner or Lieutenant-Governor—",
 "(a) a body, whether nominated, elected or partly nominated and partly elected, to function as a Legislature for the State; or",
-"(b) a Council of Advisers or Ministers, or both with such constitution, powers and functions, in each case, as may be specified in the law.",
+"(b) a Council of Advisers or Ministers,",
+"or both with such constitution, powers and functions, in each case, as may be specified in the law.",
 "(2) Any such law as is referred to in clause (1) shall not be deemed to be an amendment of this Constitution for the purposes of article 368 notwithstanding that it contains any provision which amends or has the effect of amending the Constitution."
 ],
 "241": [
@@ -1869,7 +1870,7 @@
 "Notwithstanding anything in articles 269 and 270, Parliament may at any time increase any of the duties or taxes referred to in those articles by a surcharge for purposes of the Union and the whole proceeds of any such surcharge shall form part of the Consolidated Fund of India."
 ],
 "272": [
-"Union duties of excise other than such duties of excise on medicinal and toilet preparations as are mentioned in the Union List shall be levied and collected by the Government of India, but if, Parliament by law so provides there shall be paid out of the Consolidated Fund of India to the States to which the law imposing the duty extends sums equivalent to the whole or any part of the net proceeds of that duty, and those sums shall be distributed among those States in accordance with such principles of distribution as may be formulated by such law."
+"Union duties of excise other than such duties of excise on medicinal and toilet preparations as are mentioned in the Union List shall be levied and collected by the Government of India, but, if Parliament by law so provides, there shall be paid out of the Consolidated Fund of India to the States to which the law imposing the duty extends sums equivalent to the whole or any part of the net proceeds of that duty, and those sums shall be distributed among those States in accordance with such principles of distribution as may be formulated by such law."
 ],
 "273": [
 "(1) There shall be charged on the Consolidated Fund of India in each year as grants-in-aid of the revenues of the States of Assam, Bihar, Orissa and West Bengal, in lieu of assignment of any share of the net proceeds in each year of export duty on jute and jute products to those States, such sums as may be prescribed.",
@@ -2554,6 +2555,15 @@
 ],
 "395": [
 "The Indian Independence Act, 1947, and the Government of India Act, 1935, together with all enactments amending or supplementing the latter Act, but not including the Abolition of Privy Council Jurisdiction Act, 1949, are hereby repealed."
+],
+"Preamble": [
+"WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN DEMOCRATIC REPUBLIC and to secure to all its citizens:",
+"JUSTICE, social, economic and political;",
+"LIBERTY of thought, expression, belief, faith and worship;",
+"EQUALITY of status and of opportunity;",
+"and to promote among them all",
+"FRATERNITY assuring the dignity of the individual and the unity of the Nation;",
+"IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION."
 ]
 }
 }
