@@ -265,6 +265,7 @@ def act_passages(act, art):
             nxt = re.search(r'\s\d{1,3}[A-Z]{0,3}\.\s(?=[A-Z][a-z]+[^.]{0,120}?[.—]+\s*\()', t)
             if nxt: t = t[:nxt.start()]
         t = re.sub(r'\b(\d+) (st|nd|rd|th)\b', r'\1\2', t.strip())   # "11 th": a superscript in the print
+        if t.count('”') > t.count('“'): t = re.sub(r'([.;:])”\.?$', r'\1', t)   # the Act's closing quotation mark
         # a word the compilation splits ("not withstanding"): joined when the whole is the Constitution's word and the
         # two-word phrase never occurs in it
         t = re.sub(r'\b([a-z]{3,}) ([a-z]{3,})\b', lambda m: (m.group(1) + m.group(2)) if len(m.group(1) + m.group(2)) >= 8 and (m.group(1) + m.group(2)) in VOCAB and (m.group(1) + ' ' + m.group(2)) not in BIGRAMS else m.group(0), t)
