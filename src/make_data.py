@@ -305,24 +305,33 @@ def _in_order(q,t,gap=15):
     return False
 _HA=json.load(open('data/hist_acts.json'))
 def _other_step(st):
-    """a change made by an Act or Order other than an Amendment Act (data/hist_acts.json 'other'). Where we hold the
-    words it was made with (q, in source/acts/other), they must hold the words before and after. Where we do not (the
-    Mizoram and Arunachal Pradesh Acts' sections were repealed in 2001, and today's copies print only the headings), the
-    headings must name the article, the words before must follow from the article's earlier steps ('chain') and the
-    words after must be quoted in an official note. The date is an official note's, or the Act's own ('dact')."""
+    """a change made by an Act or Order other than an Amendment Act (data/hist_acts.json 'other'), checked against the
+    words it was made with (q, in the Act's text or our transcription in source/acts/other). The words shown may carry a
+    few words of the article around the Act's own quoted words ('oq', 'nwq': "Union territory of" before "Pondicherry"
+    keeps the place exact). Words before that the Act does not quote must be what the article's earlier steps left
+    ('chain', applied in order from the first) or what an Amendment put in ('osrc'). Steps made the same day by two
+    Acts may be one row ('also': the second Act's words, which must link the two). The date is an official note's
+    ('dnote') or the Act's own ('dact')."""
     art=st['art']; assert art in TA, ('hist_acts other: no such article', art)
-    ft=lambda f: _nz(open('source/acts/other/'+re.sub(r'\.(pdf|png)$','.txt',f)).read())   # its text layer, or our transcription (tfile)
-    for f,q in st.get('heads',[]): assert _nz(q) in ft(f), ('hist_acts other: heading not in the Act', f, q)
-    if st.get('q'):
-        t=ft(st.get('tfile',st['file'])); q=_nz(st['q']); assert q in t, ('hist_acts other: words not in the Act', st['file'], st['q'][:60])
-        for w in ('o','nw'):
-            if st.get(w): assert _nz(st[w]) in q, ('hist_acts other: words not in the amending words', st[w])
-    else:
-        prev={x['act']:x for x in _HA['steps'] if x['art']==art and isinstance(x['act'],int)}
-        w=prev[st['chain'][0]]['o']
-        for a_ in st['chain']: assert prev[a_]['o'] in w, ('hist_acts other: chain', a_); w=w.replace(prev[a_]['o'],prev[a_]['nw'])
+    ft=lambda f: _nz(open('source/acts/other/'+re.sub(r'\.(pdf|png)$','.txt',f)).read())   # its text layer, or our transcription
+    mine=[x for x in _HA['steps'] if x['art']==art and isinstance(x['act'],int)]
+    for f,q in [(st.get('tfile',st['file']),st['q'])]+[(a_['tfile'],a_['q']) for a_ in st.get('also',[])]:
+        assert _nz(q) in ft(f), ('hist_acts other: words not in the Act', f, q[:60])
+    q=_nz(st['q'])
+    core={w:_nz(st.get(w+'q',st.get(w,''))) for w in ('o','nw')}
+    for w in ('o','nw'):
+        if st.get(w): assert _nz(st[w]).endswith(core[w]), ('hist_acts other: quoted words not at the end', st[w])
+    if st.get('oq') and st.get('nwq'):
+        assert _nz(st['o'])[:-len(core['o'])]==_nz(st['nw'])[:-len(core['nw'])], ('hist_acts other: context words differ', st['o'], st['nw'])
+    if st.get('chain'):
+        w=next(x for x in mine if x['act']==st['chain'][0] and x.get('o'))['o']
+        for a_ in st['chain']:
+            r=[x for x in mine if x['act']==a_ and x.get('o') and x['o'] in w]; assert len(r)==1, ('hist_acts other: chain', a_)
+            w=w.replace(r[0]['o'],r[0]['nw'])
         assert w==st['o'], ('hist_acts other: words before are not what the earlier steps left', w, st['o'])
-        assert any(_nz(st['nw']) in _nz(f) for f in TA[art]['f']), ('hist_acts other: words after not in an official note', st['nw'])
+    elif st.get('osrc'): assert any(core['o'].rstrip('.;:,') in _nz(x.get('nw','')) for x in mine if x['act']==st['osrc']), ('hist_acts other: words before not what the Amendment put in', st['o'])
+    elif st.get('o'): assert core['o'] in q, ('hist_acts other: words before not in the Act', st['o'])
+    if st.get('nw'): assert core['nw'] in q or any(core['nw'] in ft(f) for f in st.get('nwfiles',[])), ('hist_acts other: words after not in the Act', st['nw'])
     if st.get('dact'): assert _nz(st['dact']) in ft(st.get('tfile',st['file'])), ('hist_acts other: date not in the Act', st['dact'])
     else: assert st['d'] in _note_dates[st['dnote']], ('hist_acts other: no official note gives this date', st['dnote'], st['d'])
     x=st.get('x',''); assert '—' not in x

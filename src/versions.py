@@ -117,15 +117,26 @@ def drop(node, pred):
         if isinstance(x, Node): drop(x, pred)
 
 
+def same_words(toks, tgt):
+    """the tokens are these words; the last may end with other punctuation (the 12th Amendment wrote "(d) Goa, Daman
+    and Diu." as the last entry; once entry (e) followed, it ended in a semicolon)"""
+    got = [t.t if t.k == 'w' else None for t in toks]
+    if got == tgt: return True
+    return len(got) == len(tgt) and bool(tgt) and got[:-1] == tgt[:-1] and got[-1] is not None and got[-1].rstrip('.;:,') == tgt[-1].rstrip('.;:,') and got[-1].rstrip('.;:,') != got[-1]
+
+
 def splice(node, first, count, rep):
-    """replace count tokens starting at token first, in place, if they sit together in one node"""
+    """replace count tokens starting at token first, in place, if they start and end in one node"""
     for x in [node] + [y for y in walk(node)]:
         ks = x.kids
         for i, y in enumerate(ks):
             if y is first:
-                if i + count <= len(ks) and all(isinstance(z, Tok) for z in ks[i:i + count]):
-                    x.kids = ks[:i] + rep + ks[i + count:]; return True
-                return False
+                # the span may hold whole brackets ("Union territory of [Pondicherry]"): they go with the words they hold
+                j, n_ = i, 0
+                while j < len(ks) and n_ < count:
+                    n_ += 1 if isinstance(ks[j], Tok) else len(flat(ks[j])); j += 1
+                if n_ != count: return False
+                x.kids = ks[:i] + rep + ks[j:]; return True
     return False
 
 
@@ -372,17 +383,26 @@ def rebuild(n):
     if len(x.get('p', [])) == 1 and re.match(r'^Articles? [\dA-Z, ]+(and \d+ )?subs\.', x['p'][0][1]) and '(w.e.f.' in x['p'][0][1]:
         root = Node(None, 'root')                                    # only an editorial line: no wording today
     ev = events_of(x)
+    for e in ev:      # words an official note leaves unquoted, given by the Act that last wrote them
+        if e['k'] and (n, e['k']) in OMIT_WORDS and e['row'][1] == 'omit' and not e['row'][2]: e['row'][2] = OMIT_WORDS[(n, e['k'])]
     # an article cannot change before it exists: a change deemed in force before the article was inserted (the 70th
     # Amendment's change to 239AA, deemed from 21 December 1991, before the 69th's 239AA took effect) comes after it
     ins = [e for e in ev if e['row'][1] in ('ins', 'add') and ((e['k'] in heads and e['step'] == 0 and e['k'] == 1) or (e['k'] is None and (not e['row'][8] or str(e['row'][8]).startswith('a new article'))))]
     first = min((e['date'] for e in ins), default=None)
     for e in ev: e['order'] = max(e['date'], first) if first and e not in ins else e['date']
+    # words an Act put in that are printed but not yet in force (168: "Tamil Nadu", 2010) were never part of the text
+    # in force: they come out of every earlier version, together with the newest change printed inside them
+    for e in ev:
+        if e['row'][6] == 1 and e['row'][1] in ('ins', 'add') and e['k'] and list(nodes(root, e['k'])):
+            inner = {y.k for pa, i in nodes(root, e['k']) for y in walk(pa.kids[i])}
+            ds = [f['date'] for f in ev if f['k'] in inner and f['date']]
+            e['pendins'] = True; e['order'] = e['date'] = max(ds) if ds else '9999-12-31'
     ev.sort(key=lambda e: (e['order'], e not in ins, e['step'], e['row'][1] == 'renum', depth_of(root, e['k']) if e['k'] else 0), reverse=True)
     states = [(None, flat(root), False)]   # (event that ends this state, tokens, unavailable)
     holes = 0; floating = []; deferred = []
     for e in ev:
         a, v, o, d, r, inv, pend, fix, w, nw = e['row'][:10]
-        if v in ('see', 'other', 'inv', 'pend', 'undo') or pend in (1, 2): continue
+        if v in ('see', 'other', 'inv', 'pend', 'undo') or (pend in (1, 2) and not e.get('pendins')): continue
         if isinstance(a, str) and a.startswith('Constitution (Removal of Difficulties) Order'): continue   # "shall have effect as if": no printed words change (371A)
         if e['k'] is not None:
             hits = list(nodes(root, e['k']))
@@ -510,18 +530,18 @@ def rebuild(n):
                     if txt is None: return None, f"the {a} Amendment's entry ({LABEL[t]}) is not in its text"
                     ACTFILL[t] = para_tokens(split_paras(txt), '1950'); FILL_DATE[t] = e['date']
                 drop(root, lambda t: t.k == '?' and LABEL.get(t) in labs)
-            elif nw and any(t.k == '?' for t in seq) and not [i for i in range(len(seq)) if [t.t if t.k == 'w' else None for t in seq[i:i + len(nw.split())]] == nw.split()]:
+            elif nw and any(t.k == '?' for t in seq) and not [i for i in range(len(seq)) if same_words(seq[i:i + len(nw.split())], nw.split())]:
                 deferred.append(e)            # inside a passage later replaced wholesale: applied forward onto its 1950 words
             elif not nw and not (v == 'omit' and o) and any(t.k == '?' for t in seq):
                 deferred.append(e)            # no words to apply: the versions it affects will be marked not available
             elif nw:
                 tgt = nw.split()
-                pos = [i for i in range(len(seq)) if [t.t if t.k == 'w' else None for t in seq[i:i + len(tgt)]] == tgt]
+                pos = [i for i in range(len(seq)) if same_words(seq[i:i + len(tgt)], tgt)]
                 many = re.search(r'\bboth\b|wherever', w or '') and len(pos) == 2
                 if many:                           # "in both the provisos": every occurrence changes
-                    for i in reversed(pos):
-                        rep = [] if v in ('ins', 'add') else (words(o, e) if o else [Tok('?', 'gap', e)])
-                        if not splice(root, seq[i], len(tgt), rep): return None, f"the {a} Amendment's change in {w} cannot be undone in place"
+                    reps = {i: ([] if v in ('ins', 'add') else (words(o, e) if o else [Tok('?', 'gap', e)])) for i in pos}
+                    if not all(splice(root, seq[i], len(tgt), reps[i]) for i in reversed(pos)):
+                        return None, f"the {a} Amendment's change in {w} cannot be undone in place"
                     states.append((e, flat(root), holes > 0)); continue
                 if len(pos) != 1: return None, f"the {a} Amendment's new words \"{nw}\" are found {len(pos)} times"
                 i = pos[0]
@@ -903,6 +923,10 @@ def day_before(d):
 
 # Articles added by an Amendment that was never brought into force and later removed: the text it added, printed from the
 # Act's date until its removal, shown with a note (article, Act, the Act's date)
+# Words an official note's omission does not quote, from the Act that put them there (article, note): article 240's
+# entry (d), omitted in 2020, as the Goa, Daman and Diu Reorganisation Act, 1987, s. 63(e)(i) wrote it. The edition
+# prints the whole entry's place in the bracket ("[(d) **** ;]"), so the whole entry comes back
+OMIT_WORDS = {('240', 4): '(d) Daman and Diu;'}
 NOT_IN_FORCE = {'268A': (88, '2004-01-15')}
 LEAVE_OUT = {'370': 'changed in 2019 by Presidential orders declaring most of it inoperative, which a "text as it stood" view cannot show fairly'}
 def versions(n):
@@ -957,7 +981,9 @@ def versions(n):
     # Changes on the same date make one version: keep the state before all of them.
     def acts_on(i, d):
         out = []
-        while i < len(states) and states[i][0]['date'] == d: out.append(states[i][0]['row'][0]); i += 1
+        while i < len(states) and states[i][0]['date'] == d:
+            a_ = states[i][0]['row'][0]   # a step two Acts made the same day names both ("... Act, 1986 and ... Act, 1986")
+            out += re.split(r'(?<=, \d{4}) and ', a_) if isinstance(a_, str) else [a_]; i += 1
         return list(dict.fromkeys(out))
     first = states[1][0]['date'] if len(states) > 1 else start
     groups = [(first, None, states[0][1], states[0][2], None, acts_on(1, first) if len(states) > 1 else start_acts)]

@@ -1403,26 +1403,28 @@
    "w": "in clause (1)",
    "o": "Goa, Daman and Diu, Pondicherry, Mizoram and Arunachal Pradesh",
    "nw": "Goa, Daman and Diu and Pondicherry",
-   "d": "1987-02-20",
-   "dnote": "State of Mizoram Act, 1986",
+   "nwq": "and Pondicherry",
    "chain": [
     27,
     37
    ],
-   "heads": [
-    [
-     "State_of_Mizoram_Act_1986.pdf",
-     "39. [Amendment of Article 210, Article 239A, Article 240, Article 244, the Fifth Schedule and the Sixth Schedule to the Constitution]"
-    ],
-    [
-     "State_of_Arunachal_Pradesh_Act_1986.pdf",
-     "42. [Amendment of article 210, article 239A and article 240 of the Constitution]"
-    ]
+   "d": "1987-02-20",
+   "dnote": "State of Mizoram Act, 1986",
+   "file": "State_of_Mizoram_Act_1986_Mizoram_Gazette.pdf",
+   "tfile": "State_of_Mizoram_Act_1986_Mizoram_Gazette_s39.txt",
+   "q": "(b) in article 239A, in clause (1), the word \"Mizoram\" shall be omitted;",
+   "also": [
+    {
+     "tfile": "State_of_Arunachal_Pradesh_Act_1986_as_enacted_s42.txt",
+     "q": "(b) in article 239A, in clause (1), for the words \", Pondicherry and Arunachal Pradesh\", the words \"and Pondicherry\" shall be substituted;"
+    }
    ],
-   "chip": "s. 39 and s. 42 of the Acts",
-   "x": "Both Acts came into force on the same day. Section 42 of the Arunachal Pradesh Act, as passed, replaced “, Pondicherry and Arunachal Pradesh” with “and Pondicherry”, so the Mizoram Act had already taken out “Mizoram”. The Mizoram Act's section was repealed in 2001, and today's copy gives only its heading.",
-   "file": "State_of_Arunachal_Pradesh_Act_1986_as_enacted_p1350.png",
-   "sec": "39 and s. 42"
+   "nwfiles": [
+    "State_of_Arunachal_Pradesh_Act_1986_as_enacted_s42.txt"
+   ],
+   "sec": "39(b) and s. 42(b)",
+   "chip": "s. 39(b) and s. 42(b) of the Acts",
+   "x": "Both Acts came into force on the same day: s. 39 of the Mizoram Act took out “Mizoram”, and s. 42 of the Arunachal Pradesh Act then replaced “, Pondicherry and Arunachal Pradesh” with “and Pondicherry”."
   },
   {
    "art": "239A",
@@ -1467,6 +1469,84 @@
    "chip": "para. 4 of the Order (C.O. 3)",
    "x": "Made by the Governor-General under articles 391 and 392, the day before the Constitution came into force, so the text in force from 26 January 1950 already read “Uttar Pradesh”.",
    "tfile": "CO3_Amendment_of_First_and_Fourth_Schedules_Order_1950.txt"
+  },
+  {
+   "art": "240",
+   "name": "State of Mizoram Act, 1986 and State of Arunachal Pradesh Act, 1986",
+   "v": "subs",
+   "w": "in both the provisos to clause (1)",
+   "o": "Union territory of Goa, Daman and Diu, Pondicherry, Mizoram or Arunachal Pradesh",
+   "nw": "Union territory of Goa, Daman and Diu or Pondicherry",
+   "nwq": "Goa, Daman and Diu or Pondicherry",
+   "chain": [
+    27,
+    37
+   ],
+   "d": "1987-02-20",
+   "dnote": "State of Mizoram Act, 1986",
+   "file": "State_of_Mizoram_Act_1986_Mizoram_Gazette.pdf",
+   "tfile": "State_of_Mizoram_Act_1986_Mizoram_Gazette_s39.txt",
+   "q": "(ii) in the provisos, the word, \"Mizoram\" shall be omitted;",
+   "also": [
+    {
+     "tfile": "State_of_Arunachal_Pradesh_Act_1986_as_enacted_s42.txt",
+     "q": "(ii) in the provisos, for the words \"Pondicherry or Arunachal Pradesh\", the words \"or Pondicherry\" shall be substituted."
+    }
+   ],
+   "nwfiles": [
+    "Goa_Daman_and_Diu_Reorganisation_Act_1987_Goa_Gazette.pdf"
+   ],
+   "sec": "39(c) and s. 42(c)",
+   "chip": "s. 39(c) and s. 42(c) of the Acts",
+   "x": "Both Acts came into force on the same day: s. 39 of the Mizoram Act took out “Mizoram”, and s. 42 of the Arunachal Pradesh Act replaced “Pondicherry or Arunachal Pradesh” with “or Pondicherry”. The result, “Goa, Daman and Diu or Pondicherry”, is quoted by the Goa, Daman and Diu Reorganisation Act, 1987."
+  },
+  {
+   "art": "240",
+   "name": "Goa, Daman and Diu Reorganisation Act, 1987",
+   "v": "subs",
+   "w": "in both the provisos to clause (1)",
+   "o": "Union territory of Goa, Daman and Diu or Pondicherry",
+   "nw": "Union territory of Pondicherry",
+   "oq": "Goa, Daman and Diu or Pondicherry",
+   "nwq": "Pondicherry",
+   "d": "1987-05-30",
+   "dnote": "Goa, Daman and Diu Reorganisation Act, 1987",
+   "file": "Goa_Daman_and_Diu_Reorganisation_Act_1987_Goa_Gazette.pdf",
+   "q": "(ii) in the provisos, for the words \"Goa, Daman and Diu or Pondicherry\", the word \"Pondicherry\" shall be substituted.",
+   "sec": "63(e)(ii)",
+   "chip": "s. 63(e)(ii) of the Act",
+   "x": "Goa became a State, and Daman and Diu a separate Union territory."
+  },
+  {
+   "art": "240",
+   "name": "Goa, Daman and Diu Reorganisation Act, 1987",
+   "v": "subs",
+   "w": "entry (d) of clause (1)",
+   "o": "(d) Goa, Daman and Diu;",
+   "nw": "(d) Daman and Diu;",
+   "osrc": 12,
+   "d": "1987-05-30",
+   "dnote": "Goa, Daman and Diu Reorganisation Act, 1987",
+   "file": "Goa_Daman_and_Diu_Reorganisation_Act_1987_Goa_Gazette.pdf",
+   "q": "(i) for entry (d), the following entry shall be substituted, namely:— \"(d) Daman and Diu;\";",
+   "sec": "63(e)(i)",
+   "chip": "s. 63(e)(i) of the Act",
+   "x": "Goa became a State, and Daman and Diu a separate Union territory. The words before are entry (d) as the 12th Amendment put it in, ending in a semicolon once entry (e) followed."
+  },
+  {
+   "art": "168",
+   "name": "Madras State (Alteration of Name) Act, 1968",
+   "v": "subs",
+   "w": "in sub-clause (a) of clause (1)",
+   "o": "Madras",
+   "nw": "Tamil Nadu",
+   "d": "1969-01-14",
+   "dact": "14-1-1969; vide S.O. 4653",
+   "file": "Madras_State_Alteration_of_Name_Act_1968_Acts_of_Parliament_1968_pp423-424.pdf",
+   "q": "4. In sub-clause (a) of clause (2) of article 31A, in sub-clause (a) of clause (1) of article 168 and in article 290A of the Constitution, for the word \"Madras\", the words \"Tamil Nadu\" shall be substituted.",
+   "sec": "4",
+   "chip": "s. 4 of the Act",
+   "x": "The State of Madras became the State of Tamil Nadu."
   }
  ]
 }
