@@ -1238,6 +1238,11 @@ def version_fix(n, v):
     h = E1950.get(n)
     if v['from'] == '1950-01-26' and v['p'] and h and all(isinstance(p, list) for p in h) and len(h) == len(v['p']):
         for p, (lvl, _) in zip(v['p'], h): p[0] = lvl
+    # a numbered clause starts with a capital, whatever case a note quotes its first words in (81, 1956: "subject to the
+    # provisions of art. 331"; the 7th Amendment, s. 4, prints "Subject")
+    for p in v['p']:
+        r = p[1][0] if p[0] == 0 and p[1] else None
+        if r and r[1] != 2: r[0] = re.sub(r'^(\(\d+[A-Z]?\) )([a-z])', lambda m: m.group(1) + m.group(2).upper(), r[0])
     for art, frm, old, new, _ in VERSION_FIX:
         if art != n or frm != v['from'] or not v['p']: continue
         hits = [r for p in v['p'] for r in p[1] if r[1] != 2 and old in r[0]]
