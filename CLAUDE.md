@@ -52,6 +52,7 @@ Before pushing: tests pass, no console errors, no horizontal scroll at 320px, Li
 ## Shipping changes
 
 - Put every finished change live as soon as it passes the checks above. Commit on the working branch and push it, then push the same commit to `main`, which GitHub Pages serves. The owner has asked for this, so it needs no further approval.
+- Keep the About page (`vAbout()` in `tpl/app.js`) accurate with every change. Whenever a change adds, removes or alters what readers see, or how any content is made, sourced, checked or labelled, re-read the whole About page and update it in the same change, before it goes live. Check in particular the three kinds of content and their labels, how each feature was built and checked, the sources named, and any counts or promises ("we will add ..."). Say in the report to the owner that the About page was checked.
 - After each change, update the claude.ai artifact "Constitution of India" (https://claude.ai/artifact/EaLJZMpbA6nN1fSAYEZJw9) from `src/site/index.html`. When `text.json` changed too, publish it alongside as `text.json`, with the per-Part files in `src/site/t/` as `t/<Part>.json`.
 - For big changes (a new page or feature, a redesign, or a change to navigation or layout), show the owner screenshots on a phone and on desktop and wait for a yes before putting it live. Small fixes go live straight away, with screenshots afterwards where they help.
 
