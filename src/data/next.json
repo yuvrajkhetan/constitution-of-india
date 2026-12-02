@@ -1,19 +1,19 @@
 {
-  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 and 30 November 2026 from the Lok Sabha Lists of Business, bulletins and the Bills as introduced.",
-  "asOn": "30 November 2026",
-  "headline": "The Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026 was introduced in the Lok Sabha on 30 November 2026 and is being debated. It would start seats reserved for women after a new delimitation that adds 50% more seats to the Lok Sabha and every Assembly, and keep each State's share of seats fixed until 2051. It needs two-thirds of members present and voting in each House, then ratification by at least half the State Legislatures.",
+  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 2 December 2026 from the Lok Sabha Lists of Business, bulletins and the Bills as introduced.",
+  "asOn": "2 December 2026",
+  "headline": "The Lok Sabha passed the Constitution (One Hundred and Seventh Amendment) Bill, 2026 on 1 December 2026 by 363 votes to 166, meeting both majorities Article 368 requires. It goes next to the Rajya Sabha, which sits on 2 and 3 December, and then needs ratification by at least half the State Legislatures before the President's assent. It would start seats reserved for women after a new delimitation that adds 50% more seats, and keep each State's share of seats fixed until 2051.",
   "when": [
     {
       "by": "By the end of 2027",
-      "band": 3,
-      "why": "Parliament may vote on the Bill this week: these sittings end on 3 December. Because it changes Articles 54 and 55, at least half the State Legislatures must then ratify it before it can receive assent. The April 2026 Bill on the same subject fell short in the Lok Sabha, and there is no official record yet of how this one will fare.",
+      "band": 2,
+      "why": "The Lok Sabha passed the Bill on 1 December 2026 with ten votes to spare over the two-thirds it needed. It still needs two-thirds of members present and voting in the Rajya Sabha, then ratification by at least half the State Legislatures, because it changes Articles 54 and 55. Either step could fail or take time.",
       "until": "2027-12-31",
       "short": "By end of 2027"
     },
     {
       "by": "By June 2029, when this Lok Sabha's term ends",
       "band": 2,
-      "why": "The Government has now tried twice in 2026 to change how seats are shared and when seats reserved for women start. Seats reserved for women can start only after constituencies are redrawn on the new census, so the subject is likely to come back before the next general election even if the December Bill fails.",
+      "why": "The Bill passed by the Lok Sabha in December 2026 may already have become law by then. If it stalls, seats reserved for women can start only after constituencies are redrawn, so the subject is likely to come back before the next general election.",
       "until": "2029-06-23",
       "short": "By June 2029"
     },
@@ -53,7 +53,7 @@
       "id": "seats",
       "band": 2,
       "t": "How Lok Sabha seats are shared, and when seats reserved for women start",
-      "stage": "Introduced in the Lok Sabha on 30 November 2026 as Bill No. 158 of 2026, with the Delimitation (Second) Bill, 2026 and the Union Territories Laws (Amendment) Second Bill, 2026, and taken up for consideration the same day; unfinished business carries over to 1 December. The Lok Sabha sits until 3 December and the Rajya Sabha on 2 and 3 December. The 131st Amendment Bill on this subject did not get the two-thirds majority it needed on 17 April 2026.",
+      "stage": "Passed by the Lok Sabha on 1 December 2026: Ayes 363, Noes 166 on the motion to pass, a majority of the total membership and two-thirds of members present and voting (figures subject to correction). An amendment renumbered it the One Hundred and Seventh Amendment Bill. The Delimitation (Second) Bill and the Union Territories Laws (Amendment) Second Bill passed the same day. Next: the Rajya Sabha, which sits on 2 and 3 December, then ratification by at least half the State Legislatures.",
       "what": "Today Lok Sabha seats are shared among the States on the 1971 census, and seats reserved for women start only after constituencies are redrawn on the first census taken after 2026 (Articles 81, 82, 170 and 334A). The Bill would start the women's seats after a delimitation under the amendment itself, adding 50% to each State's and Union territory's Lok Sabha seats and to each Assembly, drawing constituencies on the latest published census, and keeping shares fixed until 2051. The women's seats would still end fifteen years after the 106th Amendment came into force, unless Parliament extends them by law.",
       "why": "Parliament has changed this rule each time it came up: the 42nd Amendment (1976) set the freeze, the 84th (2001) extended it to 2026, and the 87th (2003) moved constituencies to the 2001 census. The Government's April 2026 Bill was defeated; it has now listed a new one. Any change needs support across parties.",
       "arts": [
@@ -73,6 +73,18 @@
         106
       ],
       "src": [
+        [
+          "Lok Sabha Bulletin Part I No. 156, 1 December 2026 (the vote)",
+          "https://sansad.in/getFile/dms/fetch/27a169a4-bd59-4fcf-b923-4731ba0cc0c8?source=dsp2"
+        ],
+        [
+          "Lok Sabha debates, 1 December 2026, 7 to 8 pm (uncorrected): the amendment renumbering the Bill",
+          "https://sansad.in/getFile/dms/fetch/fc4d5170-bb52-4097-a496-a95037d34039?source=dsp2"
+        ],
+        [
+          "Lok Sabha Bulletin Part II No. 6412, 1 December 2026 (next sitting)",
+          "https://sansad.in/getFile/dms/fetch/edd67b6b-dcd1-4b1b-b719-3fd3327521bd?source=dsp2"
+        ],
         [
           "The Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026, as introduced (Bill No. 158 of 2026)",
           "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/as%20intro11302026123910PM.pdf?source=legislation"
@@ -111,8 +123,8 @@
         ]
       ],
       "s": "Seat shares and women's reservation",
-      "tag": "Introduced 30 November 2026; being debated",
-      "bill": "Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026"
+      "tag": "Passed by the Lok Sabha, 1 December 2026",
+      "bill": "Constitution (One Hundred and Seventh Amendment) Bill, 2026 (introduced as the One Hundred and Thirty-Second)"
     },
     {
       "id": "elections",
@@ -412,5 +424,5 @@
       "src": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/const%20128th%20amend104202340415PM.pdf?source=legislation"
     }
   ],
-  "asOnIso": "2026-11-30"
+  "asOnIso": "2026-12-02"
 }
