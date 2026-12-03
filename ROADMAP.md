@@ -62,6 +62,7 @@ Developments to act on when they happen, checked 27 November 2026. Official sour
 
 ## Done
 
+- **3 December 2026**: Forecast: the Rajya Sabha debated the 107th Amendment Bill on 2 December without concluding; passing listed for 3 December. Bill 158-C (as passed by the Lok Sabha) confirms the new number.
 - **2 December 2026**: Forecast updated: the Lok Sabha passed the Constitution (One Hundred and Seventh Amendment) Bill, 2026 (introduced as the 132nd) on 1 December by 363 to 166 (Bulletin Part I No. 156). Next: the Rajya Sabha (2 and 3 December), then ratification by half the States. If it becomes law, the text, History, versions and Amendments page change: a big change for the owner to plan.
 - **30 November 2026**: Forecast updated from the three Bills as introduced (Nos. 158 to 160 of 2026): what the 132nd Amendment Bill would do, that it was introduced and taken up on 30 November, and that it needs ratification by half the States (it changes Articles 54 and 55). Daily review set for 9:38 pm India time until 6 December.
 - **29 November 2026**: Next amendment forecast refreshed from the Lok Sabha List of Business and bulletins: the 132nd Amendment Bill listed for 30 November, Parliament's sittings to 3 December, the Joint Committees' deadlines, and Census 2027's earlier dates in four States. Bands: by the end of 2027 now an open question (was unlikely), by June 2029 likely (was an open question).
