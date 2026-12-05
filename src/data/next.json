@@ -1,6 +1,6 @@
 {
-  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 4 December 2026 from the Lok Sabha Lists of Business, bulletins and the Bills as introduced.",
-  "asOn": "4 December 2026",
+  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 5 December 2026 from the Lok Sabha Lists of Business, bulletins and the Bills as introduced.",
+  "asOn": "5 December 2026",
   "headline": "Parliament has passed the Constitution (One Hundred and Seventh Amendment) Bill, 2026: the Lok Sabha on 1 December by 363 votes to 166 and the Rajya Sabha on 3 December by 177 to 65, both by the majorities Article 368 requires. It now needs ratification by at least half the State Legislatures, then the President's assent, and comes into force on a date the Central Government notifies. It would start seats reserved for women after a new delimitation that adds 50% more seats, and keep each State's share of seats fixed until 2051.",
   "when": [
     {
@@ -53,7 +53,7 @@
       "id": "seats",
       "band": 1,
       "t": "How Lok Sabha seats are shared, and when seats reserved for women start",
-      "stage": "Passed by both Houses of Parliament: the Lok Sabha on 1 December 2026 (Ayes 363, Noes 166) and the Rajya Sabha on 3 December 2026 (Ayes 177, Noes 65), each by a majority of its total membership and two-thirds of members present and voting. The Rajya Sabha made no amendment and rejected motions to send it to a Select Committee. The Delimitation Bill and the Union Territories Laws (Amendment) Bill passed both Houses too. Next: ratification by at least half the State Legislatures, then the President's assent; it comes into force on a date the Central Government notifies.",
+      "stage": "Passed by both Houses of Parliament: the Lok Sabha on 1 December 2026 (Ayes 363, Noes 166) and the Rajya Sabha on 3 December 2026 (Ayes 177, Noes 65), each by a majority of its total membership and two-thirds of members present and voting. The Rajya Sabha made no amendment and rejected motions to send it to a Select Committee. The Delimitation Bill and the Union Territories Laws (Amendment) Bill passed both Houses too. Both Houses were prorogued on 4 December. No State Legislature had ratified it by 5 December. Next: ratification by at least half the State Legislatures, then the President's assent; it comes into force on a date the Central Government notifies.",
       "what": "Today Lok Sabha seats are shared among the States on the 1971 census, and seats reserved for women start only after constituencies are redrawn on the first census taken after 2026 (Articles 81, 82, 170 and 334A). The Bill would start the women's seats after a delimitation under the amendment itself, adding 50% to each State's and Union territory's Lok Sabha seats and to each Assembly, drawing constituencies on the latest published census, and keeping shares fixed until 2051. The women's seats would still end fifteen years after the 106th Amendment came into force, unless Parliament extends them by law.",
       "why": "Parliament has changed this rule each time it came up: the 42nd Amendment (1976) set the freeze, the 84th (2001) extended it to 2026, and the 87th (2003) moved constituencies to the 2001 census. The Government's April 2026 Bill was defeated; it has now listed a new one. Any change needs support across parties.",
       "arts": [
@@ -84,6 +84,10 @@
         [
           "Lok Sabha Bulletin Part I No. 157, 3 December 2026 (message from the Rajya Sabha)",
           "https://sansad.in/getFile/dms/fetch/69539d42-a75d-4c91-866d-01bdc5da9fe3?source=dsp2"
+        ],
+        [
+          "Lok Sabha Bulletin Part II No. 6441, 4 December 2026 (prorogation)",
+          "https://sansad.in/getFile/dms/fetch/e8cf4d32-9ca8-4678-8d0b-15a6bbc00745?source=dsp2"
         ],
         [
           "The Bill as passed by the Lok Sabha (Bill No. 158-C of 2026)",
@@ -436,5 +440,5 @@
       "src": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/const%20128th%20amend104202340415PM.pdf?source=legislation"
     }
   ],
-  "asOnIso": "2026-12-04"
+  "asOnIso": "2026-12-05"
 }
