@@ -30,7 +30,11 @@ function valid(h) {
   const b = await chromium.launch();
   const envs = [['desktop', { viewport: { width: 1366, height: 860 } }], ['iphone', devices['iPhone 13']], ['android', devices['Pixel 7']], ['small', { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }], ['tablet', devices['iPad (gen 7)']]];
   const report = {};
-  for (const [name, ctx] of envs) {
+  // what each kind of page must show (moved here from test.py's own sweep)
+  const omitted = new Set(core.arts.filter(a => a[3]).map(a => a[0]));
+  const need = r => /^#art-[^@]+$/.test(r) ? ['.ahead h1'].concat(omitted.has(r.slice(5)) ? [] : ['.plain']) : /^#sch-[A-Z]+$/.test(r) ? ['.blocks'] : /^#(part|theme)-/.test(r) ? ['.lt'] : /^#(glossary|amendments|amend-\d+|saved|contents|preamble|next-amendment)$/.test(r) || r === '' ? ['#view .view'] : [];
+  // the five devices run side by side, each in its own context
+  await Promise.all(envs.map(async ([name, ctx]) => {
     const c = await b.newContext({ ...ctx, colorScheme: name === 'android' ? 'dark' : 'light' });
     const p = await c.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(['pageerror', p.url().split('#')[1], e.message]));
@@ -41,23 +45,28 @@ function valid(h) {
     const list = routes;
     for (const r of list) {
       await p.evaluate(h => { location.hash = h || '#'; }, r); await p.waitForTimeout(r.includes('@') ? 120 : 25);
-      const res = await p.evaluate(() => {
+      const req = need(r);
+      const res = await p.evaluate(req => {
         const v = document.querySelector('#view');
         const txt = v.innerText;
         const o = document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
         const wide = o ? [...document.querySelectorAll('#view *')].filter(e => e.getBoundingClientRect().right > document.documentElement.clientWidth + 1).slice(0, 3).map(e => e.tagName + '.' + e.className) : [];
-        const hs = [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href'));
-        return { o, wide, junk: /undefined|NaN|\[object|null\b(?! and void)/.test(txt) ? (txt.match(/.{0,40}(undefined|NaN|\[object|null\b).{0,40}/) || [''])[0] : '', empty: txt.trim().length < 40, hs };
-      });
+        const hs = [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => h.length < 2 || !document.getElementById(h.slice(1)));   // a jump to an element on the page is not a route
+        const miss = req.filter(q => !document.querySelector(q));
+        return { miss, o, wide, junk: /undefined|NaN|\[object|null\b(?! and void)/.test(txt) ? (txt.match(/.{0,40}(undefined|NaN|\[object|null\b).{0,40}/) || [''])[0] : '', empty: txt.trim().length < 40, hs };
+      }, req);
       if (res.o) over.push([r, res.wide]);
+      if (res.miss.length) bad.push([r, 'missing ' + res.miss.join(', ')]);
       if (res.junk || res.empty) bad.push([r, res.junk, res.empty]);
       res.hs.forEach(h => hrefs.add(h));
     }
     let broken = [];
     if (name === 'desktop') broken = [...hrefs].filter(h => !valid(h));
     report[name] = { routes: list.length, errs: errs.slice(0, 10), nerr: errs.length, over: over.slice(0, 10), nover: over.length, bad: bad.slice(0, 10), broken: broken.slice(0, 20), nhrefs: hrefs.size };
-    console.log(name, JSON.stringify(report[name]));
     await c.close();
-  }
+  }));
+  let fail = 0;
+  for (const [name] of envs) { const x = report[name]; console.log(name, JSON.stringify(x)); fail += x.nerr + x.nover + x.bad.length + x.broken.length; }
   await b.close();
+  process.exitCode = fail ? 1 : 0;
 })();

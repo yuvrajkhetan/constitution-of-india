@@ -16,14 +16,7 @@ async def main():
       r=await pg.eval_on_selector_all(".res", "els=>els.slice(0,3).map(e=>e.querySelector('.k').textContent+' | '+e.querySelector('.t').textContent.slice(0,45))")
       print(f"{q!r:28} ->", r)
     await pg.keyboard.press("Escape")
-    n=await pg.evaluate("""async()=>{const C=JSON.parse(document.getElementById('core').textContent);const bad=[];const go=async h=>{location.hash=h;await new Promise(r=>setTimeout(r,0));};
-      for(const a of C.arts){await go('#art-'+a[0]);if(!document.querySelector('.ahead h1'))bad.push(a[0]); if(!a[3]&&!document.querySelector('.plain'))bad.push('nosum-'+a[0]);}
-      for(const s of C.sch){await go('#sch-'+s.k);if(!document.querySelector('.blocks'))bad.push(s.k)}
-      for(const p of C.parts){await go('#part-'+p.n);if(!document.querySelector('.lt'))bad.push('part'+p.n)}
-      for(const t of C.themes){await go('#theme-'+t.id);if(!document.querySelector('.lt'))bad.push('th'+t.id)}
-      for(const h of ['#glossary','#amendments','#amend-42','#saved','#contents','#preamble','#next-amendment','#']){await go(h);if(!document.querySelector('#view .view'))bad.push(h)}
-      return [C.arts.length,bad]}""")
-    print("routes", n, "errors", errs)
+    # every page shows its heading, summary or body: checked by qa_crawl.js on five devices (check.sh runs both)
     # the text as it stood: every earlier version of every article opens from its own link (#art-334@1980), with its
     # banner, and its text in place of today's (or the note that it could not be rebuilt)
     vv=await pg.evaluate("""async()=>{const C=JSON.parse(document.getElementById('core').textContent);const bad=[];let k=0;

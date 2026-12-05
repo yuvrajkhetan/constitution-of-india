@@ -37,13 +37,13 @@ cd src
 python3 make_data.py && python3 build_site.py   # also copies index.html, text.json and the icons to the repo root
 node make_icons.js && python3 build_site.py     # only when the mark, favicon (tpl/favicon.svg) or home hero changes
 ./serve.sh                    # serves src/site on 8765 and 8766
-python3 test.py               # runs check_text.py (official text vs src/source), then the Playwright regression; also run qa_crawl.js for every route on 5 devices
-bash lh.sh "http://localhost:8766/preview.html#art-21"   # Lighthouse
+bash check.sh "#art-21"       # every pre-live check in parallel (about a minute): test.py (official text vs src/source, regression, search sets), qa_crawl.js (every page on 5 devices: errors, sideways scroll, missing headings, summaries or bodies, broken links) and Lighthouse on the pages named; exits 1 if any fails
+bash check.sh --ship "#next-amendment"   # the same, then pushes the working branch and main once everything passes (commit first)
 node gaps.js                  # spacing: the gap between neighbouring blocks on each page, desktop and phone
 node rows_flush.js            # rows in rounded cards sit flush with the card edges, so highlights fill the corners
 ```
 
-Before pushing: tests pass, no console errors, no horizontal scroll at 320px, Lighthouse accessibility 100.
+Before pushing: tests pass, no console errors, no horizontal scroll at 320px, Lighthouse accessibility 100. `check.sh` checks all of these.
 
 ## Roadmap
 
