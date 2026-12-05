@@ -1150,7 +1150,7 @@ const anaTheme = t => t.id === "core";   // the basic structure theme mixes ruli
 function nextTeaser() {
   const N = CORE.next; if (!N) return "";
   return `<a class="card nxt" href="#next-amendment"><span class="nxt-h"><span class="eyebrow">What might come next</span>${ANA}</span><p>${esc(N.headline)}</p>
-    <span class="nxw">${N.when.map(w => `<span><i class="sw b${w.band}" aria-hidden="true"></i>${esc(w.by.replace(/,.*$/, ""))}: <b>${BAND[w.band].t}</b></span>`).join("")}</span>
+    ${N.track ? `<span class="nxw">${N.track.steps.map(st => `<span class="st ${st.s}"><i aria-hidden="true"></i>${esc(st.t)}${st.s === "done" ? `<span class="sr"> (done)</span>` : st.s === "now" ? `<span class="sr"> (now)</span>` : ""}</span>`).join("")}</span>` : `<span class="nxw">${N.when.map(w => `<span><i class="sw b${w.band}" aria-hidden="true"></i>${esc(w.by.replace(/,.*$/, ""))}: <b>${BAND[w.band].t}</b></span>`).join("")}</span>`}
     <span class="more">See the forecast ${I.chev}</span></a>`;
 }
 /* "when", as a timeline: to scale on wide screens, a list on narrow ones (the list is also what screen readers get) */
@@ -1165,6 +1165,22 @@ function nextTimeline(N) {
   const list = evs.map(e => ({ ...e, k: "e" })).concat(N.when.map(w => ({ iso: w.until, k: "h", w }))).sort((a, b) => a.iso < b.iso ? -1 : a.iso > b.iso ? 1 : a.k === "e" ? -1 : 1);
   return `<div class="tlh" aria-hidden="true"><div class="bar">${segs}</div>${marks}${ticks}</div>
     <ol class="tlv">${list.map(it => it.k === "e" ? `<li class="e"><i aria-hidden="true"></i><b>${esc(it.d)}</b> <span>${esc(it.short)}</span>${it.note ? `<small>${esc(it.note)}</small>` : ""}</li>` : `<li class="h"><span class="sw b${it.w.band}" aria-hidden="true"></span>${esc(it.w.short)}: <b>${BAND[it.w.band].t}</b> <small>${BAND[it.w.band].r}</small></li>`).join("")}</ol>`;
+}
+/* an amendment on its way through Parliament and the States: its steps, the ratification count, what it changes */
+function nextTrack(N, srcs, chips) {
+  const K = N.track, S = K.states, ok = { done: "Done", now: "Under way", next: "To come" };
+  const steps = `<ol class="nxsteps">${K.steps.map(st => `<li class="${st.s}"><i aria-hidden="true">${st.s === "done" ? I.check || "" : ""}</i><div><b>${esc(st.t)}</b><span class="sr">: ${ok[st.s]}</span>${st.d ? `<span class="d">${esc(st.d)}</span>` : ""}${st.note ? `<small>${esc(st.note)}</small>` : ""}</div></li>`).join("")}</ol>`;
+  const dots = S ? `<div class="nxstates" role="img" aria-label="${S.ratified.length} of the ${S.needed} States needed have ratified it, as on ${esc(S.asOf)}">${Array.from({ length: S.needed }, (_, i) => `<i class="${i < S.ratified.length ? "on" : ""}"></i>`).join("")}<span><b>${S.ratified.length} of ${S.needed}</b> States needed have ratified it (half of the ${S.of} States), as on ${esc(S.asOf)}${S.ratified.length ? ": " + S.ratified.map(r => esc(r.state)).join(", ") : ""}</span></div>` : "";
+  return `<article class="card nxtrack" id="nx-${K.id}"><h3>${esc(K.title)}</h3><p class="aka">${esc(K.aka || "")}</p>${steps}${dots}
+    <h4>What it changes</h4><ul class="nxchg">${K.changes.map(c => `<li>${markTerms(esc(c))}</li>`).join("")}</ul>
+    <p class="why">${markTerms(esc(K.why))}</p>${chips(K)}
+    <details class="nxsrc"><summary>Sources (${K.src.length})</summary>${srcs(K.src)}</details></article>`;
+}
+/* the other candidates, most likely first: one row each, opening to the same three short parts */
+function nextRows(N, srcs, chips, sw) {
+  const skip = N.track ? N.track.id : null;
+  return `<div class="nxrows">${N.cands.filter(c => c.id !== skip).sort((a, b) => a.band - b.band).map(c => `<details class="card nxrow" id="nx-${c.id}"><summary><span class="t">${esc(c.s)}</span><span class="m">${bsScale(c.band)}<span>${BAND[c.band].t}</span></span><span class="stg">${esc(c.tag)}</span></summary>
+    <div class="bd">${c.bill ? `<p class="bill">${esc(c.bill)}</p>` : ""}<p><b>Where it stands.</b> ${markTerms(esc(c.stage))}</p><p><b>What it would do.</b> ${markTerms(esc(c.what))}</p><p><b>Why we think so.</b> ${markTerms(esc(c.why))}</p>${chips(c)}${c.src && c.src.length ? `<details class="nxsrc"><summary>Sources (${c.src.length})</summary>${srcs(c.src)}</details>` : ""}</div></details>`).join("")}</div>`;
 }
 /* "on what", as tiles from most to least likely; each jumps to its details below */
 function nextTiles(N) {
@@ -1186,19 +1202,17 @@ function vNext() {
   return `<section class="wrap col nx" style="--col:920px">${head}
     <div class="card nxlead"><p>${esc(N.headline)}</p><p class="fine">This is analysis for readers, not a ruling or a prediction of any party's plans, and it takes no side on any proposal. <a href="#next-amendment" data-jump="nx-method">How this works</a></p></div>
 
-    <section class="sec" aria-labelledby="nx-when"><div class="sh"><div><h2 id="nx-when">When</h2><p>How likely it is that at least one Amendment Act is passed by the end of each stretch.</p></div></div>
+    ${N.track ? `<section class="sec" aria-labelledby="nx-now"><div class="sh"><div><h2 id="nx-now">The amendment on its way</h2><p>Where it stands, step by step, and what it would change.</p></div></div>
+      ${nextTrack(N, srcs, chips)}</section>` : `<section class="sec" aria-labelledby="nx-when"><div class="sh"><div><h2 id="nx-when">When</h2><p>How likely it is that at least one Amendment Act is passed by the end of each stretch.</p></div></div>
       ${nextTimeline(N)}
       <h3 class="subhd">Why</h3>
-      <div class="nxwhen">${N.when.map(w => `<div class="card"><span class="k">${sw(w.band)}${BAND[w.band].t}${BAND[w.band].r ? ` <small>${BAND[w.band].r}</small>` : ""}</span><h3>${esc(w.by)}</h3><p>${markTerms(esc(w.why))}</p></div>`).join("")}</div></section>
+      <div class="nxwhen">${N.when.map(w => `<div class="card"><span class="k">${sw(w.band)}${BAND[w.band].t}${BAND[w.band].r ? ` <small>${BAND[w.band].r}</small>` : ""}</span><h3>${esc(w.by)}</h3><p>${markTerms(esc(w.why))}</p></div>`).join("")}</div></section>`}
 
-    <section class="sec" aria-labelledby="nx-what"><div class="sh"><div><h2 id="nx-what">On what</h2><p>Each Government Bill to amend the Constitution now in Parliament, the deadlines that will need one, and how likely each is to become law. Select one for the details.</p></div></div>
-      ${nextTiles(N)}
-      <h3 class="subhd">In detail</h3>
-      ${N.cands.slice().sort((a, b) => a.band - b.band).map(c => `<article class="card nxc" id="nx-${c.id}"><div class="bsb-h">${sw(c.band)}<div><b>${esc(c.t)}</b><small>${BAND[c.band].t}${c.bill ? " · " + esc(c.bill) : ""}</small></div></div>
-        <p><b>Where it stands.</b> ${markTerms(esc(c.stage))}</p><p><b>What it would do.</b> ${markTerms(esc(c.what))}</p><p><b>Why we think so.</b> ${markTerms(esc(c.why))}</p>${chips(c)}${srcs(c.src)}</article>`).join("")}</section>
+    <section class="sec" aria-labelledby="nx-what"><div class="sh"><div><h2 id="nx-what">${N.track ? "What could come after it" : "On what"}</h2><p>${N.track ? "The other Government Bills to amend the Constitution now in Parliament, and the deadlines that will need an amendment, most likely first. Select one for the details." : "Each Government Bill to amend the Constitution now in Parliament, the deadlines that will need one, and how likely each is to become law. Select one for the details."}</p></div></div>
+      ${nextRows(N, srcs, chips, sw)}</section>
 
-    <section class="sec" aria-labelledby="nx-clocks"><div class="sh"><div><h2 id="nx-clocks">The dates in detail</h2><p>Dates set by the Constitution or already fixed, that shape when the next amendments may come.</p></div></div>
-      <ol class="nxclk">${N.clocks.map(k => `<li><span class="d">${esc(k.d)}</span><div><h3>${esc(k.t)}</h3><p>${markTerms(esc(k.s))}</p>${chips(k)}${srcs(k.src)}</div></li>`).join("")}</ol></section>
+    <section class="sec" aria-labelledby="nx-clocks"><div class="sh"><div><h2 id="nx-clocks">Dates that matter</h2><p>Fixed dates that bear on the next amendments.</p></div></div>
+      <ol class="nxclk">${N.clocks.map(k => `<li><span class="d">${esc(k.d)}</span><div><h3>${esc(k.t)}</h3>${k.if ? `<p class="if">${esc(k.if)}</p>` : ""}<p>${markTerms(esc(k.s))}</p>${chips(k)}${srcs(k.src)}</div></li>`).join("")}</ol></section>
 
     <section class="sec" aria-labelledby="nx-record"><div class="sh"><div><h2 id="nx-record">The track record</h2><p>What past amendments tell us about pace, timing and which deadlines Parliament keeps.</p></div></div>
       <div class="nxrec">
@@ -1213,7 +1227,7 @@ function vNext() {
 
     <section class="sec" aria-labelledby="nx-method" id="nx-method"><div class="sh"><div><h2 id="nx-method">How this works</h2></div></div>
       <div class="card bsmeth">
-        <p>We ask two questions: when will the Constitution next be amended, and on what? We start from the Government's Bills to amend the Constitution now in Parliament, taken from Parliament's own bill records, and add the deadlines the Constitution sets itself. Then we use the record of past amendments: how often they pass, how long Bills take, which deadlines Parliament has always met, and which subjects come up most.</p>
+        <p>We ask two questions: when will the Constitution next be amended, and on what? When an amendment is already on its way, we follow it step by step through both Houses, the State Legislatures where their approval is needed, the President's assent and the date it comes into force, and then look at what could come after it. We start from the Government's Bills to amend the Constitution now in Parliament, taken from Parliament's own bill records, and add the deadlines the Constitution sets itself. Then we use the record of past amendments: how often they pass, how long Bills take, which deadlines Parliament has always met, and which subjects come up most.</p>
         <p>An amendment needs a majority of each House's total membership and two-thirds of the members present and voting (Article 368). Changes to some provisions, such as how States are represented in Parliament, also need the approval of half the State Legislatures.</p>
         <p>The labels, from Very likely to Very unlikely, are the same rough guides used on the <a href="#basic-structure">basic structure</a> page. They show how confident we are, not calculated odds. Private Members' Bills are left out, as they rarely come to a vote. Changes made by ordinary law, such as renaming a State under Article 4, are not amendments under Article 368 and are not counted.</p>
         <p class="fine">Reviewed ${esc(N.asOn)}. We review this after each session of Parliament, and whenever a Bill moves to its next stage. Facts come from Parliament's bill records, Press Information Bureau releases, the Gazette of India and the official text. The estimates are an analysis for readers, not legal advice.</p>

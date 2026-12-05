@@ -1109,3 +1109,65 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:6px;backgr
 :root[data-theme="dark"] .vbar .yr{color:#0b0a09}
 .vbar .now{flex:none;height:30px;padding:0 12px;border:0;border-radius:999px;background:var(--fill-2);color:var(--navy);font:600 13px/1 var(--sys);cursor:pointer}
 @media print{.vbtn,.tl1,.vcard,.vbar,.vtext .addl{display:none}}
+/* the next amendment: an amendment on its way (tracker), the rows after it */
+.nxw .st{gap:6px}
+.nxw .st i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--label-3);display:inline-block}
+.nxw .st.done i{background:var(--navy);border-color:var(--navy)}
+.nxw .st.now i{border-color:var(--saffron-fill);background:var(--saffron-tint)}
+.nxw .st.done{color:var(--label)}
+.nxtrack{padding:20px 22px;scroll-margin-top:90px}
+.nxtrack h3{font-size:19px;letter-spacing:-.015em;line-height:1.3}
+.nxtrack .aka{font-size:13.5px;color:var(--label-3);margin-top:2px}
+.nxtrack .st{font-size:16px;margin-top:10px;line-height:1.5}
+.nxsteps{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.nxsteps li{position:relative;padding:0 6px 0 0;min-width:0}
+.nxsteps li::before{content:"";position:absolute;left:24px;right:0;top:11px;height:2px;background:var(--sep)}
+.nxsteps li:last-child::before{display:none}
+.nxsteps li.done::before{background:var(--navy)}
+.nxsteps i{position:relative;z-index:1;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--surface);border:2px solid var(--label-3);color:#fff}
+.nxsteps i svg{width:14px;height:14px}
+.nxsteps .done i{background:var(--navy);border-color:var(--navy)}
+.nxsteps .now i{border-color:var(--saffron-fill);background:var(--saffron-tint);box-shadow:0 0 0 4px var(--saffron-tint)}
+.nxsteps div{margin-top:8px;font-size:14px;line-height:1.35}
+.nxsteps b{display:block;font-weight:600}
+.nxsteps .next b{color:var(--label-2);font-weight:500}
+.nxsteps .d{display:block;color:var(--label-2);font-size:13px}
+.nxsteps small{display:block;color:var(--label-3);font-size:12.5px;margin-top:2px}
+.nxsteps .now small{color:var(--saffron-ink)}
+.nxstates{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--fill-2)}
+.nxstates i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--label-3)}
+.nxstates i.on{background:var(--navy);border-color:var(--navy)}
+.nxstates span{flex-basis:100%;font-size:13.5px;color:var(--label-2);margin-top:4px}
+.nxtrack h4{font-size:15px;margin-top:18px}
+.nxchg{margin:6px 0 0;padding-left:20px;font-size:15.5px;line-height:1.55;color:var(--label-2)}
+.nxchg li+li{margin-top:4px}
+.nxtrack .why{font-size:14.5px;color:var(--label-2);margin-top:12px;line-height:1.5}
+.nxtrack .pills{margin-top:12px;gap:6px}
+.nxtrack .pill{height:30px;font-size:13.5px}
+.nxsrc{margin-top:10px}
+.nxsrc summary{cursor:pointer;color:var(--navy);font-size:13.5px;font-weight:500}
+.nxrows{display:grid;gap:10px}
+.nxrow{padding:0;scroll-margin-top:90px}
+.nxrow>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 18px;align-items:center}
+.nxrow>summary::-webkit-details-marker{display:none}
+.nxrow>summary .t{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.nxrow>summary .m{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;justify-self:end}
+.nxrow>summary .stg{grid-column:1/-1;font-size:13.5px;color:var(--label-3)}
+.nxrow[open]>summary{border-bottom:.5px solid var(--sep)}
+.nxrow .bd{padding:4px 18px 16px}
+.nxrow .bd p{font-size:15px;line-height:1.55;color:var(--label-2);margin-top:8px}
+.nxrow .bd p b{color:var(--label)}
+.nxrow .bill{font-size:13.5px;color:var(--label-3)}
+.nxrow .pills{margin-top:10px;gap:6px}
+.nxrow .pill{height:30px;font-size:13.5px}
+.nxclk .if{font-size:13px;color:var(--saffron-ink);margin-top:2px}
+@media (max-width:640px){
+  .nxtrack{padding:18px 16px}
+  .nxsteps{grid-template-columns:minmax(0,1fr);gap:0}
+  .nxsteps li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:0 0 14px}
+  .nxsteps li::before{left:11px;right:auto;top:24px;bottom:0;width:2px;height:auto}
+  .nxsteps div{margin-top:2px}
+  .nxsteps .d{display:block}
+  .nxrow>summary{grid-template-columns:minmax(0,1fr)}
+  .nxrow>summary .m{justify-self:start}
+}

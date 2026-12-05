@@ -148,7 +148,7 @@ core=dict(parts=parts,arts=c['arts'],pre=c['pre'],sch=sch,amd=amd,themes=themes,
 # forecast of the next amendment (data/next.json); check every article, Schedule and Act it points to exists
 NX=json.load(open('data/next.json')); NX.pop('_note',None)
 _arts={x[0] for x in c['arts']}; _sch={x['k'] for x in c['sch']}; _amd={a['n'] for a in amd}
-for x in NX['cands']+NX['clocks']:
+for x in NX['cands']+NX['clocks']+([NX['track']] if NX.get('track') else []):
     for r in x.get('arts',[]): assert r in _arts, ('next.json: no article',r)
     for r in x.get('sch',[]): assert r in _sch, ('next.json: no schedule',r)
     for r in x.get('amds',[]): assert r in _amd, ('next.json: no amendment',r)
@@ -162,7 +162,8 @@ for x in TERMS:
         if h.startswith('#sch-'): assert h[5:] in _sch, ('terms.json: no schedule', h)
     if x.get('pending'): print('terms.json: still waiting for an official source:', x['id'])
 core['terms'] = [{k: v for k, v in x.items() if k != 'pending'} for x in TERMS]
-core['next']={k:NX[k] for k in ('asOn','asOnIso','headline','when')}  # the Amendments page teaser; the full forecast loads with text.json
+core['next']={k:NX[k] for k in ('asOn','asOnIso','headline','when')}
+if NX.get('track'): core['next']['track']={k:NX['track'][k] for k in ('title','status','steps')}  # the Amendments page teaser; the full forecast loads with text.json
 BS=json.load(open('data/bs.json'))
 import collections as _co
 _bc=_co.Counter(v[0] for v in list(BS['art'].values())+list(BS['sch'].values()) if v[0]>=0)

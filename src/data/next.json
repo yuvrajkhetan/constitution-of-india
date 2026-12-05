@@ -1,7 +1,7 @@
 {
   "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 5 December 2026 from the Lok Sabha Lists of Business, bulletins and the Bills as introduced.",
   "asOn": "5 December 2026",
-  "headline": "Parliament has passed the Constitution (One Hundred and Seventh Amendment) Bill, 2026: the Lok Sabha on 1 December by 363 votes to 166 and the Rajya Sabha on 3 December by 177 to 65, both by the majorities Article 368 requires. It now needs ratification by at least half the State Legislatures, then the President's assent, and comes into force on a date the Central Government notifies. It would start seats reserved for women after a new delimitation that adds 50% more seats, and keep each State's share of seats fixed until 2051.",
+  "headline": "Parliament passed the Constitution (One Hundred and Seventh Amendment) Bill, 2026 on 3 December. It now needs at least half the State Legislatures to ratify it before the President's assent.",
   "when": [
     {
       "by": "By the end of 2027",
@@ -259,34 +259,6 @@
   ],
   "clocks": [
     {
-      "d": "1 March 2027",
-      "t": "Census 2027 reference date",
-      "s": "Counting in most of India runs from 25 January to 28 February 2027, with 1 March 2027 as the reference date. In Goa, Punjab, Uttar Pradesh and parts of Uttarakhand it runs from 1 December 2026 to 4 January 2027. No date has been announced for publishing the figures.",
-      "src": [
-        [
-          "Gazette S.O. 5913(E), 30 October 2026",
-          "https://censusindia.gov.in/nada/index.php/catalog/47179/download/51426/GAZ_NOTIFICATION_20.pdf"
-        ],
-        [
-          "Census 2027, PIB, 16 November 2026",
-          "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2337054"
-        ]
-      ],
-      "iso": "2027-03-01",
-      "short": "Census 2027 reference date",
-      "note": "Figures follow; date not announced"
-    },
-    {
-      "d": "After the figures",
-      "t": "The freeze on seat shares ends",
-      "s": "Seats and constituencies are to be readjusted on the new census (Articles 81, 82 and 170). Seats reserved for women start after that redrawing (Article 334A).",
-      "arts": [
-        "82",
-        "334A"
-      ],
-      "src": []
-    },
-    {
       "d": "June 2029",
       "t": "This Lok Sabha's five-year term ends",
       "s": "It first sat on 24 June 2024 (Article 83). Bills still pending in the Lok Sabha lapse when it is dissolved (Article 107).",
@@ -315,6 +287,18 @@
       "iso": "2030-01-25",
       "short": "Reserved seats deadline",
       "note": "Article 334"
+    },
+    {
+      "d": "2051",
+      "t": "Seat shares among the States may be recounted",
+      "s": "Lok Sabha seats stay shared among the States on the 1971 census, and constituencies stay as drawn, until the year 2051 (Articles 81, 82 and 170).",
+      "arts": [
+        "81",
+        "82",
+        "170"
+      ],
+      "src": [],
+      "if": "If the 107th Amendment comes into force"
     }
   ],
   "outcomes": {
@@ -440,5 +424,155 @@
       "src": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/const%20128th%20amend104202340415PM.pdf?source=legislation"
     }
   ],
-  "asOnIso": "2026-12-05"
+  "asOnIso": "2026-12-05",
+  "track": {
+    "id": "seats",
+    "title": "The Constitution (One Hundred and Seventh Amendment) Bill, 2026",
+    "aka": "Introduced as the One Hundred and Thirty-Second Amendment Bill",
+    "status": "Passed by Parliament. Waiting for at least half the State Legislatures to ratify it.",
+    "states": {
+      "ratified": [],
+      "needed": 14,
+      "of": 28,
+      "asOf": "5 December 2026"
+    },
+    "steps": [
+      {
+        "t": "Introduced",
+        "d": "30 Nov 2026",
+        "s": "done",
+        "note": "Lok Sabha",
+        "src": [
+          [
+            "The Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026, as introduced (Bill No. 158 of 2026)",
+            "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/as%20intro11302026123910PM.pdf?source=legislation"
+          ]
+        ]
+      },
+      {
+        "t": "Lok Sabha",
+        "d": "1 Dec 2026",
+        "s": "done",
+        "note": "Passed, 363 to 166",
+        "src": [
+          [
+            "Lok Sabha Bulletin Part I No. 156, 1 December 2026 (the vote)",
+            "https://sansad.in/getFile/dms/fetch/27a169a4-bd59-4fcf-b923-4731ba0cc0c8?source=dsp2"
+          ]
+        ]
+      },
+      {
+        "t": "Rajya Sabha",
+        "d": "3 Dec 2026",
+        "s": "done",
+        "note": "Passed, 177 to 65",
+        "src": [
+          [
+            "Rajya Sabha Bulletin Part I No. 5866, 3 December 2026 (the vote)",
+            "https://sansad.in/getFile/dms/fetch/0352a198-2b26-4624-ac9c-1c002a1c7d5c?source=dsp2rs"
+          ]
+        ]
+      },
+      {
+        "t": "States ratify",
+        "s": "now",
+        "note": "0 of the 14 needed"
+      },
+      {
+        "t": "President's assent",
+        "s": "next"
+      },
+      {
+        "t": "In force",
+        "s": "next",
+        "note": "On a date the Government notifies"
+      }
+    ],
+    "changes": [
+      "Seats reserved for women start after a new delimitation, without waiting for the next census (Article 334A).",
+      "The Lok Sabha and every State Assembly grow by 50%, to at most 815 Lok Sabha members from the States and 650 in an Assembly (Articles 81 and 170).",
+      "Each State's share of Lok Sabha seats stays on the 1971 census until 2051 (Articles 81 and 82).",
+      "The seats for women still end fifteen years after the 106th Amendment came into force, unless Parliament extends them by law."
+    ],
+    "why": "Ratification is needed because the Bill changes Articles 54 and 55 and the representation of States in Parliament (Article 368(2)). The last two amendments that needed it, the 99th (2014) and the 101st (2016), received assent one to five months after Parliament passed them.",
+    "arts": [
+      "54",
+      "55",
+      "81",
+      "82",
+      "170",
+      "330",
+      "332",
+      "334A"
+    ],
+    "amds": [
+      106
+    ],
+    "src": [
+      [
+        "Rajya Sabha Bulletin Part I No. 5866, 3 December 2026 (the vote)",
+        "https://sansad.in/getFile/dms/fetch/0352a198-2b26-4624-ac9c-1c002a1c7d5c?source=dsp2rs"
+      ],
+      [
+        "Rajya Sabha Bulletin Part II No. 66866, 3 December 2026 (final division figures)",
+        "https://sansad.in/getFile/dms/fetch/4627e3e3-962b-4f65-8c3e-cb7df9f57e64?source=dsp2rs"
+      ],
+      [
+        "Lok Sabha Bulletin Part I No. 157, 3 December 2026 (message from the Rajya Sabha)",
+        "https://sansad.in/getFile/dms/fetch/69539d42-a75d-4c91-866d-01bdc5da9fe3?source=dsp2"
+      ],
+      [
+        "Lok Sabha Bulletin Part II No. 6441, 4 December 2026 (prorogation)",
+        "https://sansad.in/getFile/dms/fetch/e8cf4d32-9ca8-4678-8d0b-15a6bbc00745?source=dsp2"
+      ],
+      [
+        "The Bill as passed by the Lok Sabha (Bill No. 158-C of 2026)",
+        "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedLoksabha/1581222026100519AM.pdf?source=legislation"
+      ],
+      [
+        "Lok Sabha Bulletin Part I No. 156, 1 December 2026 (the vote)",
+        "https://sansad.in/getFile/dms/fetch/27a169a4-bd59-4fcf-b923-4731ba0cc0c8?source=dsp2"
+      ],
+      [
+        "Lok Sabha Bulletin Part II No. 6412, 1 December 2026 (next sitting)",
+        "https://sansad.in/getFile/dms/fetch/edd67b6b-dcd1-4b1b-b719-3fd3327521bd?source=dsp2"
+      ],
+      [
+        "The Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026, as introduced (Bill No. 158 of 2026)",
+        "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/as%20intro11302026123910PM.pdf?source=legislation"
+      ],
+      [
+        "The Delimitation (Second) Bill, 2026, as introduced (Bill No. 159 of 2026)",
+        "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/As%20intro%20DELI11302026124247PM.pdf?source=legislation"
+      ],
+      [
+        "The Union Territories Laws (Amendment) Second Bill, 2026, as introduced (Bill No. 160 of 2026)",
+        "https://sansad.in/getFile/BillsTexts/LSBillTexts/Asintroduced/AS%20UNION11302026124532PM.pdf?source=legislation"
+      ],
+      [
+        "Lok Sabha List of Business, 1 December 2026",
+        "https://sansad.in/getFile/dms/fetch/d04da1be-f254-4f00-b33b-41b4a051313b?source=dsp2"
+      ],
+      [
+        "Lok Sabha Secretariat, Office Memorandum, 26 November 2026",
+        "https://sansad.in/getFile/lsadmin/loksabha/writereaddata/Updates/Updates_20261126230557348.pdf?source=lsadmin"
+      ],
+      [
+        "Rajya Sabha Bulletin Part II No. 66854, 26 November 2026",
+        "https://sansad.in/getFile/dms/fetch/84e68667-de1a-4452-b808-b809c4e5bdbb?source=dsp2rs"
+      ],
+      [
+        "Press release on the 131st Amendment Bill, PIB, 18 April 2026",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253254"
+      ],
+      [
+        "Lok Sabha synopsis recording the motion as negatived",
+        "https://sansad.in/getFile/dms/fetch/e9f9e9a1-8a7e-4961-a0cf-ae873b816bb8?source=dsp2"
+      ],
+      [
+        "Census 2027 enumeration dates, Gazette S.O. 5913(E), 30 October 2026",
+        "https://censusindia.gov.in/nada/index.php/catalog/47179/download/51426/GAZ_NOTIFICATION_20.pdf"
+      ]
+    ]
+  }
 }
