@@ -62,6 +62,7 @@ Developments to act on when they happen, checked 27 November 2026. Official sour
 
 ## Done
 
+- **6 December 2026**: Weekly forecast review: no State has ratified yet. Bihar (7 December), Chhattisgarh (9), Gujarat (10) and Goa (11) have listed the ratification resolution, from their own notices; these now show under the ratification count. Parliament next sits from 21 to 30 December (Lok Sabha Bulletin Part II No. 6444).
 - **4 December 2026**: Forecast: Parliament passed the 107th Amendment Bill (Rajya Sabha 177 to 65 on 3 December, no amendment; Bulletin Part I No. 5866); both Houses adjourned sine die. Bands now very likely by the end of 2027; next step ratification by half the States.
 - **3 December 2026**: Forecast: the Rajya Sabha debated the 107th Amendment Bill on 2 December without concluding; passing listed for 3 December. Bill 158-C (as passed by the Lok Sabha) confirms the new number.
 - **2 December 2026**: Forecast updated: the Lok Sabha passed the Constitution (One Hundred and Seventh Amendment) Bill, 2026 (introduced as the 132nd) on 1 December by 363 to 166 (Bulletin Part I No. 156). Next: the Rajya Sabha (2 and 3 December), then ratification by half the States. If it becomes law, the text, History, versions and Amendments page change: a big change for the owner to plan.
