@@ -1139,6 +1139,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:6px;backgr
 .nxstates i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--label-3)}
 .nxstates i.on{background:var(--navy);border-color:var(--navy)}
 .nxstates .tx{flex-basis:100%;font-size:13.5px;color:var(--label-2)}
+.nxstates .tx a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .nxtrack h4{font-size:15px;margin-top:18px}
 .nxchg{margin:6px 0 0;padding-left:20px;font-size:15.5px;line-height:1.55;color:var(--label-2)}
 .nxchg li+li{margin-top:4px}
