@@ -62,6 +62,7 @@ Developments to act on when they happen, checked 27 November 2026. Official sour
 
 ## Done
 
+- **9 December 2026**: Daily forecast review: Andhra Pradesh ratified on 7 December, both Houses unanimously (Assembly and Council Bulletins Part I): 2 of 14. Mizoram listed it for 9 December. Results for Assam, Bihar, Manipur and Maharashtra not yet on the official record.
 - **8 December 2026**: Daily forecast review: Madhya Pradesh ratified the 107th Amendment Bill on 7 December (Assembly proceedings, page 80): 1 of 14. Andhra Pradesh, Assam, Bihar and Manipur listed it for 7 December, with no official result yet; Maharashtra (8), Chhattisgarh and Meghalaya (9), Gujarat and Odisha (10) and Goa (11) have it listed. The ratification box now shows awaited results apart from votes to come.
 - **6 December 2026**: Weekly forecast review: no State has ratified yet. Bihar (7 December), Chhattisgarh (9), Gujarat (10) and Goa (11) have listed the ratification resolution, from their own notices; these now show under the ratification count. Parliament next sits from 21 to 30 December (Lok Sabha Bulletin Part II No. 6444).
 - **4 December 2026**: Forecast: Parliament passed the 107th Amendment Bill (Rajya Sabha 177 to 65 on 3 December, no amendment; Bulletin Part I No. 5866); both Houses adjourned sine die. Bands now very likely by the end of 2027; next step ratification by half the States.

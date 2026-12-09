@@ -1,6 +1,6 @@
 {
-  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 8 December 2026 from the Lok Sabha Lists of Business, bulletins, the Bills as introduced and State Legislature notices.",
-  "asOn": "8 December 2026",
+  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 9 December 2026 from the Lok Sabha Lists of Business, bulletins, the Bills as introduced and State Legislature notices.",
+  "asOn": "9 December 2026",
   "headline": "Parliament passed the Constitution (One Hundred and Seventh Amendment) Bill, 2026 on 3 December. It now needs at least half the State Legislatures to ratify it before the President's assent.",
   "when": [
     {
@@ -53,7 +53,7 @@
       "id": "seats",
       "band": 1,
       "t": "How Lok Sabha seats are shared, and when seats reserved for women start",
-      "stage": "Passed by both Houses of Parliament: the Lok Sabha on 1 December 2026 (Ayes 363, Noes 166) and the Rajya Sabha on 3 December 2026 (Ayes 177, Noes 65), each by a majority of its total membership and two-thirds of members present and voting. The Rajya Sabha made no amendment and rejected motions to send it to a Select Committee. The Delimitation Bill and the Union Territories Laws (Amendment) Bill passed both Houses too. Both Houses were prorogued on 4 December. On 3 December the Rajya Sabha Secretariat asked the States to place a resolution ratifying it before their Legislatures. Madhya Pradesh ratified it on 7 December. Andhra Pradesh, Assam, Bihar and Manipur listed it for 7 December; Maharashtra took it up on 7 December and continues on 8 December; Chhattisgarh and Meghalaya have listed it for 9 December, Gujarat and Odisha for 10 December, and Goa for 11 December. Next: ratification by at least half the State Legislatures, then the President's assent; it comes into force on a date the Central Government notifies.",
+      "stage": "Passed by both Houses of Parliament: the Lok Sabha on 1 December 2026 (Ayes 363, Noes 166) and the Rajya Sabha on 3 December 2026 (Ayes 177, Noes 65), each by a majority of its total membership and two-thirds of members present and voting. The Rajya Sabha made no amendment and rejected motions to send it to a Select Committee. The Delimitation Bill and the Union Territories Laws (Amendment) Bill passed both Houses too. Both Houses were prorogued on 4 December. On 3 December the Rajya Sabha Secretariat asked the States to place a resolution ratifying it before their Legislatures. Madhya Pradesh and Andhra Pradesh (both Houses) ratified it on 7 December. Assam, Bihar and Manipur listed it for 7 December and Maharashtra took it up on 7 and 8 December; their official results are not yet published. Chhattisgarh, Meghalaya and Mizoram have listed it for 9 December, Gujarat and Odisha for 10 December, and Goa for 11 December. Next: ratification by at least half the State Legislatures, then the President's assent; it comes into force on a date the Central Government notifies.",
       "what": "Today Lok Sabha seats are shared among the States on the 1971 census, and seats reserved for women start only after constituencies are redrawn on the first census taken after 2026 (Articles 81, 82, 170 and 334A). The Bill would start the women's seats after a delimitation under the amendment itself, adding 50% to each State's and Union territory's Lok Sabha seats and to each Assembly, drawing constituencies on the latest published census, and keeping shares fixed until 2051. The women's seats would still end fifteen years after the 106th Amendment came into force, unless Parliament extends them by law.",
       "why": "Parliament has changed this rule each time it came up: the 42nd Amendment (1976) set the freeze, the 84th (2001) extended it to 2026, and the 87th (2003) moved constituencies to the 2001 census. The Government's April 2026 Bill was defeated; it has now listed a new one. Any change needs support across parties.",
       "arts": [
@@ -73,6 +73,26 @@
         106
       ],
       "src": [
+        [
+          "Andhra Pradesh Legislative Assembly, Bulletin Part I (brief record of proceedings), 7 December 2026",
+          "https://cms.neva.gov.in/NeVA/AP/FileStructures//Notices/2d7bcecd-3f20-4290-b0d5-04c3b5491b0f.pdf"
+        ],
+        [
+          "Andhra Pradesh Legislative Council, Bulletin Part I (brief record of proceedings), 7 December 2026",
+          "https://cms.neva.gov.in/NeVA/APC/FileStructures//Notices/d3c301d7-1ff7-40c1-8f76-3e3801da1b2c.pdf"
+        ],
+        [
+          "Chhattisgarh Legislative Assembly, List of Business for 9 December 2026",
+          "https://cgvidhansabha.gov.in/hindi_new/satra/sixth_assembly/Eleventh/kar09122026.pdf"
+        ],
+        [
+          "Meghalaya Legislative Assembly, List of Business for 9 December 2026",
+          "https://cms.neva.gov.in/NeVA/ML/FileStructures//Notices/d5bac6e1-3b18-43ba-841d-c3d65ab1a6d6.pdf"
+        ],
+        [
+          "Mizoram Legislative Assembly, List of Business for 9 December 2026",
+          "https://cms.neva.gov.in/NeVA/MZ/FileStructures//Notices/535c9235-2744-4e57-b104-6c52576fb254.pdf"
+        ],
         [
           "Madhya Pradesh Legislative Assembly, proceedings of 7 December 2026 (uncorrected), page 80",
           "https://mpvidhansabha.nic.in/house%20proceedings/hp071226.pdf"
@@ -488,12 +508,12 @@
       "src": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/const%20128th%20amend104202340415PM.pdf?source=legislation"
     }
   ],
-  "asOnIso": "2026-12-08",
+  "asOnIso": "2026-12-09",
   "track": {
     "id": "seats",
     "title": "The Constitution (One Hundred and Seventh Amendment) Bill, 2026",
     "aka": "Introduced as the One Hundred and Thirty-Second Amendment Bill",
-    "status": "Passed by Parliament. Being ratified by the State Legislatures: 1 of the 14 needed so far.",
+    "status": "Passed by Parliament. Being ratified by the State Legislatures: 2 of the 14 needed so far.",
     "states": {
       "ratified": [
         {
@@ -504,21 +524,21 @@
             "Madhya Pradesh Legislative Assembly, proceedings of 7 December 2026 (uncorrected), page 80",
             "https://mpvidhansabha.nic.in/house%20proceedings/hp071226.pdf"
           ]
-        }
-      ],
-      "needed": 14,
-      "of": 28,
-      "asOf": "8 December 2026",
-      "sched": [
+        },
         {
           "state": "Andhra Pradesh",
           "d": "7 Dec",
           "iso": "2026-12-07",
           "src": [
-            "Andhra Pradesh Legislative Assembly, List of Business for 7 December 2026",
-            "https://cms.neva.gov.in/NeVA/AP/FileStructures//Notices/94db57f0-45e8-423e-bdfe-6681db3519f9.pdf"
+            "Andhra Pradesh Legislative Assembly, Bulletin Part I (brief record of proceedings), 7 December 2026",
+            "https://cms.neva.gov.in/NeVA/AP/FileStructures//Notices/2d7bcecd-3f20-4290-b0d5-04c3b5491b0f.pdf"
           ]
-        },
+        }
+      ],
+      "needed": 14,
+      "of": 28,
+      "asOf": "9 December 2026",
+      "sched": [
         {
           "state": "Assam",
           "d": "7 Dec",
@@ -559,8 +579,8 @@
           "state": "Chhattisgarh",
           "d": "9 Dec",
           "src": [
-            "Chhattisgarh Legislative Assembly, revised calendar of sittings, 5 December 2026",
-            "https://cgvidhansabha.gov.in/hindi_new/satra/sixth_assembly/Eleventh/dindarshika_rev05122026.pdf"
+            "Chhattisgarh Legislative Assembly, List of Business for 9 December 2026",
+            "https://cgvidhansabha.gov.in/hindi_new/satra/sixth_assembly/Eleventh/kar09122026.pdf"
           ],
           "iso": "2026-12-09"
         },
@@ -569,8 +589,17 @@
           "d": "9 Dec",
           "iso": "2026-12-09",
           "src": [
-            "Meghalaya Legislative Assembly, calendar for the Special Session, 7 December 2026",
-            "https://cms.neva.gov.in/NeVA/ML/FileStructures//Notices/dd46fd6f-108f-4d8b-8b01-c1fa85a2320b.pdf"
+            "Meghalaya Legislative Assembly, List of Business for 9 December 2026",
+            "https://cms.neva.gov.in/NeVA/ML/FileStructures//Notices/d5bac6e1-3b18-43ba-841d-c3d65ab1a6d6.pdf"
+          ]
+        },
+        {
+          "state": "Mizoram",
+          "d": "9 Dec",
+          "iso": "2026-12-09",
+          "src": [
+            "Mizoram Legislative Assembly, List of Business for 9 December 2026",
+            "https://cms.neva.gov.in/NeVA/MZ/FileStructures//Notices/535c9235-2744-4e57-b104-6c52576fb254.pdf"
           ]
         },
         {
@@ -642,8 +671,28 @@
       {
         "t": "States ratify",
         "s": "now",
-        "note": "1 of the 14 needed",
+        "note": "2 of the 14 needed",
         "src": [
+          [
+            "Andhra Pradesh Legislative Assembly, Bulletin Part I (brief record of proceedings), 7 December 2026",
+            "https://cms.neva.gov.in/NeVA/AP/FileStructures//Notices/2d7bcecd-3f20-4290-b0d5-04c3b5491b0f.pdf"
+          ],
+          [
+            "Andhra Pradesh Legislative Council, Bulletin Part I (brief record of proceedings), 7 December 2026",
+            "https://cms.neva.gov.in/NeVA/APC/FileStructures//Notices/d3c301d7-1ff7-40c1-8f76-3e3801da1b2c.pdf"
+          ],
+          [
+            "Chhattisgarh Legislative Assembly, List of Business for 9 December 2026",
+            "https://cgvidhansabha.gov.in/hindi_new/satra/sixth_assembly/Eleventh/kar09122026.pdf"
+          ],
+          [
+            "Meghalaya Legislative Assembly, List of Business for 9 December 2026",
+            "https://cms.neva.gov.in/NeVA/ML/FileStructures//Notices/d5bac6e1-3b18-43ba-841d-c3d65ab1a6d6.pdf"
+          ],
+          [
+            "Mizoram Legislative Assembly, List of Business for 9 December 2026",
+            "https://cms.neva.gov.in/NeVA/MZ/FileStructures//Notices/535c9235-2744-4e57-b104-6c52576fb254.pdf"
+          ],
           [
             "Madhya Pradesh Legislative Assembly, proceedings of 7 December 2026 (uncorrected), page 80",
             "https://mpvidhansabha.nic.in/house%20proceedings/hp071226.pdf"
@@ -725,6 +774,26 @@
       106
     ],
     "src": [
+      [
+        "Andhra Pradesh Legislative Assembly, Bulletin Part I (brief record of proceedings), 7 December 2026",
+        "https://cms.neva.gov.in/NeVA/AP/FileStructures//Notices/2d7bcecd-3f20-4290-b0d5-04c3b5491b0f.pdf"
+      ],
+      [
+        "Andhra Pradesh Legislative Council, Bulletin Part I (brief record of proceedings), 7 December 2026",
+        "https://cms.neva.gov.in/NeVA/APC/FileStructures//Notices/d3c301d7-1ff7-40c1-8f76-3e3801da1b2c.pdf"
+      ],
+      [
+        "Chhattisgarh Legislative Assembly, List of Business for 9 December 2026",
+        "https://cgvidhansabha.gov.in/hindi_new/satra/sixth_assembly/Eleventh/kar09122026.pdf"
+      ],
+      [
+        "Meghalaya Legislative Assembly, List of Business for 9 December 2026",
+        "https://cms.neva.gov.in/NeVA/ML/FileStructures//Notices/d5bac6e1-3b18-43ba-841d-c3d65ab1a6d6.pdf"
+      ],
+      [
+        "Mizoram Legislative Assembly, List of Business for 9 December 2026",
+        "https://cms.neva.gov.in/NeVA/MZ/FileStructures//Notices/535c9235-2744-4e57-b104-6c52576fb254.pdf"
+      ],
       [
         "Madhya Pradesh Legislative Assembly, proceedings of 7 December 2026 (uncorrected), page 80",
         "https://mpvidhansabha.nic.in/house%20proceedings/hp071226.pdf"
