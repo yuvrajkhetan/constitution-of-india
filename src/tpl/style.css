@@ -1134,12 +1134,23 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:6px;backgr
 .nxsteps .d{display:block;color:var(--label-2);font-size:13px}
 .nxsteps small{display:block;color:var(--label-3);font-size:12.5px;margin-top:2px}
 .nxsteps .now small{color:var(--saffron-ink)}
-.nxstates{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--fill-2)}
+.nxstates{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--fill-2)}
+.nxstates .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .nxstates .bx{display:flex;flex-wrap:wrap;gap:5px}
-.nxstates i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--label-3)}
-.nxstates i.on{background:var(--navy);border-color:var(--navy)}
-.nxstates .tx{flex-basis:100%;font-size:13.5px;color:var(--label-2)}
-.nxstates .tx a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.nxstates .bx i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--label-3)}
+.nxstates .bx i.on{background:var(--navy);border-color:var(--navy)}
+.nxstates .ct{font-size:14px;color:var(--label-2)}.nxstates .ct b{color:var(--label);font-weight:600}
+.nxstates dl{margin:12px 0 0;display:grid;gap:8px}
+.nxstates .g{display:grid;grid-template-columns:9.2em 1fr;gap:2px 12px;align-items:baseline}
+.nxstates dt{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--label-2)}
+.nxstates dt i{width:9px;height:9px;border-radius:50%;flex:none}
+.nxstates .ok dt i{background:var(--navy)}.nxstates .wt dt i{background:var(--saffron-fill)}.nxstates .nx dt i{border:1.5px solid var(--label-3)}
+.nxstates dd{margin:0;display:flex;flex-wrap:wrap;gap:3px 14px;font-size:14px;line-height:1.45}
+.nxstates dd span{white-space:nowrap}
+.nxstates dd small{color:var(--label-3);font-size:12.5px}
+.nxstates dd a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.nxstates .ft{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:var(--label-3)}
+@media (max-width:640px){.nxstates .g{grid-template-columns:1fr}}
 .nxtrack h4{font-size:15px;margin-top:18px}
 .nxchg{margin:6px 0 0;padding-left:20px;font-size:15.5px;line-height:1.55;color:var(--label-2)}
 .nxchg li+li{margin-top:4px}
