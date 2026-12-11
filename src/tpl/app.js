@@ -506,6 +506,8 @@ function search(qraw) {
     return D;
   };
   out.direct = jumps(q0); if (!out.direct.length && qc !== q0) out.direct = jumps(qc);
+  // a bare article number ("243", "art 243") also lists the lettered articles that share it (243A to 243ZT), in order
+  { const m = q0.match(/^(?:art[a-z]*\.?\s*)?(\d{1,3})$/); if (m) { const rx = new RegExp("^" + m[1] + "(?:[A-Z]|-I$)"); out.family = ORDER.filter(n => rx.test(n)); } }
   // the words to rank on, after abbreviations; each word may also match its everyday synonyms, typo fix or completion
   const phrase = (q0.match(/"([^"]+)"/) || [])[1];
   let qx = " " + (phrase || q0) + " "; const extra = [];
@@ -2195,7 +2197,7 @@ $(".tabs").addEventListener("click", e => {
 
 /* ================= search sheet ================= */
 const dlg = $("#sdlg"), sq = $("#sq"), sres = $("#sres"), sfoot = $("#sfoot");
-let sel = 0, items = [], lastFocus = null;
+let sel = 0, items = [], lastFocus = null, famAll = "";
 const dlgOpen = () => !dlg.hidden;
 function openSearch(q) {
   ensureText();
@@ -2231,6 +2233,13 @@ function runSearch() {
         else h += add("#preamble", "Preamble", "We, the People of India", "");
       });
     }
+    const fam = r.family || [];
+    if (fam.length) {
+      const all = famAll === q || fam.length <= 14, show = all ? fam : fam.slice(0, 12);
+      h += `<div class="sgrp">${fam.length === 1 ? "Article " + fam[0] : `Articles ${fam[0]} to ${fam[fam.length - 1]}`}</div>`;
+      show.forEach(n => { const A = ART.get(n); h += add("#art-" + n, "Art. " + n, esc(A.t) + (A.o ? ' <span class="tag o">Omitted</span>' : "")); });
+      if (!all) { items.push({ href: "", more: q }); h += `<a class="res more" href="#" data-i="${items.length - 1}" role="option"><div class="k"></div><div><div class="t">Show all ${fam.length}</div></div></a>`; }
+    }
     const seen = new Set(items.map(i => i.href.replace(/^(#art-[^.]+)\..*/, "$1")));
     const groups = { a: [], t: [], p: [], g: [], s0: [], s: [], m: [] };
     const T = r.terms;
@@ -2264,7 +2273,7 @@ function runSearch() {
     : textErr ? `<span>Searching titles only. The full text didn't load.</span>` : `<span style="display:inline-flex;gap:8px;align-items:center"><svg class="spin" viewBox="0 0 100 100" aria-hidden="true"><use href="#chakra"/></svg>Loading the full text…</span>`;
 }
 function markSel() { const els = $$(".res", sres); els.forEach((el, i) => el.setAttribute("aria-selected", i === sel)); if (els[sel]) els[sel].scrollIntoView({ block: "nearest" }); }
-function go(i) { const it = items[i]; if (!it) return; HL = it.terms || null; closeSearch(); if (location.hash === it.href) render(); else location.hash = it.href; }
+function go(i) { const it = items[i]; if (!it) return; if (it.more) { famAll = it.more; const k = sel; runSearch(); sel = k; markSel(); sq.focus(); return; } HL = it.terms || null; closeSearch(); if (location.hash === it.href) render(); else location.hash = it.href; }
 sq.addEventListener("keydown", e => {
   if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); markSel(); }
   else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, sel - 1); markSel(); }

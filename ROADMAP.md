@@ -62,6 +62,7 @@ Developments to act on when they happen, checked 27 November 2026. Official sour
 
 ## Done
 
+- **11 December 2026**: Search: a bare article number now lists its lettered articles ("243" shows 243A to 243ZT, with "Show all 46"); result labels no longer wrap on phones. Both search sets unchanged (98% and 83% in the top 3).
 - **11 December 2026**: Counting rule (owner): a State counts only when its whole Legislature has ratified, both Houses where it has two (Article 168). The ratification box says so; written into CLAUDE.md and the daily review.
 - **11 December 2026 (extra check, owner asked after a news report of 14)**: Uttarakhand ratified on 10 December (State Government press release): 6 of 14. Bihar's Assembly passed it on 7 December (unrevised proceedings, page 45); its Council's result not yet on record, so Bihar is not yet counted. No official record of Kerala's result (news says rejected); the box now has a "Did not ratify" row for when one appears.
 - **11 December 2026**: Daily forecast review: Mizoram ratified on 9 December (the Assembly's register of resolutions: passed): 5 of 14. Kerala and Uttarakhand listed it for 10 December, Haryana, Rajasthan and Sikkim for 11 December, Nagaland for 12 December (adoption). Results for Bihar, Manipur, Maharashtra, Meghalaya, Gujarat, Kerala, Odisha and Uttarakhand not yet on the official record.
