@@ -62,6 +62,7 @@ Developments to act on when they happen, checked 27 November 2026. Official sour
 
 ## Done
 
+- **11 December 2026 (extra check, owner asked after a news report of 14)**: Uttarakhand ratified on 10 December (State Government press release): 6 of 14. Bihar's Assembly passed it on 7 December (unrevised proceedings, page 45); its Council's result not yet on record, so Bihar is not yet counted. No official record of Kerala's result (news says rejected); the box now has a "Did not ratify" row for when one appears.
 - **11 December 2026**: Daily forecast review: Mizoram ratified on 9 December (the Assembly's register of resolutions: passed): 5 of 14. Kerala and Uttarakhand listed it for 10 December, Haryana, Rajasthan and Sikkim for 11 December, Nagaland for 12 December (adoption). Results for Bihar, Manipur, Maharashtra, Meghalaya, Gujarat, Kerala, Odisha and Uttarakhand not yet on the official record.
 - **10 December 2026**: Ratification box made compact (owner asked): the count, then one row each for Ratified, Result awaited and Vote to come, each State with its date and official record.
 - **10 December 2026**: Daily forecast review: Assam (7 December, voice vote, uncorrected proceedings page 86) and Chhattisgarh (9 December, 53 to 36, Bulletin Part I No. 02) ratified: 4 of 14. Tripura (11) and Uttar Pradesh (12) listed it. Results for Bihar, Manipur, Maharashtra, Meghalaya and Mizoram not yet on the official record. Rajya Sabha Bulletin Part II No. 66911: the Delimitation and UT Laws Bills go for assent after the amendment.
