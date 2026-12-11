@@ -1,6 +1,6 @@
 {
-  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 10 December 2026 from the Lok Sabha Lists of Business, bulletins, the Bills as introduced and State Legislature notices.",
-  "asOn": "10 December 2026",
+  "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 11 December 2026 from the Lok Sabha Lists of Business, bulletins, the Bills as introduced and State Legislature notices.",
+  "asOn": "11 December 2026",
   "headline": "Parliament passed the Constitution (One Hundred and Seventh Amendment) Bill, 2026 on 3 December. It now needs at least half the State Legislatures to ratify it before the President's assent.",
   "when": [
     {
@@ -53,7 +53,7 @@
       "id": "seats",
       "band": 1,
       "t": "How Lok Sabha seats are shared, and when seats reserved for women start",
-      "stage": "Passed by both Houses of Parliament: the Lok Sabha on 1 December 2026 (Ayes 363, Noes 166) and the Rajya Sabha on 3 December 2026 (Ayes 177, Noes 65), each by a majority of its total membership and two-thirds of members present and voting. The Rajya Sabha made no amendment and rejected motions to send it to a Select Committee. The Delimitation Bill and the Union Territories Laws (Amendment) Bill passed both Houses too. Both Houses were prorogued on 4 December. On 3 December the Rajya Sabha Secretariat asked the States to place a resolution ratifying it before their Legislatures. Madhya Pradesh, Andhra Pradesh (both Houses) and Assam ratified it on 7 December, and Chhattisgarh on 9 December (53 to 36). Bihar and Manipur listed it for 7 December, Maharashtra took it up on 7 and 8 December, and Meghalaya and Mizoram listed it for 9 December; their official results are not yet published. Gujarat and Odisha have listed it for 10 December, Goa and Tripura for 11 December, and Uttar Pradesh for 12 December. The Rajya Sabha records that the Delimitation Bill and the Union Territories Laws (Amendment) Bill go for assent only after this Bill has received it. Next: ratification by at least half the State Legislatures, then the President's assent; it comes into force on a date the Central Government notifies.",
+      "stage": "Passed by both Houses of Parliament: the Lok Sabha on 1 December 2026 (Ayes 363, Noes 166) and the Rajya Sabha on 3 December 2026 (Ayes 177, Noes 65), each by a majority of its total membership and two-thirds of members present and voting. The Rajya Sabha made no amendment and rejected motions to send it to a Select Committee. The Delimitation Bill and the Union Territories Laws (Amendment) Bill passed both Houses too. Both Houses were prorogued on 4 December. On 3 December the Rajya Sabha Secretariat asked the States to place a resolution ratifying it before their Legislatures. Madhya Pradesh, Andhra Pradesh (both Houses) and Assam ratified it on 7 December, and Chhattisgarh (53 to 36) and Mizoram on 9 December. Bihar and Manipur listed it for 7 December, Maharashtra took it up on 7 and 8 December, Meghalaya listed it for 9 December, and Gujarat, Kerala, Odisha and Uttarakhand for 10 December; their official results are not yet published. Goa, Haryana, Rajasthan, Sikkim and Tripura have listed it for 11 December, and Nagaland and Uttar Pradesh for 12 December. The Rajya Sabha records that the Delimitation Bill and the Union Territories Laws (Amendment) Bill go for assent only after this Bill has received it. Next: ratification by at least half the State Legislatures, then the President's assent; it comes into force on a date the Central Government notifies.",
       "what": "Today Lok Sabha seats are shared among the States on the 1971 census, and seats reserved for women start only after constituencies are redrawn on the first census taken after 2026 (Articles 81, 82, 170 and 334A). The Bill would start the women's seats after a delimitation under the amendment itself, adding 50% to each State's and Union territory's Lok Sabha seats and to each Assembly, drawing constituencies on the latest published census, and keeping shares fixed until 2051. The women's seats would still end fifteen years after the 106th Amendment came into force, unless Parliament extends them by law.",
       "why": "Parliament has changed this rule each time it came up: the 42nd Amendment (1976) set the freeze, the 84th (2001) extended it to 2026, and the 87th (2003) moved constituencies to the 2001 census. The Government's April 2026 Bill was defeated; it has now listed a new one. Any change needs support across parties.",
       "arts": [
@@ -73,6 +73,38 @@
         106
       ],
       "src": [
+        [
+          "Mizoram Legislative Assembly, register of resolutions: passed on 9 December 2026",
+          "https://mizoramassembly.in/resolution"
+        ],
+        [
+          "Goa Legislative Assembly, List of Business for 11 December 2026, item 14",
+          "https://static.goavidhansabha.gov.in/goalpub/docs/sittings/3864_lob1_file_lob.pdf"
+        ],
+        [
+          "Kerala Legislative Assembly, List of Business for 10 December 2026, item 6",
+          "https://www.niyamasabha.org/codes/16kla/session_3/List%20of%20Business/AGENDA%2010.12.2026.pdf"
+        ],
+        [
+          "Uttarakhand Legislative Assembly, List of Business for 10 December 2026, item 4 (on NeVA: Business, List of Business)",
+          "https://utkh.neva.gov.in/"
+        ],
+        [
+          "Haryana Vidhan Sabha, List of Business for 11 December 2026, item IV",
+          "https://haryanaassembly.gov.in/wp-content/uploads/2026/12/LOB-11.12.2026-English.pdf"
+        ],
+        [
+          "Rajasthan Legislative Assembly, Bulletin Part 2 No. 101, 9 December 2026 (listed for 11 December on NeVA)",
+          "https://cms.neva.gov.in/NeVA/RJ/FileStructures//Notices/99a686cb-70db-4496-bba5-7b5c4ef78d49.pdf"
+        ],
+        [
+          "Sikkim Legislative Assembly, List of Business for 11 December 2026, item 2",
+          "https://cms.neva.gov.in/NeVA/SK/FileStructures//Notices/a6463858-a89e-4078-8f01-4da12cc4786e.pdf"
+        ],
+        [
+          "Nagaland Legislative Assembly, List of Business for 11 December 2026, item 3 (on NeVA: Business, List of Business); adoption set for 12 December",
+          "https://nagaland.neva.gov.in/"
+        ],
         [
           "Assam Legislative Assembly, proceedings of 7 December 2026 (uncorrected), page 86",
           "https://cms.neva.gov.in/NeVA/AS/FileStructures//Notices/441a1f38-6ff9-4418-b0e9-7914d69eccbc.pdf"
@@ -532,12 +564,12 @@
       "src": "https://sansad.in/getFile/BillsTexts/LSBillTexts/PassedBothHouses/const%20128th%20amend104202340415PM.pdf?source=legislation"
     }
   ],
-  "asOnIso": "2026-12-10",
+  "asOnIso": "2026-12-11",
   "track": {
     "id": "seats",
     "title": "The Constitution (One Hundred and Seventh Amendment) Bill, 2026",
     "aka": "Introduced as the One Hundred and Thirty-Second Amendment Bill",
-    "status": "Passed by Parliament. Being ratified by the State Legislatures: 4 of the 14 needed so far.",
+    "status": "Passed by Parliament. Being ratified by the State Legislatures: 5 of the 14 needed so far.",
     "states": {
       "ratified": [
         {
@@ -575,11 +607,20 @@
             "Chhattisgarh Legislative Assembly, Bulletin Part I No. 02 (brief record), 9 December 2026, page 8",
             "https://cgvidhansabha.gov.in/hindi_new/satra/sixth_assembly/Eleventh/patrak1-09122026.pdf"
           ]
+        },
+        {
+          "state": "Mizoram",
+          "d": "9 Dec",
+          "iso": "2026-12-09",
+          "src": [
+            "Mizoram Legislative Assembly, register of resolutions: passed on 9 December 2026",
+            "https://mizoramassembly.in/resolution"
+          ]
         }
       ],
       "needed": 14,
       "of": 28,
-      "asOf": "10 December 2026",
+      "asOf": "11 December 2026",
       "sched": [
         {
           "state": "Bihar",
@@ -618,15 +659,6 @@
           ]
         },
         {
-          "state": "Mizoram",
-          "d": "9 Dec",
-          "iso": "2026-12-09",
-          "src": [
-            "Mizoram Legislative Assembly, List of Business for 9 December 2026",
-            "https://cms.neva.gov.in/NeVA/MZ/FileStructures//Notices/535c9235-2744-4e57-b104-6c52576fb254.pdf"
-          ]
-        },
-        {
           "state": "Gujarat",
           "d": "10 Dec",
           "src": [
@@ -634,6 +666,15 @@
             "https://cms.neva.gov.in/NeVA/GJ/FileStructures//Notices/dfa34353-2201-4208-af62-43583ecff12f.pdf"
           ],
           "iso": "2026-12-10"
+        },
+        {
+          "state": "Kerala",
+          "d": "10 Dec",
+          "iso": "2026-12-10",
+          "src": [
+            "Kerala Legislative Assembly, List of Business for 10 December 2026, item 6",
+            "https://www.niyamasabha.org/codes/16kla/session_3/List%20of%20Business/AGENDA%2010.12.2026.pdf"
+          ]
         },
         {
           "state": "Odisha",
@@ -645,13 +686,49 @@
           ]
         },
         {
+          "state": "Uttarakhand",
+          "d": "10 Dec",
+          "iso": "2026-12-10",
+          "src": [
+            "Uttarakhand Legislative Assembly, List of Business for 10 December 2026, item 4 (on NeVA: Business, List of Business)",
+            "https://utkh.neva.gov.in/"
+          ]
+        },
+        {
           "state": "Goa",
           "d": "11 Dec",
           "src": [
-            "Goa Legislative Assembly, Bulletin Part II Nos. 300 to 306, 5 December 2026",
-            "https://static.goavidhansabha.gov.in/goalpub/docs/bulletin_part2/293_bulletin_summ-15thsess26.pdf"
+            "Goa Legislative Assembly, List of Business for 11 December 2026, item 14",
+            "https://static.goavidhansabha.gov.in/goalpub/docs/sittings/3864_lob1_file_lob.pdf"
           ],
           "iso": "2026-12-11"
+        },
+        {
+          "state": "Haryana",
+          "d": "11 Dec",
+          "iso": "2026-12-11",
+          "src": [
+            "Haryana Vidhan Sabha, List of Business for 11 December 2026, item IV",
+            "https://haryanaassembly.gov.in/wp-content/uploads/2026/12/LOB-11.12.2026-English.pdf"
+          ]
+        },
+        {
+          "state": "Rajasthan",
+          "d": "11 Dec",
+          "iso": "2026-12-11",
+          "src": [
+            "Rajasthan Legislative Assembly, Bulletin Part 2 No. 101, 9 December 2026 (listed for 11 December on NeVA)",
+            "https://cms.neva.gov.in/NeVA/RJ/FileStructures//Notices/99a686cb-70db-4496-bba5-7b5c4ef78d49.pdf"
+          ]
+        },
+        {
+          "state": "Sikkim",
+          "d": "11 Dec",
+          "iso": "2026-12-11",
+          "src": [
+            "Sikkim Legislative Assembly, List of Business for 11 December 2026, item 2",
+            "https://cms.neva.gov.in/NeVA/SK/FileStructures//Notices/a6463858-a89e-4078-8f01-4da12cc4786e.pdf"
+          ]
         },
         {
           "state": "Tripura",
@@ -660,6 +737,15 @@
           "src": [
             "Tripura Legislative Assembly, List of Business for 11 December 2026",
             "https://tripura.neva.gov.in/Business/FetchDataListLobBySearch?AssId=13&SessId=11&SessDateId=1249"
+          ]
+        },
+        {
+          "state": "Nagaland",
+          "d": "12 Dec",
+          "iso": "2026-12-12",
+          "src": [
+            "Nagaland Legislative Assembly, List of Business for 11 December 2026, item 3 (on NeVA: Business, List of Business); adoption set for 12 December",
+            "https://nagaland.neva.gov.in/"
           ]
         },
         {
@@ -713,8 +799,40 @@
       {
         "t": "States ratify",
         "s": "now",
-        "note": "4 of the 14 needed",
+        "note": "5 of the 14 needed",
         "src": [
+          [
+            "Mizoram Legislative Assembly, register of resolutions: passed on 9 December 2026",
+            "https://mizoramassembly.in/resolution"
+          ],
+          [
+            "Goa Legislative Assembly, List of Business for 11 December 2026, item 14",
+            "https://static.goavidhansabha.gov.in/goalpub/docs/sittings/3864_lob1_file_lob.pdf"
+          ],
+          [
+            "Kerala Legislative Assembly, List of Business for 10 December 2026, item 6",
+            "https://www.niyamasabha.org/codes/16kla/session_3/List%20of%20Business/AGENDA%2010.12.2026.pdf"
+          ],
+          [
+            "Uttarakhand Legislative Assembly, List of Business for 10 December 2026, item 4 (on NeVA: Business, List of Business)",
+            "https://utkh.neva.gov.in/"
+          ],
+          [
+            "Haryana Vidhan Sabha, List of Business for 11 December 2026, item IV",
+            "https://haryanaassembly.gov.in/wp-content/uploads/2026/12/LOB-11.12.2026-English.pdf"
+          ],
+          [
+            "Rajasthan Legislative Assembly, Bulletin Part 2 No. 101, 9 December 2026 (listed for 11 December on NeVA)",
+            "https://cms.neva.gov.in/NeVA/RJ/FileStructures//Notices/99a686cb-70db-4496-bba5-7b5c4ef78d49.pdf"
+          ],
+          [
+            "Sikkim Legislative Assembly, List of Business for 11 December 2026, item 2",
+            "https://cms.neva.gov.in/NeVA/SK/FileStructures//Notices/a6463858-a89e-4078-8f01-4da12cc4786e.pdf"
+          ],
+          [
+            "Nagaland Legislative Assembly, List of Business for 11 December 2026, item 3 (on NeVA: Business, List of Business); adoption set for 12 December",
+            "https://nagaland.neva.gov.in/"
+          ],
           [
             "Assam Legislative Assembly, proceedings of 7 December 2026 (uncorrected), page 86",
             "https://cms.neva.gov.in/NeVA/AS/FileStructures//Notices/441a1f38-6ff9-4418-b0e9-7914d69eccbc.pdf"
@@ -836,6 +954,38 @@
       106
     ],
     "src": [
+      [
+        "Mizoram Legislative Assembly, register of resolutions: passed on 9 December 2026",
+        "https://mizoramassembly.in/resolution"
+      ],
+      [
+        "Goa Legislative Assembly, List of Business for 11 December 2026, item 14",
+        "https://static.goavidhansabha.gov.in/goalpub/docs/sittings/3864_lob1_file_lob.pdf"
+      ],
+      [
+        "Kerala Legislative Assembly, List of Business for 10 December 2026, item 6",
+        "https://www.niyamasabha.org/codes/16kla/session_3/List%20of%20Business/AGENDA%2010.12.2026.pdf"
+      ],
+      [
+        "Uttarakhand Legislative Assembly, List of Business for 10 December 2026, item 4 (on NeVA: Business, List of Business)",
+        "https://utkh.neva.gov.in/"
+      ],
+      [
+        "Haryana Vidhan Sabha, List of Business for 11 December 2026, item IV",
+        "https://haryanaassembly.gov.in/wp-content/uploads/2026/12/LOB-11.12.2026-English.pdf"
+      ],
+      [
+        "Rajasthan Legislative Assembly, Bulletin Part 2 No. 101, 9 December 2026 (listed for 11 December on NeVA)",
+        "https://cms.neva.gov.in/NeVA/RJ/FileStructures//Notices/99a686cb-70db-4496-bba5-7b5c4ef78d49.pdf"
+      ],
+      [
+        "Sikkim Legislative Assembly, List of Business for 11 December 2026, item 2",
+        "https://cms.neva.gov.in/NeVA/SK/FileStructures//Notices/a6463858-a89e-4078-8f01-4da12cc4786e.pdf"
+      ],
+      [
+        "Nagaland Legislative Assembly, List of Business for 11 December 2026, item 3 (on NeVA: Business, List of Business); adoption set for 12 December",
+        "https://nagaland.neva.gov.in/"
+      ],
       [
         "Assam Legislative Assembly, proceedings of 7 December 2026 (uncorrected), page 86",
         "https://cms.neva.gov.in/NeVA/AS/FileStructures//Notices/441a1f38-6ff9-4418-b0e9-7914d69eccbc.pdf"
