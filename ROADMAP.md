@@ -62,6 +62,7 @@ Developments to act on when they happen, checked 27 November 2026. Official sour
 
 ## Done
 
+- **12 December 2026**: Daily forecast review: Goa ratified on 11 December (Bulletin Part II No. 309, the resolution as adopted): 7 of 14. Nagaland moved it on 11 December but did not list it on 12 December. Uttar Pradesh lists it in both Houses for 12 December. Still no official results for Bihar's Council, Manipur, Maharashtra, Meghalaya, Gujarat, Kerala, Odisha, Haryana, Rajasthan, Sikkim or Tripura.
 - **11 December 2026**: Search: a bare article number now lists its lettered articles ("243" shows 243A to 243ZT, with "Show all 46"); result labels no longer wrap on phones. Both search sets unchanged (98% and 83% in the top 3).
 - **11 December 2026**: Counting rule (owner): a State counts only when its whole Legislature has ratified, both Houses where it has two (Article 168). The ratification box says so; written into CLAUDE.md and the daily review.
 - **11 December 2026 (extra check, owner asked after a news report of 14)**: Uttarakhand ratified on 10 December (State Government press release): 6 of 14. Bihar's Assembly passed it on 7 December (unrevised proceedings, page 45); its Council's result not yet on record, so Bihar is not yet counted. No official record of Kerala's result (news says rejected); the box now has a "Did not ratify" row for when one appears.

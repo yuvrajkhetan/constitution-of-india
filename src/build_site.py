@@ -14,7 +14,7 @@ js = js.replace("__VERV__", _vh.hexdigest()[:10])
 core = open("site/core.json").read().replace("</", "<\\/")
 # when the site's content last changed: shown in the footer and on the About page. Change it by hand whenever readers
 # would see something new (text, notes, summaries, analysis, features), not for purely technical rebuilds.
-UPDATED = "11 December 2026"
+UPDATED = "12 December 2026"
 # the GitHub Pages address: share tags and links to our saved official sources need absolute URLs
 SITE = "https://yuvrajkhetan.github.io/constitution-of-india/"
 assert shell.count("__UPDATED__") == 1 and js.count("__UPDATED__") == 1, "last-updated placeholders"
