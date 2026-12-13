@@ -61,6 +61,7 @@ Developments to act on when they happen, checked 13 December 2026. Official sour
 
 ## Done
 
+- **13 December 2026**: Contents page (owner's yes, with summaries): Preamble and Parts in one grouped list in the reading column, a plain summary line under each Part (one line on desktop, two on phones), omitted Part VII greyed. Longer than before because of the summaries (owner chose them).
 - **13 December 2026**: Basic structure features back to one column on desktop (owner: two columns opened badly, an opened feature left its neighbour in empty space). `spacing.js` now ignores text cut off by line clamps and content inside closed panels, so every gap it reads is what a reader sees (8 to 66px across the 17 pages).
 - **13 December 2026**: Basic structure spacing fixed (the jump row broke the `.ph+.sec` rule, leaving a 64px gap; an odd 11th feature now spans both columns). New pre-live check `spacing.js`: visible (ink to ink) gaps on 17 pages, phone and desktop, against a baseline; `check.sh` fails on any moved or new gap until it is looked at and accepted.
 - **13 December 2026**: Basic structure page tidied (owner's yes): a jump row (features, every provision, struck down, how we estimate), feature descriptions on two lines and in two columns on desktop, struck-down cases show year, case and what fell, with reasons and sources on tap; "other grounds" and "upheld" fold away. About 25% shorter.
