@@ -235,7 +235,7 @@ for _t in NX['times']: assert _t['n'] in _amd and _t['intro']<=_t['passed']<=_t[
 # plain explanations of terms used in our own text (data/terms.json); check every source link resolves
 TERMS = json.load(open('data/terms.json'))['terms']
 for x in TERMS:
-    assert '(' not in x['m'].replace('(?:', ''), ('terms.json: use (?:...) groups only', x['id'])
+    assert '(' not in x['m'].replace('(?:', '').replace('(?=', '').replace('(?!', ''), ('terms.json: use (?:...) groups (or lookaheads) only', x['id'])
     for l, h in x['src']:
         if h.startswith('#art-'): assert h[5:].split('@')[0] in _arts, ('terms.json: no article', h)
         if h.startswith('#sch-'): assert h[5:] in _sch, ('terms.json: no schedule', h)

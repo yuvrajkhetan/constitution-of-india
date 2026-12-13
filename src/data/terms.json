@@ -866,6 +866,132 @@
           "#sch-SIXTH"
         ]
       ]
+    },
+    {
+      "id": "basic-structure",
+      "t": "Basic structure",
+      "m": "basic structure",
+      "d": "The core of the Constitution, which Parliament cannot alter even by amending the Constitution. The Supreme Court laid this down in Kesavananda Bharati (1973), and has since struck down amendments that broke it. Our basic structure page lists the features the Court has named, with its rulings.",
+      "src": [
+        [
+          "Article 368",
+          "#art-368"
+        ],
+        [
+          "Kesavananda Bharati (1973), [1973] Supp. S.C.R. 1, at 1001 (view of the majority)",
+          "https://api.sci.gov.in/pdf/aorexam/leading_cases/1.pdf"
+        ],
+        [
+          "The basic structure",
+          "#basic-structure"
+        ]
+      ]
+    },
+    {
+      "id": "preventive-detention",
+      "t": "Preventive detention",
+      "m": "preventive detention",
+      "d": "Holding a person without trial, not to punish something they have done but to stop them doing something harmful in future, judged from their past conduct. Article 22 limits it: holding someone more than three months needs an Advisory Board's report or a law of Parliament, and the person must be told the grounds.",
+      "src": [
+        [
+          "Article 22",
+          "#art-22"
+        ],
+        [
+          "Haradhan Saha (1974), [1975] 1 S.C.R. 778, at 783 to 784 and 787",
+          "https://api.sci.gov.in/jonew/judis/6219.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "pardon",
+      "t": "Pardon, reprieve, respite, remission and commutation",
+      "m": "pardons?|reprieves?|respites?|remissions?|commut(?:e|es|ed|ation)",
+      "d": "The President (Article 72) and the Governors (Article 161) can lessen or set aside a sentence in these ways.",
+      "list": [
+        [
+          "Pardon",
+          "sets aside the punishment, and can wipe out the guilt itself."
+        ],
+        [
+          "Reprieve",
+          "stays a sentence, especially a death sentence, for a time."
+        ],
+        [
+          "Respite",
+          "in the same judgment, either a lighter sentence for someone with no earlier conviction, or a delay in carrying out a sentence, much like a reprieve."
+        ],
+        [
+          "Remission",
+          "shortens a sentence without changing its kind."
+        ],
+        [
+          "Commutation",
+          "changes a sentence to a lighter one of a different kind."
+        ]
+      ],
+      "src": [
+        [
+          "Article 72",
+          "#art-72"
+        ],
+        [
+          "Article 161",
+          "#art-161"
+        ],
+        [
+          "Prem Raj (2003), [2003] Supp. 2 S.C.R. 235, at 238 to 239 and 242",
+          "https://api.sci.gov.in/jonew/judis/19205.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "stv",
+      "t": "Single transferable vote",
+      "m": "single transferable vote",
+      "d": "The voting method for electing the President, the Vice-President and members of the Rajya Sabha. Each voter has one vote but ranks the candidates 1, 2, 3 and so on. A candidate who reaches a set number of votes, the quota, is elected. Votes beyond the quota, and the votes of the candidate with the fewest, pass to the voters' next choices until every seat is filled.",
+      "src": [
+        [
+          "Article 55",
+          "#art-55"
+        ],
+        [
+          "Article 66",
+          "#art-66"
+        ],
+        [
+          "Article 80",
+          "#art-80"
+        ],
+        [
+          "Lalit Mohan Pandey (2004), [2004] Supp. 1 S.C.R. 737, at 750",
+          "https://api.sci.gov.in/jonew/judis/26128.pdf"
+        ],
+        [
+          "Ananga Uday Singh Deo (2001), [2001] Supp. 4 S.C.R. 88, at 106 to 107",
+          "https://api.sci.gov.in/jonew/judis/18056.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "secularism",
+      "t": "Secularism",
+      "m": "secularism|secular(?=, democratic| republic)",
+      "d": "The State has no religion of its own and must treat all religions equally. Everyone is free to practise their own faith, but a person's religion makes no difference to how the State treats them. In S.R. Bommai (1994), seven of the nine judges held that secularism is a basic feature of the Constitution.",
+      "src": [
+        [
+          "Preamble",
+          "#preamble"
+        ],
+        [
+          "Articles 25 to 28",
+          "#art-25"
+        ],
+        [
+          "S.R. Bommai (1994), [1994] 2 S.C.R. 644, at 783, 817 to 818, 897 and 992",
+          "https://api.sci.gov.in/pdf/aorexam/leading_cases/8.pdf"
+        ]
+      ]
     }
   ]
 }
