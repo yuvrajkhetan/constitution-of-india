@@ -342,6 +342,166 @@
           "https://api.sci.gov.in/pdf/aorexam/leading_cases/8.pdf"
         ]
       ]
+    },
+    {
+      "id": "special-leave",
+      "t": "Special leave to appeal",
+      "m": "special leave(?: to appeal)?",
+      "d": "The Supreme Court's permission to bring an appeal to it. It can grant this at its discretion against a decision of any court or tribunal in India, except those set up under laws on the Armed Forces.",
+      "src": [
+        [
+          "Article 136",
+          "#art-136"
+        ]
+      ]
+    },
+    {
+      "id": "advisory-board",
+      "t": "Advisory Board",
+      "m": "Advisory Boards?",
+      "d": "A panel of people who are, have been or could be High Court Judges. Under a preventive detention law, a person can be held for more than three months only if such a Board reports in time that there is enough cause, or under a law of Parliament that allows it.",
+      "src": [
+        [
+          "Article 22",
+          "#art-22"
+        ]
+      ]
+    },
+    {
+      "id": "impeachment",
+      "t": "Impeachment",
+      "m": "impeach(?:ment|ed)?",
+      "d": "The process for removing the President for violating the Constitution. One House of Parliament brings the charge and the other investigates it. Each House must back it by at least two-thirds of its total members.",
+      "src": [
+        [
+          "Article 56",
+          "#art-56"
+        ],
+        [
+          "Article 61",
+          "#art-61"
+        ]
+      ]
+    },
+    {
+      "id": "charged",
+      "t": "Charged on the Consolidated Fund",
+      "m": "charged (?:on|upon) the Consolidated Funds?",
+      "d": "Spending paid out of the Consolidated Fund without a vote. Parliament or the State Legislature can discuss it but does not vote on it. It includes the pay of the President, the Governors, Judges and the Comptroller and Auditor-General.",
+      "src": [
+        [
+          "Article 112",
+          "#art-112"
+        ],
+        [
+          "Article 113",
+          "#art-113"
+        ],
+        [
+          "Article 202",
+          "#art-202"
+        ],
+        [
+          "Article 203",
+          "#art-203"
+        ]
+      ]
+    },
+    {
+      "id": "full-faith",
+      "t": "Full faith and credit",
+      "m": "full faith and credit",
+      "d": "Every part of India must accept as genuine the public acts, records and court proceedings of the Union and of every State. Parliament decides by law how they are proved and what effect they have.",
+      "src": [
+        [
+          "Article 261",
+          "#art-261"
+        ]
+      ]
+    },
+    {
+      "id": "escheat",
+      "t": "Escheat",
+      "m": "escheat",
+      "d": "Property passing to the government because it has no rightful owner. Under the Constitution it goes to the State where it lies, or otherwise to the Union.",
+      "src": [
+        [
+          "Article 296",
+          "#art-296"
+        ]
+      ]
+    },
+    {
+      "id": "supersession",
+      "t": "Supersession of a board",
+      "m": "supersession of (?:a |the )?boards?|superseded",
+      "d": "Removing a co-operative society's elected board from office for a time and putting an administrator in charge. The Constitution allows this only in set cases and for at most six months (one year for some co-operative banks), and the administrator must then hold elections and hand over to the elected board.",
+      "src": [
+        [
+          "Article 243ZL",
+          "#art-243ZL"
+        ]
+      ]
+    },
+    {
+      "id": "privy-purse",
+      "t": "Privy purse",
+      "m": "privy purses?",
+      "d": "Sums, free of tax, that the Government had guaranteed to the rulers of former Indian States under agreements made before the Constitution began. The Constitution kept that guarantee until the 26th Amendment ended the payments, and the rulers' recognition, in 1971.",
+      "src": [
+        [
+          "Article 291 as adopted",
+          "#art-291@1950"
+        ],
+        [
+          "Article 363A",
+          "#art-363A"
+        ],
+        [
+          "26th Amendment",
+          "#amend-26"
+        ]
+      ]
+    },
+    {
+      "id": "rajpramukh",
+      "t": "Rajpramukh",
+      "m": "Rajpramukhs?",
+      "d": "The head of a Part B State, recognised by the President, who held the place a Governor holds in other States. In Hyderabad it was the Nizam, and in Jammu and Kashmir and Mysore the Maharaja. The 7th Amendment ended the post in 1956.",
+      "src": [
+        [
+          "Article 366(21) as adopted",
+          "#art-366@1950"
+        ],
+        [
+          "Article 238 as adopted",
+          "#art-238@1950"
+        ],
+        [
+          "7th Amendment",
+          "#amend-7"
+        ]
+      ]
+    },
+    {
+      "id": "part-b-states",
+      "t": "Part B States",
+      "m": "Part B States?",
+      "d": "The States listed in Part B of the First Schedule as adopted in 1950, among them Hyderabad, Jammu and Kashmir, Madhya Bharat and Mysore. Each was headed by a Rajpramukh rather than a Governor. The 7th Amendment ended the Part A, B, C and D classes in 1956.",
+      "src": [
+        [
+          "Article 238 as adopted",
+          "#art-238@1950"
+        ],
+        [
+          "Article 366(21) as adopted",
+          "#art-366@1950"
+        ],
+        [
+          "7th Amendment",
+          "#amend-7"
+        ]
+      ]
     }
   ]
 }

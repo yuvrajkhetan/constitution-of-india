@@ -237,7 +237,7 @@ TERMS = json.load(open('data/terms.json'))['terms']
 for x in TERMS:
     assert '(' not in x['m'].replace('(?:', ''), ('terms.json: use (?:...) groups only', x['id'])
     for l, h in x['src']:
-        if h.startswith('#art-'): assert h[5:] in _arts, ('terms.json: no article', h)
+        if h.startswith('#art-'): assert h[5:].split('@')[0] in _arts, ('terms.json: no article', h)
         if h.startswith('#sch-'): assert h[5:] in _sch, ('terms.json: no schedule', h)
     if x.get('pending'): print('terms.json: still waiting for an official source:', x['id'])
 core['terms'] = [{k: v for k, v in x.items() if k != 'pending'} for x in TERMS]
