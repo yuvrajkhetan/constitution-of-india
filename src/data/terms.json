@@ -642,6 +642,230 @@
           "https://api.sci.gov.in/jonew/judis/16674.pdf"
         ]
       ]
+    },
+    {
+      "id": "directive-principles",
+      "t": "Directive Principles",
+      "m": "Directive Principles(?: of State Policy)?",
+      "d": "The goals in Part IV that the State must apply in making laws, such as a living wage, free legal aid and protecting the environment. No court can enforce them, but they are fundamental in governing the country.",
+      "src": [
+        [
+          "Part IV",
+          "#part-IV"
+        ],
+        [
+          "Article 37",
+          "#art-37"
+        ]
+      ]
+    },
+    {
+      "id": "ninth-schedule",
+      "t": "Ninth Schedule",
+      "m": "Ninth Schedule",
+      "d": "A list of laws, most of them on land reform, that Article 31B shields from challenge under the Fundamental Rights. The Supreme Court has held that laws added to it on or after 24 April 1973 can still be tested against the basic structure.",
+      "src": [
+        [
+          "Article 31B",
+          "#art-31B"
+        ],
+        [
+          "Ninth Schedule",
+          "#sch-NINTH"
+        ],
+        [
+          "I.R. Coelho (2007), [2007] 1 S.C.R. 706, paras 135 and 152",
+          "https://api.sci.gov.in/judgment/judis/28469.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "dissolution",
+      "t": "Dissolution",
+      "m": "dissol(?:ve|ves|ved|ution)",
+      "d": "The end of a Lok Sabha or a State Legislative Assembly, after which fresh elections are held. It happens when the five-year term runs out, or earlier if the President (for the Lok Sabha) or the Governor (for an Assembly) dissolves it. The Rajya Sabha and the State Legislative Councils are never dissolved: about a third of their members retire every two years.",
+      "src": [
+        [
+          "Article 83",
+          "#art-83"
+        ],
+        [
+          "Article 85",
+          "#art-85"
+        ],
+        [
+          "Article 172",
+          "#art-172"
+        ],
+        [
+          "Article 174",
+          "#art-174"
+        ]
+      ]
+    },
+    {
+      "id": "presidents-rule",
+      "t": "President's Rule",
+      "m": "President(?:'|’)s Rule",
+      "d": "The usual name for a Proclamation under Article 356. If the President is satisfied that a State's government cannot be carried on under the Constitution, the President can take over its functions and let Parliament make its laws. Both Houses must approve it within two months. It can last at most three years, and beyond one year only in set conditions. Courts can review it.",
+      "src": [
+        [
+          "Article 356",
+          "#art-356"
+        ],
+        [
+          "S.R. Bommai (1994), [1994] 2 S.C.R. 644",
+          "https://api.sci.gov.in/pdf/aorexam/leading_cases/8.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "emergency",
+      "t": "Emergency",
+      "m": "Emergenc(?:y|ies)",
+      "d": "Part XVIII lets the President make three kinds of Proclamation: a national Emergency when war, external aggression or armed rebellion threatens India's security (Article 352); President's Rule in a State whose government cannot be carried on under the Constitution (Article 356); and a financial emergency when India's financial stability or credit is threatened (Article 360). During a national Emergency, the Union can direct the States and Parliament can make laws on State subjects, and some Fundamental Rights can be suspended, though never Articles 20 and 21.",
+      "src": [
+        [
+          "Article 352",
+          "#art-352"
+        ],
+        [
+          "Article 353",
+          "#art-353"
+        ],
+        [
+          "Article 356",
+          "#art-356"
+        ],
+        [
+          "Article 359",
+          "#art-359"
+        ],
+        [
+          "Article 360",
+          "#art-360"
+        ]
+      ]
+    },
+    {
+      "id": "anti-defection",
+      "t": "Anti-defection law",
+      "m": "anti-defection|defections?",
+      "d": "The Tenth Schedule. A member of Parliament or a State Legislature loses their seat if they give up membership of their party, or vote or abstain against its direction without its permission, unless the party excuses it within 15 days. An independent member who joins a party also loses their seat, and so does a nominated member who joins one more than six months after taking their seat. A merger backed by two-thirds of a party's members in the House is exempt. The Speaker or Chairman decides.",
+      "src": [
+        [
+          "Tenth Schedule",
+          "#sch-TENTH"
+        ],
+        [
+          "Kihoto Hollohan (1992), [1992] 1 S.C.R. 686",
+          "https://api.sci.gov.in/pdf/aorexam/leading_cases/6.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "public-account",
+      "t": "Public Account",
+      "m": "Public Account",
+      "d": "All public money the Union or a State government receives that does not belong in the Consolidated Fund. It is kept in the Public Account of India or of that State.",
+      "src": [
+        [
+          "Article 266",
+          "#art-266"
+        ]
+      ]
+    },
+    {
+      "id": "appropriation-bill",
+      "t": "Appropriation Bill",
+      "m": "Appropriation (?:Bill|Act)s?",
+      "d": "The Bill that, once the Lok Sabha has voted the budget grants, lets the government take that money, and the spending charged on the Fund, out of the Consolidated Fund of India. No money can be taken out of the Fund without such a law. Each State Legislature passes its own.",
+      "src": [
+        [
+          "Article 114",
+          "#art-114"
+        ],
+        [
+          "Article 204",
+          "#art-204"
+        ]
+      ]
+    },
+    {
+      "id": "electoral-college",
+      "t": "Electoral college",
+      "m": "electoral colleges?",
+      "d": "The body that elects the President: the elected members of both Houses of Parliament and of every State Legislative Assembly, including those of Delhi, Puducherry and Jammu and Kashmir. Each member's vote carries a weight set by population. The Vice-President is elected by the members of both Houses of Parliament.",
+      "src": [
+        [
+          "Article 54",
+          "#art-54"
+        ],
+        [
+          "Article 55",
+          "#art-55"
+        ],
+        [
+          "Article 66",
+          "#art-66"
+        ]
+      ]
+    },
+    {
+      "id": "tribunal",
+      "t": "Tribunal",
+      "m": "tribunals?",
+      "d": "A body set up by law to decide disputes in a particular field, such as tax or service matters, outside the ordinary courts. The Supreme Court can hear appeals from tribunals, and each High Court supervises the courts and tribunals in its area, except those under laws on the Armed Forces.",
+      "src": [
+        [
+          "Article 323A",
+          "#art-323A"
+        ],
+        [
+          "Article 323B",
+          "#art-323B"
+        ],
+        [
+          "Article 136",
+          "#art-136"
+        ],
+        [
+          "Article 227",
+          "#art-227"
+        ]
+      ]
+    },
+    {
+      "id": "special-responsibility",
+      "t": "Special responsibility",
+      "m": "special responsibilit(?:y|ies)",
+      "d": "A duty the Constitution gives the Governor of some States for a particular matter, such as development boards in Maharashtra and Gujarat, or law and order in Nagaland and Arunachal Pradesh. For law and order in those two States, the Governor uses individual judgment after consulting the Council of Ministers.",
+      "src": [
+        [
+          "Article 371",
+          "#art-371"
+        ],
+        [
+          "Article 371A",
+          "#art-371A"
+        ],
+        [
+          "Article 371H",
+          "#art-371H"
+        ]
+      ]
+    },
+    {
+      "id": "autonomous-district",
+      "t": "Autonomous district",
+      "m": "autonomous (?:districts?|regions?)",
+      "d": "A tribal area in Assam, Meghalaya, Tripura or Mizoram that largely governs itself under the Sixth Schedule. Its District Council, mostly elected, can make laws on matters such as land, forests, inheritance, marriage and village administration, and can set up village councils or courts for cases between members of Scheduled Tribes.",
+      "src": [
+        [
+          "Sixth Schedule",
+          "#sch-SIXTH"
+        ]
+      ]
     }
   ]
 }
