@@ -762,7 +762,7 @@ function amdChart(sel) {
 /* ---- contents ---- */
 function vContents(r) {
   const tab = r.tab || "parts";
-  return `<section class="wrap">
+  return `<section class="wrap col">
     <div class="ph"><h1 class="lt">Contents</h1><p class="sub">The whole Constitution in its own order. Type to filter by number or title.</p></div>
     <div class="toolbar">
       <label class="filter" style="flex:1 1 300px">${I.search}<span class="sr">Filter articles</span><input id="cfilter" type="search" placeholder="Filter, e.g. 21 or election" autocomplete="off"></label>
@@ -773,7 +773,7 @@ function vContents(r) {
   </section>`;
 }
 function partTree(openAll) {
-  let h = `<div class="group" style="margin-bottom:10px"><a class="row pre-row" href="#preamble"><span class="num tile" style="--pc:var(--saffron)" aria-hidden="true">${I.quote}</span><span><span class="tt">Preamble</span><span class="ss">We, the People of India</span></span><span class="aux">${I.chev}</span></a></div>`;
+  let h = `<div class="group ptl"><a class="row pre-row" href="#preamble"><span class="num tile" style="--pc:var(--saffron)" aria-hidden="true">${I.quote}</span><span><span class="tt">Preamble</span><span class="ss">We, the People of India</span></span><span class="aux">${I.chev}</span></a>`;
   PARTS.forEach((P, i) => {
     const r = partRange(P);
     let inner = "";
@@ -785,9 +785,9 @@ function partTree(openAll) {
       });
     });
     if (!r.nums.length) inner = `<div class="empty">This Part has been omitted.</div>`;
-    h += `<details class="pt-g" style="--pc:${partText(i)}"${openAll ? " open" : ""}><summary><span class="pn">${P.n}</span><span><span class="tt">${esc(P.t)}</span><span class="ss">${P.o ? "Omitted" : r.range + " · " + r.live.length + " in force"}</span></span>${I.chev.replace("<svg", '<svg class="chev"')}</summary><div class="inner"><a class="trow" href="#part-${P.n}" style="color:var(--navy)"><b></b><span>Overview of Part ${P.n} ${I.chev.replace("<svg", '<svg width="12" height="12"')}</span></a>${inner}</div></details>`;
+    h += `<details class="pt-g${P.o ? " o" : ""}" style="--pc:${partText(i)}"${openAll ? " open" : ""}><summary><span class="pn">${P.n}</span><span><span class="tt">${esc(P.t)}</span>${P.s && !P.o ? `<span class="sm">${esc(P.s)}</span>` : ""}<span class="ss">${P.o ? "Omitted" : r.range + " · " + r.live.length + " in force"}</span></span>${I.chev.replace("<svg", '<svg class="chev"')}</summary><div class="inner"><a class="trow" href="#part-${P.n}" style="color:var(--navy)"><b></b><span>Overview of Part ${P.n} ${I.chev.replace("<svg", '<svg width="12" height="12"')}</span></a>${inner}</div></details>`;
   });
-  return h;
+  return h + "</div>";
 }
 function schTree() {
   return `<div class="group">${SCH.map((s, i) => `<a class="row" href="#sch-${s.k}" data-f="${esc((schName(s.k) + " " + s.t).toLowerCase())}"><span class="num">${i + 1}</span><span><span class="tt">${esc(schName(s.k))}</span><span class="ss">${esc(s.t)}</span></span><span class="aux">${I.chev}</span></a>`).join("")}</div>
