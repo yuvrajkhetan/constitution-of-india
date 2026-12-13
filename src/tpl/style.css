@@ -321,6 +321,7 @@ details.pt-g .inner{border-top:.5px solid var(--sep);padding-bottom:6px}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .text a.xr{color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--navy) 40%,transparent);text-underline-offset:3px}
 .fn{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .35em;margin:0 2px;border-radius:999px;border:0;background:var(--saffron-tint);color:var(--saffron);font:700 11px/1 var(--sys);vertical-align:.4em;cursor:pointer;letter-spacing:0}
+.hist li>span.our{background:var(--navy-tint);color:var(--navy)}.fn.our{background:var(--navy-tint);color:var(--navy)}.fn.our:hover,.fn.our[aria-expanded="true"]{background:var(--navy);color:#fff}
 .fn:hover,.fn[aria-expanded="true"]{background:var(--saffron-fill);color:#000}
 .status{display:flex;gap:12px;align-items:flex-start;padding:18px;border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow);color:var(--label-2);font-size:16px}
 .status svg{width:20px;height:20px;color:var(--label-3);margin-top:2px}

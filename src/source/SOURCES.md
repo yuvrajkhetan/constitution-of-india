@@ -123,6 +123,7 @@ Everything the site's text and history rest on, saved here so it does not depend
 | 104 | `acts/104.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.central.e.2020-01-22.215637 |
 | 105 | `acts/105.pdf` (and `acts/105_hindi_only.pdf`, the Hindi authoritative text) | Gazette of India Extraordinary, Part II Section 1, No. 52, 19 August 2021: a scan of a printed copy supplied by the owner, 28 November 2026. The handwritten note of commencement (15 September 2021, S.O. 4063(E)) on page 1 is not part of the Gazette. |
 | 106 | `acts/106.pdf` | Gazette of India (archive.org mirror of egazette.nic.in): https://archive.org/details/in.gazette.central.e.2023-09-28.249053 |
+| 107 | `acts/107.pdf` | Gazette of India Extraordinary, Part II Section 1, No. 53, 12 December 2026 (egazette.gov.in): https://egazette.gov.in/WriteReadData/2026/278682.pdf. Its text layer also holds leftover Bill text; `acts/text/107.txt` is a hand transcription from the page images. Commencement S.O. 6787(E), 12 December 2026: `acts/other/SO6787E_2026.pdf`, https://egazette.gov.in/WriteReadData/2026/278700.pdf |
 
 Text layers: Acts 99 to 104 and 106 are born-digital; most others carry OCR that needs checking against the page image; Acts 1, 9, 15 to 20, 22, 27 to 29, 42 and 88 to 98 are images only. `acts/text/042.txt` is a typed copy of the 42nd Amendment that shares the 2008 compilation's slips ("compassion of living creatures"), not the Gazette's text; the corrections in `actblocks.ACT_FIX` were checked against `acts/042.pdf`.
 

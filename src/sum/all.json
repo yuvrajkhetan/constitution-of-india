@@ -499,15 +499,16 @@
   ]
  },
  "art-54": {
-  "s": "The President is elected by an electoral college made up of the elected members of both Houses of Parliament and the elected members of the State Legislative Assemblies, including those of Delhi and Puducherry.",
+  "s": "The President is elected by an electoral college made up of the elected members of both Houses of Parliament and the elected members of the State Legislative Assemblies. Here “State” includes Delhi, Puducherry and Jammu and Kashmir, so their elected Assembly members vote too.",
   "k": [
    "how president is elected",
    "electoral college for president",
-   "who votes for president"
+   "who votes for president",
+   "jammu and kashmir president election"
   ]
  },
  "art-55": {
-  "s": "Each elected State Assembly member's vote is worth the State's population divided by the Assembly's elected members, counted in thousands, and elected members of Parliament share the States' total votes equally. Voting uses proportional representation by single transferable vote and secret ballot, with population taken from the 1971 census until figures from the first census after 2026 are published.",
+  "s": "Each elected State Assembly member's vote is worth the State's population divided by the Assembly's elected members, counted in thousands, and elected members of Parliament share the States' total votes equally. Voting uses proportional representation by single transferable vote and secret ballot, with population taken from the 1971 census until the year 2051.",
   "k": [
    "value of vote in president election",
    "single transferable vote",
@@ -725,21 +726,22 @@
   ]
  },
  "art-81": {
-  "s": "The Lok Sabha has up to 530 members directly elected from State constituencies and up to 20 from Union territories. Seats are shared among States in proportion to population, with constituencies of similar population; until figures from the first census after 2026 are published, the 1971 census applies for State seats and the 2001 census for constituencies.",
+  "s": "The Lok Sabha has up to 815 members directly elected from State constituencies and up to 35 from Union territories. Seats are shared among States in proportion to population, with constituencies of similar population. Until 2051, the 1971 census is used to share seats among States, and constituencies use the latest census figures published when the 107th Amendment came into force (12 December 2026).",
   "k": [
    "house of the people composition",
    "how many members in house of the people",
+   "815 lok sabha seats",
    "seats by population",
    "1971 census seat freeze"
   ]
  },
  "art-82": {
-  "s": "After each census, State seats in the Lok Sabha and constituencies are readjusted as Parliament decides, from a date the President orders and not affecting the sitting House before its dissolution. Until figures from the first census after 2026 are published, seats based on the 1971 census and constituencies based on the 2001 census need not change.",
+  "s": "After each census, State seats in the Lok Sabha and constituencies are readjusted as Parliament decides by law, from a date the President orders, without affecting the sitting House before it is dissolved. Until 2051, seats once shared out under Article 334A, and constituencies once drawn on the latest census figures published when the 107th Amendment came into force, need not change again.",
   "k": [
    "delimitation after census",
    "readjustment of seats",
    "constituency boundaries",
-   "seat freeze until 2026 census"
+   "seat freeze until 2051"
   ]
  },
  "art-83": {
@@ -1512,10 +1514,11 @@
   ]
  },
  "art-170": {
-  "s": "Each State Legislative Assembly has 60 to 500 members, directly elected from territorial constituencies with about equal population per seat. Seats and boundaries are readjusted after each census as Parliament decides by law, but until figures from the first census after 2026 are published, seat totals rest on the 1971 census and boundaries on the 2001 census.",
+  "s": "Each State Legislative Assembly has 60 to 650 members, directly elected from territorial constituencies with about equal population per seat. Seats and boundaries are readjusted after each census as Parliament decides by law, but until 2051, seat totals once set under Article 334A, and boundaries once drawn on the latest census figures published when the 107th Amendment came into force, need not change again.",
   "k": [
    "number of mla seats",
    "size of state assembly",
+   "650 assembly seats",
    "delimitation of assembly constituencies",
    "census and seat readjustment"
   ]
@@ -2104,7 +2107,7 @@
   ]
  },
  "art-239AA": {
-  "s": "Delhi is the National Capital Territory, with an elected Legislative Assembly that can legislate on State and Concurrent List matters except State List Entries 1, 2 and 18 (public order, police and land). Seats are reserved for Scheduled Castes, and one-third will be reserved for women once the post-census delimitation under Article 334A happens. A Chief Minister-led Council of Ministers advises the Lieutenant Governor, who refers disagreements to the President, and Parliament's laws generally prevail over conflicting Assembly laws.",
+  "s": "Delhi is the National Capital Territory, with an elected Legislative Assembly that can legislate on State and Concurrent List matters except State List Entries 1, 2 and 18 (public order, police and land). Seats are reserved for Scheduled Castes, and one-third will be reserved for women after the first delimitation under the 107th Amendment (Article 334A). A Chief Minister-led Council of Ministers advises the Lieutenant Governor, who refers disagreements to the President, and Parliament's laws generally prevail over conflicting Assembly laws.",
   "k": [
    "delhi legislative assembly",
    "lieutenant governor delhi",
@@ -3234,7 +3237,7 @@
   ]
  },
  "art-330": {
-  "s": "Seats in the Lok Sabha are reserved for Scheduled Castes and Scheduled Tribes, in each State or Union territory roughly in proportion to their share of its population; for Scheduled Tribes in Assam's autonomous districts, at least in proportion. Population means the 2001 census until figures from the first census after 2026 are published.",
+  "s": "Seats in the Lok Sabha are reserved for Scheduled Castes and Scheduled Tribes, in each State or Union territory roughly in proportion to their share of its population; for Scheduled Tribes in Assam's autonomous districts, at least in proportion. Until 2051, population means the latest census figures published when the 107th Amendment came into force (12 December 2026).",
   "k": [
    "lok sabha reserved seats",
    "sc st reservation in parliament",
@@ -3242,7 +3245,7 @@
   ]
  },
  "art-330A": {
-  "s": "Seats are to be reserved for women in the Lok Sabha: about one-third of all directly elected seats, including about one-third of the seats reserved for Scheduled Castes and Scheduled Tribes. This takes effect only after a fresh delimitation based on the first census after the 2023 amendment came into force (article 334A).",
+  "s": "Seats are to be reserved for women in the Lok Sabha: about one-third of all directly elected seats, including about one-third of the seats reserved for Scheduled Castes and Scheduled Tribes. This takes effect after the first delimitation held under the 107th Amendment (article 334A).",
   "k": [
    "women reservation lok sabha",
    "one-third seats for women",
@@ -3257,7 +3260,7 @@
   ]
  },
  "art-332": {
-  "s": "Seats in every State Legislative Assembly are reserved for Scheduled Castes and Scheduled Tribes roughly in proportion to their population share, with special rules for Arunachal Pradesh, Meghalaya, Mizoram, Nagaland and Tripura. Assam's autonomous districts get reserved seats at least in proportion to population, and only members of a Scheduled Tribe of an Assam autonomous district can contest them, though the existing mix in Bodoland constituencies is kept.",
+  "s": "Seats in every State Legislative Assembly are reserved for Scheduled Castes and Scheduled Tribes roughly in proportion to their population share, with special rules for Arunachal Pradesh, Meghalaya, Mizoram, Nagaland and Tripura that last until seats are readjusted after 2051. Assam's autonomous districts get reserved seats at least in proportion to population, and only members of a Scheduled Tribe of an Assam autonomous district can contest them, though the existing mix in Bodoland constituencies is kept.",
   "k": [
    "sc st reserved seats assembly",
    "assam autonomous districts seats",
@@ -3265,7 +3268,7 @@
   ]
  },
  "art-332A": {
-  "s": "Seats are to be reserved for women in every State Legislative Assembly: about one-third of all directly elected seats, including about one-third of the seats reserved for Scheduled Castes and Scheduled Tribes. This takes effect only after a fresh delimitation based on the first census after the 2023 amendment came into force (article 334A).",
+  "s": "Seats are to be reserved for women in every State Legislative Assembly: about one-third of all directly elected seats, including about one-third of the seats reserved for Scheduled Castes and Scheduled Tribes. This takes effect after the first delimitation held under the 107th Amendment (article 334A).",
   "k": [
    "women reservation state assembly",
    "one-third seats for women",
@@ -3288,10 +3291,11 @@
   ]
  },
  "art-334A": {
-  "s": "Reservation of seats for women in the Lok Sabha, State Assemblies and the Delhi Assembly starts after a delimitation based on the first census taken after the 2023 amendment came into force, and ends 15 years after the amendment came into force, though seats continue till a date Parliament fixes by law. Seats rotate after each later delimitation as Parliament decides.",
+  "s": "Seats reserved for women in the Lok Sabha and in the Assemblies of the States, Delhi, Puducherry and Jammu and Kashmir start after the first delimitation held under the 107th Amendment (2026). That delimitation adds 50% to the Lok Sabha seats of every State and Union territory and to every Assembly. The reservation ends 15 years after the 106th Amendment came into force (16 April 2026) unless Parliament extends it by law, and Parliament decides how the seats rotate.",
   "k": [
    "when women reservation starts",
    "women reservation delimitation",
+   "50% more seats",
    "rotation of women seats",
    "women reservation 15 years"
   ]

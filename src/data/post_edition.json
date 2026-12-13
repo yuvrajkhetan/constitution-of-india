@@ -1,0 +1,49 @@
+{
+  "_about": "Amendments in force after the official edition (as on 10 September 2026), applied by us from the Act's own text in the Gazette of India until the Legislative Department publishes a new edition (owner's decision, 13 December 2026). make_data.py applies each change to data/text.json's words, which stay as published: 'old' must occur exactly once in the named paragraph (note marks and brackets ignored), and both 'old' and 'new' must be in the Act's text (source/acts/text/NNN.txt, a hand transcription checked against the page images). Each change gets a note of ours in the edition's style. Notes of the edition whose marked words a change replaced are kept, with a line saying so.",
+  "acts": [
+    {
+      "n": 107,
+      "y": 2026,
+      "wef": "2026-12-12",
+      "title": "Constitution (One Hundred and Seventh Amendment) Act, 2026",
+      "gazette": "Gazette of India Extraordinary, Part II, Section 1, No. 53, 12 December 2026",
+      "gazette_url": "https://egazette.gov.in/WriteReadData/2026/278682.pdf",
+      "commencement": "S.O. 6787(E), 12 December 2026",
+      "commencement_url": "https://egazette.gov.in/WriteReadData/2026/278700.pdf",
+      "pdf": "src/source/acts/107.pdf",
+      "ops": [
+        {"art": "54", "sec": "2", "old": "Explanation.—In this article and in article 55, “State” includes the National Capital Territory of Delhi and the Union territory of Puducherry.", "new": "Explanation.—In this article and in article 55, “State” includes the Union territory of Jammu and Kashmir, the National Capital Territory of Delhi and the Union territory of Puducherry.", "note": "Subs. by the Constitution (One Hundred and Seventh Amendment) Act, 2026, s. 2, for the Explanation (w.e.f. 12-12-2026)."},
+        {"art": "55", "sec": "3", "old": "until the relevant figures for the first census taken after the year 2026 have been published", "new": "until the year 2051"},
+        {"art": "81", "sec": "4", "old": "five hundred and thirty", "new": "eight hundred and fifteen"},
+        {"art": "81", "sec": "4", "old": "twenty", "in": "(b) not more than", "new": "thirty-five"},
+        {"art": "81", "sec": "4", "old": "until the relevant figures for the first census taken after the year 2026 have been published", "new": "until the year 2051"},
+        {"art": "81", "sec": "4", "old": "2001 census", "new": "latest published census figures available on the date of the commencement of the Constitution (One Hundred and Seventh Amendment) Act, 2026"},
+        {"art": "82", "sec": "5", "old": "until the relevant figures for the first census taken after the year 2026 have been published", "new": "until the year 2051"},
+        {"art": "82", "sec": "5", "old": "on the basis of the 1971 census", "new": "in accordance with article 334A"},
+        {"art": "82", "sec": "5", "old": "2001 census", "new": "latest published census figures available on the date of the commencement of the Constitution (One Hundred and Seventh Amendment) Act, 2026"},
+        {"art": "170", "sec": "6", "old": "five hundred", "in": "(1) Subject to", "new": "six hundred and fifty"},
+        {"art": "170", "sec": "6", "old": "until the relevant figures for the first census taken after the year 2026 have been published, be construed as a reference to the 2001 census", "new": "until the year 2051, be construed as a reference to the latest published census figures available on the date of the commencement of the Constitution (One Hundred and Seventh Amendment) Act, 2026"},
+        {"art": "170", "sec": "6", "old": "until the relevant figures for the first census taken after the year 2026 have been published", "in": "Provided also that", "new": "until the year 2051"},
+        {"art": "170", "sec": "6", "old": "on the basis of the 1971 census", "new": "in accordance with article 334A"},
+        {"art": "170", "sec": "6", "old": "2001 census", "in": "(ii) the division", "new": "latest published census figures available on the date of the commencement of the Constitution (One Hundred and Seventh Amendment) Act, 2026"},
+        {"art": "330", "sec": "7", "old": "until the relevant figures for the first census taken after the year 2026 have been published, be construed as a reference to the 2001 census", "new": "until the year 2051, be construed as a reference to the latest published census figures available on the date of the commencement of the Constitution (One Hundred and Seventh Amendment) Act, 2026"},
+        {"art": "332", "sec": "8", "old": "the taking effect, under article 170, of the re-adjustment, on the basis of the first census after the year 2026", "new": "the readjustment, under article 170, takes effect after the year 2051"},
+        {"art": "332", "sec": "8", "old": "on the basis of the first census after the year 2026", "in": "(3B)", "new": "after the year 2051"}
+      ],
+      "whole": [
+        {"art": "334A", "sec": "9", "title": "Reservation of seats for women to take effect.",
+         "note": "Subs. by the Constitution (One Hundred and Seventh Amendment) Act, 2026, s. 9, for art. 334A (w.e.f. 12-12-2026).",
+         "p": [
+          [0, "(1) Notwithstanding anything in the foregoing provisions of this Part or Part VIII, the reservation of seats for women in the House of the People, the Legislative Assembly of a State, the Legislative Assembly of the National Capital Territory of Delhi, the Legislative Assembly of the Union territory of Puducherry and the Legislative Assembly of the Union territory of Jammu and Kashmir shall take effect after the first delimitation exercise undertaken upon the commencement of the Constitution (One Hundred and Seventh Amendment) Act, 2026:"],
+          [0, "Provided that for the purposes of giving immediate effect to such reservation, the delimitation so undertaken shall provide for an increase of fifty per cent. in—"],
+          [1, "(a) the number of seats allocated to each State and Union territory in the House of the People; and"],
+          [1, "(b) the total number of seats in the Legislative Assembly of each State and Union territory,"],
+          [0, "over and above the number of seats existing immediately before such delimitation."],
+          [0, "(2) The reservation of seats for women in the House of the People, the Legislative Assembly of a State, the Legislative Assembly of the National Capital Territory of Delhi, the Legislative Assembly of the Union territory of Puducherry and the Legislative Assembly of the Union territory of Jammu and Kashmir shall cease to have effect on the expiration of a period of fifteen years from the commencement of the Constitution (One Hundred and Sixth Amendment) Act, 2023 unless Parliament may by law extend the period for such further time as it may specify in this behalf."],
+          [0, "(3) The reservation of seats for women in the House of the People, the Legislative Assembly of a State, the Legislative Assembly of the National Capital Territory of Delhi, the Legislative Assembly of the Union territory of Puducherry and the Legislative Assembly of the Union territory of Jammu and Kashmir shall be allotted by rotation in a State or a Union territory, by such authority and in such manner, as Parliament may by law determine."],
+          [0, "(4) Nothing in this article shall affect any representation in the House of the People, the Legislative Assembly of a State, the Legislative Assembly of the National Capital Territory of Delhi, the Legislative Assembly of the Union territory of Puducherry or the Legislative Assembly of the Union territory of Jammu and Kashmir until the dissolution of the then existing House of the People or the Legislative Assembly of a State or Union territory."]
+         ]}
+      ]
+    }
+  ]
+}

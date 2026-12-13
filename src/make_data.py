@@ -21,6 +21,80 @@ for p in A370['p']:
     p[1] = re.sub(r'\{(\d+)\}', lambda m: '' if m.group(1) == '3' else '{%d}' % (int(m.group(1)) - (int(m.group(1)) > 3)), p[1])
 assert 'Appendi' not in json.dumps([t['a'], t['s']], ensure_ascii=False)
 
+# Amendments in force after the official edition (data/post_edition.json): applied by us from the Act's own text until
+# the Legislative Department publishes a new edition (owner's decision, 13 December 2026). The edition's text, notes
+# and headings stay in 'ed', so earlier wording is still rebuilt from the edition; versions.py adds the text in force in
+# front. Each change: 'old' found exactly once in its paragraph (note marks and brackets ignored), 'old' and 'new' both
+# in the Act's text, and a note of ours in the edition's style (listed in 'our'). Edition notes whose marked words a
+# change replaced are kept and listed in 'gone'.
+import copy
+PE = json.load(open('data/post_edition.json'))
+PE_ARTS = {}
+_actnz = lambda s: re.sub(r'\s+', ' ', s.replace('“', '"').replace('”', '"').replace('‘', "'").replace('’', "'")).strip()
+def _strip_map(s):
+    out, idx, i = [], [], 0
+    while i < len(s):
+        m = re.match(r'\{\d+\}', s[i:])
+        if m: i += m.end(); continue
+        if s[i] in '[]': i += 1; continue
+        out.append(s[i]); idx.append(i); i += 1
+    return ''.join(out), idx
+def _balanced(seg):
+    d = 0
+    for ch in seg:
+        d += (ch == '[') - (ch == ']')
+        if d < 0: return False
+    return d == 0
+def _pe_apply(s, old, new, k):
+    st, idx = _strip_map(s)
+    assert st.count(old) == 1, ('post_edition: words not found exactly once', old[:60], st.count(old))
+    a = st.index(old); o0, o1 = idx[a], idx[a + len(old) - 1] + 1
+    while o1 < len(s) and s[o1] == ']' and not _balanced(s[o0:o1]) and s[o0:o1].count('[') > s[o0:o1].count(']'): o1 += 1   # a bracket the words end inside
+    # note marks and brackets just before the words belong to them only if their brackets close inside the words
+    best = o0 if _balanced(s[o0:o1]) else None
+    j = o0
+    while True:
+        m = re.search(r'(\{\d+\}\[?|\[)$', s[:j])
+        if not m: break
+        j = m.start()
+        if _balanced(s[j:o1]): best = j
+    assert best is not None, ('post_edition: words cut across a bracket', old[:60])
+    return s[:best] + '{%d}[%s]' % (k, new) + s[o1:]
+for act in PE['acts']:
+    k_, short = act['n'], act['title']
+    ATXT = _actnz(open(f"source/acts/text/{k_:03d}.txt").read())
+    dmy = '-'.join(str(int(x)) for x in reversed(act['wef'].split('-')))
+    for op in act['ops'] + act.get('whole', []):
+        n = op['art']; a = t['a'][n]
+        if n not in PE_ARTS:
+            PE_ARTS[n] = {'act': k_}
+            a['ed'] = {'p': copy.deepcopy(a['p']), 'f': list(a['f']), 'h': list(a.get('h') or [])}
+            a['our'] = []
+        k = len(a['f']) + 1
+        if 'p' in op:   # the whole article substituted: its heading carries the new note
+            for lvl, s in op['p']: assert _actnz(s) in ATXT, ('post_edition: words not in the Act', n, s[:60])
+            a['p'] = [list(x) for x in op['p']]; a['p'][-1][1] += ']'
+            a['h'] = list(a.get('h') or []) + [k]
+            note = op['note']
+        else:
+            assert (op.get('note') or _actnz(op['old']) in ATXT) and _actnz(op['new']) in ATXT, ('post_edition: words not in the Act', n, op['old'][:40], op['new'][:40])
+            hit = [i for i, p in enumerate(a['p']) if op['old'] in _strip_map(p[1])[0] and (not op.get('in') or _strip_map(p[1])[0].startswith(op['in']) or op['in'] in _strip_map(p[1])[0][:40])]
+            assert len(hit) == 1, ('post_edition: paragraph not found once', n, op['old'][:40], hit)
+            a['p'][hit[0]][1] = _pe_apply(a['p'][hit[0]][1], op['old'], op['new'], k)
+            note = op.get('note') or f'Subs. by the {short}, s. {op["sec"]}, for "{op["old"]}" (w.e.f. {dmy}).'
+        assert f'({act["title"].split("(")[1].split(")")[0]})' in note and f'w.e.f. {dmy}' in note
+        a['f'].append(note); a['our'].append(k)
+    for n, x in PE_ARTS.items():
+        a = t['a'][n]; txt = ' '.join(p[1] for p in a['p'])
+        a['gone'] = [k for k in range(1, len(a['ed']['f']) + 1) if '{%d}' % k not in txt and k not in (a.get('h') or [])]
+        a['pe'] = {'act': k_, 'wef': act['wef'], 'gazette': act['gazette'], 'url': act['gazette_url'], 'so': act['commencement'], 'so_url': act['commencement_url']}
+    for op in act.get('whole', []):
+        if op.get('title'):
+            for row in c['arts']:
+                if row[0] == op['art']: row[1] = op['title']
+    for row in c['arts']:
+        if row[0] in PE_ARTS: row[4] += 1          # how many times each article has been amended
+
 ORDER=[a[0] for a in c['arts']]; KEY={n.upper().replace('-',''):n for n in ORDER}
 RX=re.compile(r'\b(articles?|arts?\.)(\s+)(\d+[A-Z]{0,3}(?:-I)?(?:\s*\([^)]{1,6}\))*(?:(?:,\s*|\s+(?:and|or|to)\s+)(?:article\s+)?\d+[A-Z]{0,3}(?:-I)?(?:\s*\([^)]{1,6}\))*)*)')
 refs={}; back=collections.defaultdict(set)
@@ -92,8 +166,13 @@ amd+=[
   "what":"It applied to one Proclamation only and stopped mattering once that Proclamation ended. That condition in Article 356(5) has since been removed and rewritten by later Acts; it now refers to the Punjab Proclamation of 11 May 1987.",
   "src":[["Act text, "+LD,"https://www.legislative.gov.in/static/uploads/2025/07/1b65d89d6107c526d5dc2102f3dcf479.pdf"],["National Portal of India","https://www.india.gov.in/my-government/constitution-india/amendments/constitution-india-forty-eighth-amendment-act-1984"]]},
 ]
+# Acts after the official edition (data/post_edition.json): cited only in our own notes, so marked 'pe'
+for act in PE['acts']:
+    h=H[str(act['n'])]
+    amd.append({"n":act['n'],"y":act['y'],"wef":act['wef'],"h":h['h'],"tags":h['tags'],"refs":['a:'+n for n in c['arts_order'] if n in PE_ARTS] if 'arts_order' in c else ['a:'+r[0] for r in c['arts'] if r[0] in PE_ARTS],"pe":1,
+                "src":[[act['gazette'],act['gazette_url']],["Commencement: "+act['commencement'],act['commencement_url']]]})
 amd.sort(key=lambda a:a['n'])
-assert [a['n'] for a in amd]==list(range(1,107)), [a['n'] for a in amd]
+assert [a['n'] for a in amd]==list(range(1,108)), [a['n'] for a in amd]
 # facts
 words={n:len(re.findall(r"[A-Za-z']+",' '.join(plain(p[1]) for p in TA[n]['p']))) for n in ORDER if not TA[n].get('st')}
 longest=max(words,key=words.get); shortest=min(words,key=words.get)

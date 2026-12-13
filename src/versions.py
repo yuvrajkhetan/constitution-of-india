@@ -31,6 +31,14 @@ SPLIT = r"""(?<=[.;:—-])\s+(?=\((?:\d+[A-Z]?|[a-z]{1,4})\)\s)|(?<=[;,] and)\s+
 T = json.load(open('site/text.json'))['a']
 _PRE = json.load(open('site/core.json'))['pre']
 T['Preamble'] = {'p': _PRE['p'], 'f': _PRE['f'], 'fh': _PRE['fh']}      # the Preamble's versions are built like an article's
+# Articles changed after the official edition (make_data.py, data/post_edition.json): earlier wording is rebuilt from the
+# edition's own text, notes and headings ('ed'), exactly as before; the text in force is then put in front (post_front).
+POST = {}
+for _n, _x in list(T.items()):
+    if _x.get('ed'):
+        POST[_n] = _x
+        _m = len(_x['ed']['f'])
+        T[_n] = dict(_x, p=_x['ed']['p'], f=_x['ed']['f'], h=_x['ed']['h'] or None, fh=(_x.get('fh') or [])[:_m])
 E1950 = json.load(open('data/text1950.json'))['a']
 AMD = {a['n']: a for a in json.load(open('site/core.json'))['amd']}
 TITLES = {a_[0]: a_[1] for a_ in json.load(open('site/core.json'))['arts']}
@@ -1322,6 +1330,86 @@ def act_words(a):
 
 
 
+def _clean_para(s):
+    s = re.sub(r'\{\d+\}', '', s).replace('[', '').replace(']', '')
+    s = re.sub(r'(\s*\*){3,}', '', s)
+    return re.sub(r'\s+([,.;:])', r'\1', re.sub(r'\s+', ' ', s)).strip()
+
+
+def post_front(n, vs):
+    """the text in force (after the official edition) becomes today's version; the edition's text becomes the version
+    before it, and every earlier version's marks are moved onto the new text: a word the engine marked as unchanged
+    stays unmarked only if the new text keeps it, and words the new text adds show as '+'"""
+    x = POST[n]; act = x['pe']['act']; wef = x['pe']['wef']
+    post_p = [[lvl, [[_clean_para(s_), 0]]] for lvl, s_ in x['p']]
+    key = lambda w: ' '.join(norm(w))
+    ed = [w for p_ in vs[0]['p'] for r in p_[1] if r[1] != 2 for w in r[0].split() if key(w)]
+    po = [w for p_ in post_p for r in p_[1] for w in r[0].split() if key(w)]
+    edk, pok = [key(w) for w in ed], [key(w) for w in po]
+    ops = difflib.SequenceMatcher(None, edk, pok, autojunk=False).get_opcodes()
+    # one or two words that happen to match inside a replaced phrase ("year" in "after the year 2026" and "until the
+    # year 2051") belong to the change: fold them in, so the phrase reads as one change
+    merged = []
+    for k, o in enumerate(ops):
+        if o[0] == 'equal' and o[2] - o[1] <= 2 and 0 < k < len(ops) - 1 and ops[k - 1][0] != 'equal' and ops[k + 1][0] != 'equal':
+            o = ('replace',) + o[1:]
+        if merged and merged[-1][0] != 'equal' and o[0] != 'equal':
+            p_ = merged[-1]; merged[-1] = ('replace', p_[1], o[2], p_[3], o[4])
+        else: merged.append(o)
+    ops = [('delete' if o[0] == 'replace' and o[3] == o[4] else 'insert' if o[0] == 'replace' and o[1] == o[2] else o[0],) + tuple(o[1:]) for o in merged]
+    keep = [False] * len(ed)
+    for op, i1, i2, j1, j2 in ops:
+        if op == 'equal': keep[i1:i2] = [True] * (i2 - i1)
+    def remark(vp):
+        done = set(); out = []; e = 0
+        def added(a, b, inclusive_start):
+            got = []
+            for k, (op, i1, i2, j1, j2) in enumerate(ops):
+                if k in done or op == 'equal': continue
+                if op == 'insert' and (a <= i1 < b or (inclusive_start and i1 == a)): got += po[j1:j2]; done.add(k)
+                elif op == 'replace' and i1 < b and i2 > a and b > a: got += po[j1:j2]; done.add(k)
+            return got
+        for lvl, runs in vp:
+            nr = []
+            for text, kind in runs:
+                ws = text.split()
+                if kind == 1: nr.append([text, 1]); continue
+                if kind == 2:
+                    ws = [w for w in ws if key(w)]; wk = [key(w) for w in ws]
+                    if wk != edk[e:e + len(ws)]:
+                        nx = next((i for i in range(e, min(e + 80, len(ed))) if edk[i:i + len(ws)] == wk), None)
+                        if nx is not None: e = nx
+                    assert wk == edk[e:e + len(ws)], ('post_front: added words do not line up', n, text[:40])
+                    pw = [po[j1 + (i - i1)] for op, i1, i2, j1, j2 in ops if op == 'equal' for i in range(max(e, i1), min(e + len(ws), i2))]
+                    pw = added(e, e + len(ws), True) if not pw else pw
+                    e += len(ws)
+                    if pw: nr.append([' '.join(pw), 2])
+                    continue
+                for w in ws:
+                    if not key(w):      # a lone mark of punctuation the engine split off: it keeps the mark of the word before
+                        nr.append([w, nr[-1][1] if nr and nr[-1][1] != 2 else 0]); continue
+                    if e >= len(ed) or key(w) != edk[e]:
+                        # a word the engine shows as replaced stands for today's words, which it leaves out: skip them
+                        nx = next((i for i in range(e, min(e + 80, len(ed))) if edk[i] == key(w)), None)
+                        if nx is not None: e = nx
+                    ins = added(e, e, True) if any(op == 'insert' and i1 == e for op, i1, i2, j1, j2 in ops) else []
+                    if ins: nr.append([' '.join(ins), 2])
+                    assert e < len(ed) and key(w) == edk[e], ('post_front: words do not line up', n, w, ed[e] if e < len(ed) else None)
+                    nr.append([w, 0 if keep[e] else 1]); e += 1
+            m = []
+            for r in nr:
+                if m and m[-1][1] == r[1]: m[-1][0] += ' ' + r[0]
+                else: m.append(list(r))
+            out.append([lvl, m])
+        tail = added(len(ed), len(ed), True)
+        if tail and out: out[-1][1].append([' '.join(tail), 2])
+        return out
+    front = {'from': wef, 'to': None, 'acts': [act], 'p': post_p, 'why': None}
+    v0 = dict(vs[0], to=day_before(wef), p=remark(vs[0]['p']))
+    rest = [dict(v, p=remark(v['p']) if v['p'] else None) for v in vs[1:]]
+    return [front, v0] + rest
+
+
 def fingerprint(x):
     """what an article's versions are built from: its text, notes and steps (make_data.py checks it is unchanged)"""
     return hashlib.sha1(json.dumps([x.get(k) for k in ('p', 'f', 'fh', 'fa', 'h', 'st')], ensure_ascii=False).encode()).hexdigest()[:12]
@@ -1365,12 +1453,13 @@ if __name__ == '__main__':
             why[re.sub(r'note \d+', 'note N', err)[:90]].append(n)
             continue
         omission_marks(n, v)
+        if n in POST: v = post_front(n, v)
         full = all(x['p'] for x in v)
         kind = '' if re.fullmatch(r'\d+', n) else ' (added after 1950)'
         rep[('every version rebuilt' if full else 'rebuilt, some periods not available') + kind] += 1
         data[n] = v
     ok, bad, skipped = transition_check(data)
-    fp = {n: fingerprint(T[n]) for n in data}
+    fp = {n: fingerprint(POST.get(n, T[n])) for n in data}
     json.dump({'_about': __doc__.strip().split('\n')[0], 'fp': fp, 'a': data}, open('data/versions.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(dict(rep))
     print(f'step check against the Acts: {ok} pass, {len(bad)} fail (the version before each is withdrawn), {skipped} not checkable')

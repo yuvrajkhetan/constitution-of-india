@@ -348,6 +348,13 @@ function rich(s, ctx, hl) {
 }
 const plain = s => s.replace(/\{\d+\}/g, "").replace(/\s+/g, " ").trim();
 const fnBtns = (h) => (h || []).map(k => `<button class="fn" type="button" data-fn="${k}" aria-label="Official note ${k}" aria-expanded="false">${k}</button>`).join("");
+/* changes in force after the official edition (data/post_edition.json): our notes carry their own label */
+const ourNotes = (h, t) => t && t.our ? h.replace(/class="fn" type="button" data-fn="(\d+)" aria-label="Official note \1"/g, (m, k) => t.our.includes(+k) ? `class="fn our" type="button" data-fn="${k}" aria-label="Our note ${k}"` : m) : h;
+const listAnd = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+function peNotice(t) {
+  const x = t.pe, ours = t.our || [];
+  return `<div class="notice pe">${I.info}<div><b>Includes the ${nth(x.act)} Amendment</b>This text includes the changes made by the <a href="#amend-${x.act}">${nth(x.act)} Amendment</a>, in force from ${fmtDate(x.wef)}. We applied them from the Act in the <a href="${esc(x.url)}" target="_blank" rel="noopener">Gazette of India</a>, because the official edition of 10 September 2026 does not have them yet. ${ours.length > 1 ? `Notes ${listAnd(ours.map(String))} are ours` : `Note ${ours[0]} is ours`}, in the edition's style. Earlier wording shows the edition's text.</div></div>`;
+}
 
 /* ================= search ================= */
 /* Everything runs on the reader's device. Words are split properly and reduced to their stem (Porter), so "dismissed" finds
@@ -656,7 +663,7 @@ function vHome() {
     <p class="lede">Every article in the official words, with a plain-English summary to help you understand it.</p>
     <button class="spot" type="button" data-search>${I.search}<span>Search articles, topics or questions</span><kbd>/</kbd></button>
     <div class="pills">${popular.map(([h, t]) => `<a class="pill" href="#${h}">${esc(t)}</a>`).join("")}</div>
-    <p class="asof">Text as on ${esc(CORE.meta.asOn)} · includes amendments up to the ${esc(CORE.meta.upTo.replace(/^Constitution \(/, "").replace(/\) Act/, " Act"))}</p>
+    <p class="asof">Text as on ${esc(CORE.meta.asOn)} · includes amendments up to the ${esc(CORE.meta.upTo.replace(/^Constitution \(/, "").replace(/\) Act/, " Act"))}${AMD.some(a => a.pe) ? ` · the ${listAnd(AMD.filter(a => a.pe).map(a => nth(a.n)))} applied by us from the Gazette` : ""}</p>
   </div></section>
   ${recent.length || saved.length ? `<section class="wrap"><div class="card" style="padding:14px 18px"><div class="resume">${saved.length ? `<span class="eyebrow">Saved</span>${saved.slice(0, 6).map(n => `<a class="pill" href="#art-${n}">Article ${n}</a>`).join("")}` : ""}${recent.length ? `<span class="eyebrow" style="margin-left:${saved.length ? 10 : 0}px">Continue reading</span>${recent.map(n => `<a class="pill" href="#art-${n}">Article ${n}</a>`).join("")}` : ""}</div></div></section>` : ""}
   <section class="wrap sec">
@@ -901,6 +908,14 @@ function scopeNotes(texts, loc, notes, whole) {
   (notes || []).forEach((f, i) => { if (!out[i + 1] && /^(The )?[A-Z][a-z]+ Schedule\b.*\b(added|ins|subs)/i.test(f)) out[i + 1] = { idx: [], where: "the whole Schedule", none: 1 }; });
   return out;
 }
+// an article changed after the official edition: the edition's notes are placed in the edition's text, which is where
+// their words are ("five hundred and thirty members", not the words our later note put inside them); ours in today's
+function noteScopesPE(t) {
+  if (!t.ed) return noteScopes(t);
+  const E = noteScopes({ ...t, p: t.ed.p, f: t.ed.f, h: t.ed.h }), out = noteScopes(t);
+  for (let k = 1; k <= t.ed.f.length; k++) { if (E[k]) out[k] = E[k]; else delete out[k]; }
+  return out;
+}
 function noteScopes(t) {
   const head = i => plain(t.p[i][1]).replace(/^[\[\]*\s]+/, "");
   const num = i => (head(i).match(/^\((\d+[A-Z]*)\)/) || [])[1];
@@ -916,7 +931,7 @@ function noteScopes(t) {
     return clause ? "clause (" + clause + ")" : "";
   };
   const out = scopeNotes(t.p.map(p => p[1]), loc, t.f, "the article");
-  (t.h || []).forEach(k => out[k] = { idx: [], where: "the heading" });
+  (t.h || []).forEach(k => out[k] = { idx: [], where: /\bfor arts?[.,]|\bfor articles?\b/.test(t.f[k - 1] || "") ? "the whole article" : "the heading" });
   return out;
 }
 function blockScopes(blocks, notes, noun = "paragraph") {
@@ -966,7 +981,7 @@ function vArt(r) {
   else {
     const SD = sdList("a", n), SDM = sdMarks(SD);
     const notices = t.f.map((f, i) => [i + 1, f]).filter(([, f]) => isNotice(f) && !(SD.length && /struck down|invalid|void|unconstitutional/i.test(f)));
-    const SC = noteScopes(t), pin = {};
+    const SC = noteScopesPE(t), pin = {};
     notices.forEach(([k]) => (SC[k] ? SC[k].idx : []).forEach(i => pin[i] = (pin[i] || []).concat(k)));
     const th = themeCtx && THEME_BY.get(themeCtx);
     const ti = th ? th.i.indexOf("art-" + n) : -1;
@@ -979,8 +994,9 @@ function vArt(r) {
     main += bsChip("art", n);
     main += sdBox(SD);
     if (notices.length) main += notices.map(([k, f]) => { const w = SC[k] && SC[k].where; return `<div class="notice">${I.alertc}<div><b>${w ? `Note on ${esc(w)}` : "Official note"}</b>${linkAmd(esc(f))}${w && !t.st ? `<br><button class="lnk" type="button" data-goto-fn="${k}">Show in the text</button>` : ""}</div></div>`; }).join("");
+    if (t.pe) main += peNotice(t);
     if (t.st) main += `<div class="status">${I.info}<div><b>Omitted.</b> ${linkAmd(esc(t.st.replace(/^Omitted\.?\s*/, "")))}</div></div>` + (VF[n] ? `<section class="block vsec" aria-labelledby="ot" style="margin-top:20px"><h2 id="ot">Earlier text</h2><div id="vbox"></div><div class="text vtext" id="vtext" hidden></div></section>` : "");
-    else { const CID = clauseIds(t.p), anyC = CID.some(Boolean); main += `<section class="block" aria-labelledby="ot" style="margin-top:20px"><div class="sechead"><h2 id="ot">Official text${anyC ? `<small class="chint">Select a clause to link to it or cite it</small>` : ""}</h2>${VF[n] ? vEntry(n) : ""}</div>${t.f && t.f.length ? `<p class="nhint">The numbers in the text open its official notes. Most record when and how it was changed.</p>` : ""}${VF[n] ? `<div id="vbox"></div><div class="text vtext" id="vtext" hidden></div>` : ""}<div class="text" id="text">${t.p.map(([l, s], i) => `${SDM.tag[i] || ""}<p class="l${Math.min(4, l)}${pin[i] || SDM.set.has(i) ? " noted" : ""}${CID[i] ? " hc" : ""}" data-i="${i}" data-l="${l}"${CID[i] ? ` data-c="${CID[i]}" id="c-${CID[i]}"` : ""} data-s="${SC ? Object.keys(SC).filter(k => SC[k].idx.includes(i)).join(" ") : ""}">${CID[i] ? `<button class="clk" type="button" data-clause="${CID[i]}" aria-label="Select ${clauseCite(n, CID[i])}">${I.link}</button>` : ""}${rich(s, "art", HL)}</p>`).join("")}</div></section>`; }
+    else { const CID = clauseIds(t.p), anyC = CID.some(Boolean); main += `<section class="block" aria-labelledby="ot" style="margin-top:20px"><div class="sechead"><h2 id="ot">Official text${anyC ? `<small class="chint">Select a clause to link to it or cite it</small>` : ""}</h2>${VF[n] ? vEntry(n) : ""}</div>${t.f && t.f.length ? `<p class="nhint">${t.our ? "The numbers in the text open its notes: the official ones, and ours in blue for the " + nth(t.pe.act) + " Amendment." : "The numbers in the text open its official notes."} Most record when and how it was changed.</p>` : ""}${VF[n] ? `<div id="vbox"></div><div class="text vtext" id="vtext" hidden></div>` : ""}<div class="text" id="text">${t.p.map(([l, s], i) => `${SDM.tag[i] || ""}<p class="l${Math.min(4, l)}${pin[i] || SDM.set.has(i) ? " noted" : ""}${CID[i] ? " hc" : ""}" data-i="${i}" data-l="${l}"${CID[i] ? ` data-c="${CID[i]}" id="c-${CID[i]}"` : ""} data-s="${SC ? Object.keys(SC).filter(k => SC[k].idx.includes(i)).join(" ") : ""}">${CID[i] ? `<button class="clk" type="button" data-clause="${CID[i]}" aria-label="Select ${clauseCite(n, CID[i])}">${I.link}</button>` : ""}${ourNotes(rich(s, "art", HL), t)}</p>`).join("")}</div></section>`; }
     main += bsBox("art", n);
     main += timelineHTML(t.f, SC, t.fh, t.h, "art", t.fa, n);
     const themes = THEMES_OF.get("art-" + n) || [];
@@ -997,7 +1013,7 @@ function vArt(r) {
       <nav class="crumbs" aria-label="Breadcrumb"><a href="#contents">Contents</a>${I.chev}<a href="#part-${Pt.n}">Part ${Pt.n}</a>${C.n ? I.chev + `<span>Chapter ${C.n}</span>` : ""}${S.t ? I.chev + `<span>${esc(S.t)}</span>` : ""}</nav>
       <header class="ahead">
         <div class="an art-n"><span class="anl">Article</span><span class="ann">${n}</span>${a.o ? '<span class="tag o">Omitted</span>' : ""}</div>
-        <h1>${esc(a.t.replace(/\.$/, ""))}${t && t.h && t.h.length ? `<span class="hfn">${fnBtns(t.h)}</span>` : ""}</h1>
+        <h1>${esc(a.t.replace(/\.$/, ""))}${t && t.h && t.h.length ? `<span class="hfn">${ourNotes(fnBtns(t.h), t)}</span>` : ""}</h1>
         <div class="acts">
           <button class="btn sidebtn" type="button" data-side>${I.list} Contents</button>
           <button class="btn" type="button" data-save="${esc(n)}" aria-pressed="${saved}" aria-label="${saved ? "Saved" : "Save"}">${saved ? I.bookmarkF : I.bookmark}<span class="bl">${saved ? "Saved" : "Save"}</span></button>
@@ -1121,9 +1137,9 @@ function vAmend(r) {
   const tags = Object.entries(tagCount).sort((a, b) => b[1] - a[1]).slice(0, 10).map(x => x[0]);
   const decs = [...new Set(AMD.map(a => Math.floor(a.y / 10) * 10))];
   const list = AMD.filter(a => amdFilter === "all" || a.tags.includes(amdFilter) || String(Math.floor(a.y / 10) * 10) === amdFilter).slice().reverse();
-  const NC = AMD.filter(a => a.nc).length;
+  const NC = AMD.filter(a => a.nc).length, PEA = AMD.filter(a => a.pe);
   return `<section class="wrap col" style="--col:920px">
-    <div class="ph"><h1 class="lt">Amendments</h1><p class="sub">The official text records each change in a note under the provision it changed. Parliament has passed ${AMD.length} Constitution Amendment Acts. The official notes mention ${AMD.length - NC} of them. The other ${NC} made changes that were later replaced or ran out, so no official note mentions them; they are marked below with what happened and the official source used. The line under each Act is in plain words: our summary of what it did, written from the Act itself, not the legal text.</p></div>
+    <div class="ph"><h1 class="lt">Amendments</h1><p class="sub">The official text records each change in a note under the provision it changed. Parliament has passed ${AMD.length} Constitution Amendment Acts. The official notes mention ${AMD.length - NC - PEA.length} of them. Of the rest, ${NC} made changes that were later replaced or ran out, so no official note mentions them; they are marked below with what happened and the official source used.${PEA.length ? ` The ${listAnd(PEA.map(a => nth(a.n)))} came into force after the official edition of 10 September 2026, so we applied ${PEA.length > 1 ? "them" : "it"} to the text from the Gazette of India, with notes of our own.` : ""} The line under each Act is in plain words: our summary of what it did, written from the Act itself, not the legal text.</p></div>
     ${nextTeaser()}
     <div class="seg2" role="group" aria-label="Chart view"><button type="button" data-amv="year" aria-pressed="${amdView === "year"}">By year</button><button type="button" data-amv="size" aria-pressed="${amdView === "size"}">By size</button></div>
     <div class="card chart" style="margin-bottom:18px">${amdChartNow(r.id)}</div>
@@ -1133,6 +1149,7 @@ function vAmend(r) {
       <div class="no">${nth(a.n)}<small>${a.y}</small></div>
       <div><h2>The Constitution (${ordw(a.n)} Amendment) Act, ${a.y}</h2><p>${lx(a.h)}</p>
         ${a.nc ? `<div class="gone"><b>What happened to it</b><p>${lx(a.what)}</p><p class="src">Source: ${a.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</p></div>` : ""}
+        ${a.pe ? `<div class="gone"><b>After the official edition</b><p>It came into force after the official edition of 10 September 2026. We applied it to the text from the Act, with notes of our own, until a new edition is published.</p><p class="src">Source: ${a.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join(" · ")}</p></div>` : ""}
         <div class="meta">${a.nc ? `<span class="tag nc">Not in the official notes</span>` : ""}${a.wef ? (a.wl === "Assent" ? `<span class="tag nc">Never in force</span><span class="tag">Assent ${fmtDate(a.wef)}</span>` : `<span class="tag g">${a.wl || "In force"} ${fmtDate(a.wef)}</span>`) : ""}${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}${a.nc ? "" : `<span class="tag n">${a.refs.length} provision${a.refs.length > 1 ? "s" : ""}</span>`}</div>
         <details data-amd="${a.n}"${r.id === a.n ? " open" : ""}><summary>${a.nc ? "Where to look today" : "Provisions changed"}</summary>${r.id === a.n ? amdRefs(a) : ""}</details>
       </div></article>`).join("") || `<div class="empty">No amendments match this filter.</div>`}</div>
@@ -1616,7 +1633,7 @@ function timelineHTML(f, sc, fh, hn, kind, fa, n) {   // n: the article (or "Pre
   const item = it => {
     const lab = it.v === "art" ? (kind === "art" ? "This article was added" : "Added") : VERB[it.v] || "Changed";
     const old = (it.o && it.nw ? `<span class="old">“${esc(it.o)}” became “${esc(it.nw)}”</span>` : it.o ? `<span class="old">${it.v === "omit" ? "Removed wording" : "Earlier wording"}: “${esc(it.o)}”</span>` : it.nw ? `<span class="old">New wording: “${esc(it.nw)}”</span>` : "") + (it.fix ? `<span class="old">${esc(it.fix)}</span>` : "");
-    const src = it.sec ? `<a class="actsrc" href="${SITE_URL}${esc(it.pdf)}" target="_blank" rel="noopener" aria-label="${typeof it.act === "number" ? `Section ${esc(it.sec)} of the ${nth(it.act)} Amendment Act` : `${esc(it.chip)}: ${esc(it.act)}`} (official copy, opens a PDF)">${it.chip ? esc(it.chip) : `s.\u00a0${esc(it.sec)} of the Act`}</a>` : `<button class="fn" type="button" data-fn="${it.k}" aria-label="Official note ${it.k}" aria-expanded="false">${it.k}</button>`;
+    const src = it.sec ? `<a class="actsrc" href="${SITE_URL}${esc(it.pdf)}" target="_blank" rel="noopener" aria-label="${typeof it.act === "number" ? `Section ${esc(it.sec)} of the ${nth(it.act)} Amendment Act` : `${esc(it.chip)}: ${esc(it.act)}`} (official copy, opens a PDF)">${it.chip ? esc(it.chip) : `s.\u00a0${esc(it.sec)} of the Act`}</a>` : ourNotes(`<button class="fn" type="button" data-fn="${it.k}" aria-label="Official note ${it.k}" aria-expanded="false">${it.k}</button>`, n && n !== "Preamble" ? artText(n) : null);
     // a note that records no change of words (239A: "made applicable to" Jammu and Kashmir) names no place
     return `<li><span class="vb v-${it.v}">${lab}</span>${it.v === "art" || it.v === "other" ? "" : it.w ? `<span class="whr">${esc(it.w)}</span>` : where(it.k, it.early)}${src}${old}</li>`;
   };
@@ -1630,10 +1647,12 @@ function timelineHTML(f, sc, fh, hn, kind, fa, n) {   // n: the article (or "Pre
   // other Acts and Orders that changed the article (a step can name two, "State of Mizoram Act, 1986 and State of ... Act, 1986")
   const nOther = new Set((fa || []).filter(x => typeof x[0] !== "number").flatMap(x => String(x[0]).split(/(?<=, \d{4}) and /))).size;
   const fromActs = [nActs ? (nActs === 1 ? "one Amendment Act" : nActs + " Amendment Acts") : "", nOther ? (nOther === 1 ? "one other law" : nOther + " other laws") : ""].filter(Boolean).join(" and ");
-  return `<section class="block" aria-labelledby="hh"><h2 id="hh">History <small>Built from ${f.length ? `the ${f.length} official note${f.length > 1 ? "s" : ""}${fromActs ? (fromActs.includes(" and ") ? ", " : " and ") + fromActs : ""}` : fromActs}</small></h2>
+  const ourK = (n && n !== "Preamble" && artText(n) && artText(n).our) || [], nOff = f.length - ourK.length;
+  const fromNotes = (nOff ? `the ${nOff} official note${nOff > 1 ? "s" : ""}` : "") + (ourK.length ? `${nOff ? " and " : ""}${ourK.length} note${ourK.length > 1 ? "s" : ""} of ours` : "");
+  return `<section class="block" aria-labelledby="hh"><h2 id="hh">History <small>Built from ${f.length ? `${fromNotes}${fromActs ? (fromActs.includes(" and ") ? ", " : " and ") + fromActs : ""}` : fromActs}</small></h2>
     ${vf ? `<p class="tl-hint">Tap a year to read the text as it stood after that change.</p>` : ""}<ol class="tline">${root}${list.map(e => `<li class="ev${e.court ? " court" : ""}">${e.court ? `<span class="yr">${e.yr || "·"}</span>` : yr(e.sort, e.yr || "·")}<div><div class="eh"><b>${e.court ? "Declared invalid by the Supreme Court" : actLabel(e.act)}</b><span>${e.court ? "" : esc(e.when)}</span></div><ul>${e.items.map(item).join("")}</ul></div></li>`).join("")}</ol>
     ${other.length ? `<p class="tl-other">Other official notes: ${other.map(k => `<button class="fn" type="button" data-fn="${k}" aria-label="Official note ${k}" aria-expanded="false">${k}</button>`).join(" ")}</p>` : ""}
-    ${f.length ? `<details class="allnotes"><summary>All official notes, word for word</summary>${histHTML(f, sc).replace(/^<section[^>]*><h2[^>]*>.*?<\/h2>/, "").replace(/<\/section>$/, "")}</details>` : ""}
+    ${f.length ? `<details class="allnotes"><summary>${ourK.length ? "All notes, word for word" : "All official notes, word for word"}</summary>${histHTML(f, sc).replace(/^<section[^>]*><h2[^>]*>.*?<\/h2>/, "").replace(/<\/section>$/, "").replace(/<li id="fn-(\d+)"><span>\d+<\/span><div><span class="when">/g, (m, k) => ourK.includes(+k) ? `<li id="fn-${k}"><span class="our">${k}</span><div><span class="when">Our note, not in the official edition · ` : m)}</details>` : ""}
   </section>`;
 }
 
@@ -1710,7 +1729,7 @@ function vBanner(n) {
   if (!v.p) return `<div class="ban na" role="status"><div><b>We could not rebuild the text from ${esc(vRange(n, i))}</b>, ${esc(vBy(n, i))}.<small>The official notes and the Amendment Acts we hold do not record all of its wording for this period.${hist}</small></div></div>`;
   const plain = vOmitted(n), marked = !plain && v.p.some(p => p[1].some(r => r[1] === 1)), carets = !plain && v.p.some(p => p[1].some(r => r[1] === 2));
   const how = [marked ? "words that differ from today's are marked" : "", carets ? "a + shows where words were added later (tap it to see them)" : ""].filter(Boolean).join(", and ");
-  return `<div class="ban" role="status"><div><b>The text as it stood from ${esc(vRange(n, i))}</b>, ${esc(vBy(n, i))}.${how ? " " + how.charAt(0).toUpperCase() + how.slice(1) + "." : ""}<small>Rebuilt by us from the text as adopted and the Amendment Acts. Not an official text.${sd}${hist}</small></div></div>`;
+  return `<div class="ban" role="status"><div><b>The text as it stood from ${esc(vRange(n, i))}</b>, ${esc(vBy(n, i))}.${how ? " " + how.charAt(0).toUpperCase() + how.slice(1) + "." : ""}<small>${(() => { const at = n !== "Preamble" && artText(n); return at && at.pe && i === 1 ? `This is the text of the official edition of 10 September 2026, as printed. Today's text adds the ${nth(at.pe.act)} Amendment, applied by us from the Act.` : "Rebuilt by us from the text as adopted and the Amendment Acts. Not an official text."; })()}${sd}${hist}</small></div></div>`;
 }
 // draw the way in, or the card, the banner and the earlier text, for the page on screen
 function vDraw() {
@@ -1845,10 +1864,11 @@ function vAbout() {
     <div class="card prose">
       <h2>The official text</h2>
       <p>Every article, heading, Schedule and official note comes from <b>The Constitution of India [As on ${esc(CORE.meta.asOn)}]</b>, published by the Legislative Department, Ministry of Law and Justice, Government of India. It includes every amendment up to the ${esc(CORE.meta.upTo)}. We changed only the layout, so it reads well on a screen. Where the official text marks a later change in square brackets with an official note, we keep both. For any legal purpose, rely on the official publication.</p>
+      ${AMD.some(a => a.pe) ? `<p><b>Amendments since that edition.</b> ${listAnd(AMD.filter(a => a.pe).map(a => `The <a href="#amend-${a.n}">${nth(a.n)} Amendment</a> came into force on ${fmtDate(a.wef)}`))}, after the edition was published. So the text does not go out of date, we applied its changes ourselves, word for word from the Act as printed in the Gazette of India, to the articles it changed: ${listAnd(AMD.filter(a => a.pe).flatMap(a => a.refs).map(x => x.replace(/^a:/, "")))}. Each change carries a note of ours in the edition's style, shown in blue and labelled as ours, and each of those articles says so at the top. Our copy of the Act was transcribed from the Gazette's page images and checked against them, and every change was checked by program against that copy. The edition's own notes stay as published; where a later change replaced the words one of them marked, the note says so. When the Legislative Department publishes a new edition, we will move to it.</p>` : ""}
       <h2>What we added</h2>
       <p>These are not part of the Constitution. They are there to help you read it, and are labelled where they appear. There are three kinds of content here:</p>
       <ul>
-        <li><b>The official text</b>, exactly as published. It carries no label.</li>
+        <li><b>The official text</b>, exactly as published. It carries no label. Changes from amendments made after the edition are applied by us from the Acts and marked as ours, as explained above.</li>
         <li><b>Our plain-words help</b>: summaries, themes, the glossary, the line under each amendment, and the history and earlier wording of each article. It is marked <i>In plain words</i> where it sits next to the text.</li>
         <li><b>Our analysis</b>: the basic structure estimates and the forecast of the next amendment. It is built from official sources and cites them, but it is our judgement, so it always carries the label ${ANA}. The Supreme Court's own rulings on those pages are not our analysis, and are not labelled.</li>
       </ul>
@@ -1858,13 +1878,13 @@ function vAbout() {
         <li><b>Themes</b>, which group related provisions by subject. The grouping is ours.</li>
         <li><b>Connections</b> between articles, found by reading where one article's text names another.</li>
         <li><b>History</b> on each article, built from its official notes: which Act changed what, when, and the earlier wording where the note gives it. The official edition usually keeps a note only for the latest change, so where an earlier change has no note we took it from the Amendment Act itself, and the timeline names the Act's section and links to our copy of it. The full notes are always one tap away.</li>
-        <li><b>The text as it stood</b>: on each article that has changed, and on the Preamble, “Earlier wording” shows how its text read at every earlier time. Words that differ from today's text are marked, and a small + shows where today's text has words added since (tap it to see them). We rebuilt each one ourselves by undoing the recorded changes on today's text, newest first, using the wording the official notes and the Amendment Acts give. We then checked the result word by word against the text as adopted, as printed in the Gazette of India of 26 November 1949, and each change against the words of its Act. Every passage of the 1950 text and of the Amendment Acts that these versions use was read against the page images of the Gazette and of the Acts' own copies, and independent reviewers have checked over half of the versions against the same sources. Words that no amendment changed are shown as today's official edition prints them. Where the notes and Acts we hold do not give all the wording for a period, that version is marked as not available. These earlier versions are not an official text.</li>
+        <li><b>The text as it stood</b>: on each article that has changed, and on the Preamble, “Earlier wording” shows how its text read at every earlier time. Words that differ from today's text are marked, and a small + shows where today's text has words added since (tap it to see them). We rebuilt each one ourselves by undoing the recorded changes on today's text, newest first, using the wording the official notes and the Amendment Acts give. We then checked the result word by word against the text as adopted, as printed in the Gazette of India of 26 November 1949, and each change against the words of its Act. Every passage of the 1950 text and of the Amendment Acts that these versions use was read against the page images of the Gazette and of the Acts' own copies, and independent reviewers have checked over half of the versions against the same sources. Words that no amendment changed are shown as today's official edition prints them. Where the notes and Acts we hold do not give all the wording for a period, that version is marked as not available.${AMD.some(a => a.pe) ? " For articles changed after the official edition, the earlier versions start from the edition's own text, and the step from it to today's text is checked against the Act." : ""} These earlier versions are not an official text.</li>
         <li><b>The glossary</b> quotes the Constitution's own definitions. Only the grouping and links are ours.</li>
         <li><b>Facts and charts</b>, counted directly from the official text.</li>
         <li><b>The next amendment</b>, our estimate of when the Constitution may next be amended and on what, from the Bills in Parliament, the Constitution's own deadlines and the record of past amendments. When an amendment is partway through, it shows each stage it has passed, from the votes in Parliament to ratification by the States (with the sittings States have set to vote on it), the President's assent and the date it comes into force, with the official record for each. <a href="#next-amendment">See the forecast and its method</a>.</li>
       </ul>
       <h2>Amendments</h2>
-      <p>Parliament has passed ${AMD.length} Constitution Amendment Acts. Dates and changes come from the official notes. ${NC} Acts are no longer mentioned in any official note, because what they changed was later replaced or ran out. For those we used the Legislative Department's own Act texts and the National Portal of India, linked on the <a href="#amendments">Amendments</a> page. The line under each Act is ours, in plain words: what the Act did, written from its own text and checked against it by a second reader.</p>
+      <p>Parliament has passed ${AMD.length} Constitution Amendment Acts. Dates and changes come from the official notes${AMD.some(a => a.pe) ? `, and for the ${listAnd(AMD.filter(a => a.pe).map(a => nth(a.n)))}, which came after the edition, from the Act and its commencement notification in the Gazette of India` : ""}. ${NC} Acts are no longer mentioned in any official note, because what they changed was later replaced or ran out. For those we used the Legislative Department's own Act texts and the National Portal of India, linked on the <a href="#amendments">Amendments</a> page. The line under each Act is ours, in plain words: what the Act did, written from its own text and checked against it by a second reader.</p>
       <h2>The basic structure</h2>
       <p>The Supreme Court's rulings, and the provisions marked Decided by the Supreme Court, come only from the Court's judgments themselves, checked against the judges' own words, and from the official notes. Each ruling and feature cites the judgment's official law report (Supreme Court Reports) and the page or paragraph relied on. The likelihood given to every other provision is our own estimate, not a ruling, and the <a href="#basic-structure-method">method is set out in full</a>. It is analysis for readers, not legal advice.</p>
       <h2>What stays on your device</h2>
@@ -2115,7 +2135,8 @@ function gotoNote(k) {
 function openPop(btn) {
   const k = +btn.dataset.fn, notes = notesFor();
   if (!notes || !notes[k - 1]) return;
-  showPop(btn, "Official note " + k, `<b>Official note ${k}</b>${linkAmd(linkArts(esc(notes[k - 1])))}`);
+  const at = route.name === "art" ? artText(route.id) : null, ours = at && at.our && at.our.includes(k), gone = at && at.gone && at.gone.includes(k);
+  showPop(btn, (ours ? "Our note " : "Official note ") + k, `<b>${ours ? "Our note" : "Official note"} ${k}</b>${linkAmd(linkArts(esc(notes[k - 1])))}${ours ? `<span class="tsrc">Not in the official edition: added by us, in its style, from the Act in the <a href="${esc(at.pe.url)}" target="_blank" rel="noopener">Gazette of India</a>.</span>` : ""}${gone ? `<span class="tsrc">The ${nth(at.pe.act)} Amendment replaced the words this note marked, so the note no longer has a number in the text.</span>` : ""}`);
 }
 function openTerm(btn) {
   const x = TERM_BY.get(btn.dataset.term); if (!x) return;

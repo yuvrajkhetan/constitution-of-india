@@ -1,3 +1,4 @@
+const AMDMAX = Math.max(...JSON.parse(require('fs').readFileSync(__dirname + '/site/core.json', 'utf8')).amd.map(a => a.n));   // the newest Amendment Act on the site
 const { chromium, devices } = require('playwright');
 const core = require('./site/core.json');
 const text = require('./site/text.json');
@@ -13,7 +14,7 @@ function valid(h) {
   if ((m = x.match(/^sch-([A-Z]+)(?:-b(\d+))?$/))) { const s = text.s[m[1]]; return !!s && (!m[2] || +m[2] < s.b.length); }
   if ((m = x.match(/^part-(.+)$/))) return core.parts.some(p => p.n === m[1]);
   if ((m = x.match(/^theme-(.+)$/))) return core.themes.some(t => t.id === m[1]);
-  if ((m = x.match(/^amend-(\d+)$/))) return +m[1] >= 1 && +m[1] <= 106;
+  if ((m = x.match(/^amend-(\d+)$/))) return +m[1] >= 1 && +m[1] <= AMDMAX;
   if ((m = x.match(/^basic-structure-(.+)$/))) return FEAT.has(m[1]) || ['method', 'struck'].includes(m[1]);
   if ((m = x.match(/^g-(.+)$/))) return GL.has(m[1]);
   return false;
@@ -24,7 +25,7 @@ function valid(h) {
   core.parts.forEach(p => routes.push('#part-' + p.n));
   core.sch.forEach(s => routes.push('#sch-' + s.k));
   core.themes.forEach(t => routes.push('#theme-' + t.id));
-  [1, 7, 42, 44, 99, 106].forEach(n => routes.push('#amend-' + n));
+  [1, 7, 42, 44, 99, 106, AMDMAX].filter((n, i, xs) => xs.indexOf(n) === i).forEach(n => routes.push('#amend-' + n));
   // each article's oldest version, opened from its link (the text as it stood)
   Object.entries(core.vf || {}).forEach(([n, f]) => routes.push((n === 'Preamble' ? '#preamble' : '#art-' + n) + '@' + f[f.length - 1].slice(0, 4)));
   const b = await chromium.launch();
