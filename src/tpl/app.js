@@ -1366,14 +1366,22 @@ function vBS(r) {
 const gref = a => { const m = a.match(/^s:([A-Z]+):(\d+)$/); return m ? `<a href="#sch-${m[1]}-b${m[2]}">${schName(m[1])}</a>` : `<a href="#art-${a}">Article ${a}</a>`; };
 function vGlossary(r) {
   if (!TEXT) return `<section class="wrap"><div class="ph"><h1 class="lt">Glossary</h1></div>${textErr ? errBox() : loadBox()}</section>`;
-  const G = TEXT.g, letters = [...new Set(G.map(([t]) => t.replace(/^(the|an?)\s+/i, "").charAt(0).toUpperCase()))].sort();
+  /* one A to Z list: the Constitution's own definitions (no label) and our plain-words explanations (labelled), merged where they name the same term */
+  const G = TEXT.g, key = t => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(), sortKey = t => key(t.replace(/^(the|an?)\s+/i, ""));
+  const E = new Map();
+  G.forEach(([t, defs]) => E.set(key(t), { t, defs, x: null }));
+  TERMS.forEach(x => { const e = E.get(key(x.t)); if (e) e.x = x; else E.set(key(x.t), { t: x.t, defs: null, x }); });
+  const all = [...E.values()].sort((p, q) => sortKey(p.t).localeCompare(sortKey(q.t)));
   const byL = {};
-  G.forEach(g => { const L = g[0].replace(/^(the|an?)\s+/i, "").charAt(0).toUpperCase(); (byL[L] = byL[L] || []).push(g); });
+  all.forEach(e => { const L = sortKey(e.t).charAt(0).toUpperCase(); (byL[L] = byL[L] || []).push(e); });
+  const letters = Object.keys(byL).sort();
+  const official = defs => { const grp = new Map(); defs.forEach(([a, d]) => { const k = d.toLowerCase().replace(/[^a-z]/g, ""); if (!grp.has(k)) grp.set(k, [d, []]); grp.get(k)[1].push(a); }); return [...grp.values()].map(([d, refs]) => `<div class="gdef"><div class="grefs">${refs.map(gref).join("")}</div><p>${linkArts(esc(d))}</p></div>`).join(""); };
+  const ours = x => `<div class="gours" id="term-${x.id}"><span class="glb">In plain words</span><p class="gplain">${esc(x.d)}</p>${x.list ? `<dl class="tl">${x.list.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : ""}<p class="tsrc">${termSrc(x)}. Our wording, not the Constitution's.</p></div>`;
   return `<section class="wrap col">
-    <div class="ph"><h1 class="lt">Glossary</h1><p class="sub">${G.length} terms the Constitution defines for itself, in its Articles and Schedules, with the definition in its own words and where it appears.</p></div>
+    <div class="ph"><h1 class="lt">Glossary</h1><p class="sub">${G.length} terms the Constitution defines for itself, quoted in its own words with where each appears, and ${TERMS.length} terms we explain in plain words, marked as ours. All in one list, A to Z.</p></div>
     <div class="toolbar"><label class="filter" style="flex:1">${I.search}<span class="sr">Filter terms</span><input id="gfilter" type="search" placeholder="Filter terms" autocomplete="off"></label></div>
-    <nav class="az" aria-label="Jump to letter">${TERMS.length ? `<a href="#glossary" data-jump="gl-terms" class="azw">Plain words</a>` : ""}${letters.map(L => `<a href="#glossary" data-jump="gl-${L}">${L}</a>`).join("")}</nav>
-    <div id="gl">${TERMS.length ? `<h2 class="gl-letter" id="gl-terms">Explained in plain words</h2><div class="group">${TERMS.map(x => `<div class="gterm" id="term-${x.id}" data-f="${esc(x.t.toLowerCase())}"><h3>${esc(x.t)}</h3><p class="gplain">${esc(x.d)}</p>${x.list ? `<dl class="tl">${x.list.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : ""}<p class="tsrc">${termSrc(x)}. Our wording, not the Constitution's.</p></div>`).join("")}</div>` : ""}${letters.map(L => `<h2 class="gl-letter" id="gl-${L}">${L}</h2><div class="group">${byL[L].map(([t, defs]) => { const grp = new Map(); defs.forEach(([a, d]) => { const k = d.toLowerCase().replace(/[^a-z]/g, ""); if (!grp.has(k)) grp.set(k, [d, []]); grp.get(k)[1].push(a); }); return `<div class="gterm" data-f="${esc(t.toLowerCase())}" id="g-${esc(t.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}"><h3>${esc(t)}</h3>${[...grp.values()].map(([d, refs]) => `<div class="gdef"><div class="grefs">${refs.map(gref).join("")}</div><p>${linkArts(esc(d))}</p></div>`).join("")}</div>`; }).join("")}</div>`).join("")}</div>
+    <nav class="az" aria-label="Jump to letter">${letters.map(L => `<a href="#glossary" data-jump="gl-${L}">${L}</a>`).join("")}</nav>
+    <div id="gl">${letters.map(L => `<h2 class="gl-letter" id="gl-${L}">${L}</h2><div class="group">${byL[L].map(e => `<div class="gterm" data-f="${esc(e.t.toLowerCase())}" id="g-${esc(e.t.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}"><h3>${esc(e.t)}</h3>${e.defs ? official(e.defs) : ""}${e.x ? ours(e.x) : ""}</div>`).join("")}</div>`).join("")}</div>
   </section>`;
 }
 
