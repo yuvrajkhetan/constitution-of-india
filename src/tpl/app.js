@@ -350,7 +350,7 @@ function rich(s, ctx, hl) {
 const plain = s => s.replace(/\{\d+\}/g, "").replace(/\s+/g, " ").trim();
 /* a long dash stays on the line of the word before it ("in—", "Explanation.—"): browsers may otherwise break before
    it and leave the dash alone at the start of a line. A word joiner (U+2060) forbids that break; it is invisible */
-const noDashBreak = h => h.replace(/(?<=\S)—/g, "\u2060—");
+const noDashBreak = h => h.replace(/(?<=\S)—/g, "\u2060—").replace(/ —/g, "\u00a0—");
 const fnBtns = (h) => (h || []).map(k => `<button class="fn" type="button" data-fn="${k}" aria-label="Official note ${k}" aria-expanded="false">${k}</button>`).join("");
 /* changes in force after the official edition (data/post_edition.json): our notes carry their own label */
 const ourNotes = (h, t) => t && t.our ? h.replace(/class="fn" type="button" data-fn="(\d+)" aria-label="Official note \1"/g, (m, k) => t.our.includes(+k) ? `class="fn our" type="button" data-fn="${k}" aria-label="Our note ${k}"` : m) : h;
