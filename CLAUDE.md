@@ -39,11 +39,13 @@ node make_icons.js && python3 build_site.py     # only when the mark, favicon (t
 ./serve.sh                    # serves src/site on 8765 and 8766
 bash check.sh "#art-21"       # every pre-live check in parallel (about a minute): test.py (official text vs src/source, regression, search sets), qa_crawl.js (every page on 5 devices: errors, sideways scroll, missing headings, summaries or bodies, broken links) and Lighthouse on the pages named; exits 1 if any fails
 bash check.sh --ship "#next-amendment"   # the same, then pushes the working branch and main once everything passes (commit first)
-node gaps.js                  # spacing: the gap between neighbouring blocks on each page, desktop and phone
+node spacing.js               # visible spacing (ink to ink) on 17 pages, desktop and phone, against audit/spacing_baseline.json; check.sh runs it and fails on any moved or new gap
+node spacing.js --accept      # after a deliberate layout change: look at the pages on phone and desktop first, then accept the new gaps
+node gaps.js                  # box gaps between neighbouring blocks, for finding which rule causes a gap
 node rows_flush.js            # rows in rounded cards sit flush with the card edges, so highlights fill the corners
 ```
 
-Before pushing: tests pass, no console errors, no horizontal scroll at 320px, Lighthouse accessibility 100. `check.sh` checks all of these.
+Before pushing: tests pass, no console errors, no horizontal scroll at 320px, spacing matches its baseline, Lighthouse accessibility 100. `check.sh` checks all of these. Spacing rules often depend on what comes right before an element (`.ph+.sec`), so putting anything new between blocks can silently change a gap: `spacing.js` exists to catch that.
 
 ## Roadmap
 
