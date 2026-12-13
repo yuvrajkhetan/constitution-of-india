@@ -943,7 +943,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;border-radius:6px;backgr
 /* ---- about ---- */
 .prose{padding:clamp(20px,3.4vw,34px)}
 .prose h2{font-family:var(--display);font-size:21px;margin:26px 0 8px}.prose h2:first-child{margin-top:0}
-.prose p,.prose li{color:var(--label-2);line-height:1.6}.prose ul{padding-left:20px}.prose li{margin-bottom:8px}
+.prose p,.prose li{color:var(--label-2);line-height:1.6}.prose p+p{margin-top:12px}.prose ul{padding-left:20px}.prose li{margin-bottom:8px}
 .prose a{color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 #view p a.xr,#view li a.xr{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px}
 /* ---- reading speed ---- */

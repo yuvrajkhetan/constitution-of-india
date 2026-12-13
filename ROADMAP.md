@@ -13,9 +13,8 @@ Last updated: 29 November 2026.
 
 | # | Item | Type | Size | Why it ranks here |
 |---|---|---|---|---|
-| 1 | **Corrections note** on the About page: what was fixed in the official text and when (for example, November 2026: seven States restored to the First Schedule, Third Schedule oaths, missing official notes; the 102nd Amendment date on Article 366), and the one misprint we correct (Form IV). Also: Article 194's note 1 dates the 44th Amendment's s. 45 cancellation 19 June 1979, while seven other notes on the same section give 20 June 1979; at the owner's choice (28 November 2026) the history shows 20 June with a line explaining why, and the note stays as printed | Feature | S | Being open about fixes builds trust in an unofficial reader |
-| 2 | **"Report an error" link** on every article and Schedule page (pre-filled email or GitHub issue naming the page) | Feature | S | Turns readers into a second line of checking |
-| 3 | **Be found by search engines** (proposed 8 December 2026; owner to decide): a real address and pre-rendered HTML for every article, Part, Schedule, amendment, theme and glossary term (about 800 pages, old # links redirected), a sitemap and robots.txt, Google Search Console and Bing Webmaster Tools, and Legislation and BreadcrumbList structured data. Today every page sits after a #, so search engines see one page | Feature | L, with screenshots | The site's plain-words help is unique, but search engines cannot see it |
+| 1 | **"Report an error" link** on every article and Schedule page (pre-filled email or GitHub issue naming the page) | Feature | S | Turns readers into a second line of checking |
+| 2 | **Be found by search engines** (proposed 8 December 2026; owner to decide): a real address and pre-rendered HTML for every article, Part, Schedule, amendment, theme and glossary term (about 800 pages, old # links redirected), a sitemap and robots.txt, Google Search Console and Bing Webmaster Tools, and Legislation and BreadcrumbList structured data. Today every page sits after a #, so search engines see one page | Feature | L, with screenshots | The site's plain-words help is unique, but search engines cannot see it |
 
 ## High value, bigger
 
@@ -46,14 +45,14 @@ Last updated: 29 November 2026.
 
 ## Watch list
 
-Developments to act on when they happen, checked 27 November 2026. Official sources only (sansad.in, PIB, the Gazette, the Supreme Court's own site).
+Developments to act on when they happen, checked 13 December 2026. Official sources only (sansad.in, PIB, the Gazette, the Supreme Court's own site, State Legislature records). The weekly forecast review checks these.
 
-- **Parliament, 30 November to 3 December 2026** (further sittings of the Monsoon Session): the Constitution (132nd Amendment) Bill, 2026 and the Delimitation (Second) Bill, 2026 are listed for 30 November. The Joint Committees on the 129th and 130th Bills report by the first day of the last week of the Winter Session, 2026, which has not been summoned. No official word yet on Ladakh (Article 371K) or Jammu and Kashmir statehood.
-- **Ladakh, proposed Article 371K** (Home Ministry proposal, September 2026): add to the forecast if a Bill is introduced.
-- **Jammu and Kashmir statehood** (Assembly resolution, 28 September 2026): a Reorganisation Act would change the First Schedule and Fourth Schedule by ordinary law, and the next official edition would carry it.
-- **Supreme Court**: the challenge to the Election Commission appointments law sent to a Constitution Bench (23 September 2026; touches "free and fair elections"); the Sabarimala nine-judge reference (reserved 14 May 2026; Articles 25 and 26); the plea against delaying women's reservation (Article 334A). Any ruling striking down an amendment goes into `struck.json` and `bs_settled.json`.
-- **L. Chandra Kumar link**: https://api.sci.gov.in/jonew/judis/19912.pdf is the Supreme Court's own copy (owner confirmed, 28 November 2026) but the PDF does not load yet. Recheck now and then; when it loads, add it to `LCK` in `bs_settled.json`.
-- **Next English edition**: the Legislative Department's 26 November 2026 release covered the 22 Eighth Schedule languages only; the latest English edition is still "As on 10th September, 2026".
+- **Delimitation Commission** under the Delimitation Act, 2026 (in force 12 December 2026): its constitution by notification, members and orders. Its orders will change seat numbers that the forecast and some summaries mention.
+- **Parliament, 21 to 30 December 2026** (Ninth Session of the Lok Sabha, 272nd of the Rajya Sabha): any new Constitution Amendment Bill; reports or extensions of the Joint Committees on the 129th and 130th Amendment Bills.
+- **A new official edition** of the Constitution from the Legislative Department: move to it and check our applied 107th Amendment against it word for word (CLAUDE.md, Rules (3)).
+- **Court challenges** to the 107th Amendment, the Delimitation Act, 2026 or Article 334A, on the Supreme Court's own site.
+- **Kerala's official record** of its 10 December vote on the 107th Amendment Bill (news says rejected), for the record only: the Act is already in force.
+- **Jammu and Kashmir statehood** (Assembly resolution, 28 September 2026): a Reorganisation Act would change the First and Fourth Schedules by ordinary law, and would change who counts as a State under Articles 54 and 368.
 
 ## Parked
 
@@ -62,6 +61,7 @@ Developments to act on when they happen, checked 27 November 2026. Official sour
 
 ## Done
 
+- **13 December 2026**: Corrections section on the About page: where we differ from the printed edition on purpose (Form IV, Article 217(1), the Appendices, the 107th applied from the Gazette), mistakes in our copy fixed on 23 November, the two History dates that differ from official notes (366(26C), 194) and corrections to our own content, each dated. Watch list refreshed.
 - **13 December 2026**: The 107th Amendment brought into the reader (owner's decision): Articles 54, 55, 81, 82, 170, 330, 332 and 334A show the text in force, applied from the Act's Gazette text with notes of ours in blue; earlier wording starts from the edition's own text; History, Amendments page, summaries, glossary and About page updated. No warning box (owner: the text in force is the Constitution). The forecast page now looks to the amendment after the 107th: when bands redone from the gaps between Acts since 2014 (by end of 2027 unlikely, by June 2029 likely, by 25 January 2030 very likely), the 107th added to the track record.
 - **13 December 2026**: The 107th Amendment Act received assent on 12 December 2026 and came into force the same day (Gazette Part II Section 1 No. 53; S.O. 6787(E)); 21 States ratified (Rajya Sabha Secretariat release, PIB, 12 December). Forecast page shows it as the latest amendment; the review switched to weekly. Roadmap item "Follow the 107th Amendment to assent" done.
 - **12 December 2026**: Daily forecast review: Goa ratified on 11 December (Bulletin Part II No. 309, the resolution as adopted): 7 of 14. Nagaland moved it on 11 December but did not list it on 12 December. Uttar Pradesh lists it in both Houses for 12 December. Still no official results for Bihar's Council, Manipur, Maharashtra, Meghalaya, Gujarat, Kerala, Odisha, Haryana, Rajasthan, Sikkim or Tripura.
