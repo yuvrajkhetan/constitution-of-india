@@ -502,6 +502,90 @@
           "#amend-7"
         ]
       ]
+    },
+    {
+      "id": "begar",
+      "t": "Begar",
+      "m": "begar",
+      "d": "Labour or service a person is forced to give without being paid for it. Article 23 bans it along with other forced labour.",
+      "src": [
+        [
+          "Article 23",
+          "#art-23"
+        ],
+        [
+          "People's Union for Democratic Rights (1982), [1983] 1 S.C.R. 456, at 485",
+          "https://api.sci.gov.in/jonew/judis/9882.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "court-of-record",
+      "t": "Court of record",
+      "m": "courts? of record",
+      "d": "A court whose records are accepted as evidence and cannot be questioned when produced before any court. A court of record can also punish contempt of itself, to stop interference with justice. The Supreme Court and every High Court are courts of record.",
+      "src": [
+        [
+          "Article 129",
+          "#art-129"
+        ],
+        [
+          "Article 215",
+          "#art-215"
+        ],
+        [
+          "Supreme Court Bar Association (1998), [1998] 2 S.C.R. 795, at 809",
+          "https://api.sci.gov.in/jonew/judis/13280.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "intercourse",
+      "t": "Intercourse (trade, commerce and intercourse)",
+      "m": "intercourse",
+      "d": "Part of the phrase “trade, commerce and intercourse”, which Article 301 makes free throughout India. Here it is used alongside trade and commerce, not in its everyday sense. The Supreme Court has said the phrase has a very wide sweep, but has left open how far “intercourse” reaches beyond trade, for example to the movement of people.",
+      "src": [
+        [
+          "Article 301",
+          "#art-301"
+        ],
+        [
+          "Atiabari Tea Co. (1960), [1961] 1 S.C.R. 809, at 852",
+          "https://api.sci.gov.in/jonew/judis/150.pdf"
+        ],
+        [
+          "Automobile Transport (Rajasthan) (1962), [1963] 1 S.C.R. 491, at 532",
+          "https://api.sci.gov.in/jonew/judis/3892.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "pleasure",
+      "t": "At the pleasure of",
+      "m": "(?:at|during) the (?:President's|Governor's) pleasure|during the pleasure of the (?:President|Governor)",
+      "d": "Someone who holds office at the President's or a Governor's pleasure can be removed at any time, without notice and without being told why. The Supreme Court has held that a valid reason must still exist and the power cannot be used arbitrarily. A Governor can be removed only for valid and compelling reasons. For civil servants, Article 311 adds further protection.",
+      "src": [
+        [
+          "Article 75",
+          "#art-75"
+        ],
+        [
+          "Article 156",
+          "#art-156"
+        ],
+        [
+          "Article 164",
+          "#art-164"
+        ],
+        [
+          "Article 311",
+          "#art-311"
+        ],
+        [
+          "B.P. Singhal (2010), [2010] 6 S.C.R. 589, paras 22 and 50",
+          "https://api.sci.gov.in/jonew/judis/36321.pdf"
+        ]
+      ]
     }
   ]
 }

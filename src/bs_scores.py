@@ -65,7 +65,7 @@ r('368', 'held', 'Minerva Mills (1980) held that a limited amending power is its
 r('124 217', 'held', 'The National Judicial Appointments Commission (NJAC) case (2015) struck down the Ninety-ninth Amendment\'s new method of appointing judges as a breach of judicial independence, so the core of how judges are appointed is part of the basic structure.', 'indep sop')
 # VERY LIKELY
 r('1', 'vlikely', 'Names India as a Union of States. Abolishing the Union or the States would undo federalism and India\'s sovereignty, both part of the framework.', 'federal sovereign')
-r('13', 'vlikely', 'The basis for testing laws against fundamental rights. Courts have said the power to test legislation "can never be ousted".', 'jr equality')
+r('13', 'vlikely', 'The basis for testing laws against fundamental rights. L. Chandra Kumar (1997) held that, ordinarily, the courts' power to test whether laws are constitutional "can never be ousted or excluded".', 'jr equality')
 r('15 17', 'vlikely', 'Core guarantees against discrimination and untouchability. Coelho (2007) named Article 15 among the rights forming part of the basic structure.', 'equality')
 r('25', 'vlikely', 'Freedom of religion is where the text most directly protects secularism, which the Court has repeatedly called a basic feature.', 'secular equality')
 r('214', 'vlikely', 'Judicial review by the High Courts, held to be part of the basic structure, depends on the High Courts existing.', 'jr indep')
