@@ -586,6 +586,62 @@
           "https://api.sci.gov.in/jonew/judis/36321.pdf"
         ]
       ]
+    },
+    {
+      "id": "sanad",
+      "t": "Sanad",
+      "m": "sanads?",
+      "d": "A grant, such as of land, an allowance or rights, made by the ruler of an Indian State or by the British Government before the Constitution began.",
+      "src": [
+        [
+          "Article 363",
+          "#art-363"
+        ],
+        [
+          "Rajkumar Narsingh Pratap Singh Deo (1964), [1964] 7 S.C.R. 112, at 114 and 121",
+          "https://api.sci.gov.in/jonew/judis/3308.pdf"
+        ],
+        [
+          "Dhaneshwarbuwa Guru Purshottambuwa (1976), [1976] 3 S.C.R. 518, at 521 to 522",
+          "https://api.sci.gov.in/jonew/judis/5714.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "ryotwari",
+      "t": "Ryotwari",
+      "m": "ryotwari|raiyatwari",
+      "d": "A system of holding land in which each cultivator holds it directly from the State and pays land revenue to it, with no landlord or other go-between, such as a zamindar.",
+      "src": [
+        [
+          "Article 31A",
+          "#art-31A"
+        ],
+        [
+          "Balmadies Plantations (1972), [1973] 1 S.C.R. 258, at 267",
+          "https://api.sci.gov.in/jonew/judis/6824.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "insolvent",
+      "t": "Undischarged insolvent",
+      "m": "undischarged insolvents?",
+      "d": "A person a court has declared insolvent, unable to pay their debts, and has not yet discharged. Simply being unable to repay debts is not enough. Such a person cannot be a member of Parliament or a State Legislature.",
+      "src": [
+        [
+          "Article 102",
+          "#art-102"
+        ],
+        [
+          "Article 191",
+          "#art-191"
+        ],
+        [
+          "Thampanoor Ravi (1999), [1999] Supp. 2 S.C.R. 419, at 433",
+          "https://api.sci.gov.in/jonew/judis/16674.pdf"
+        ]
+      ]
     }
   ]
 }
