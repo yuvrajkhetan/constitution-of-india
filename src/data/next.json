@@ -1,14 +1,14 @@
 {
   "_note": "Forecast of the next amendment. Bands index BAND in app.js (1 very likely ... 5 very unlikely). Every fact cites an official source: Parliament's bill records (sansad.in), PIB, the Gazette, or the official text and footnotes. Review after each session of Parliament and update asOn. Researched 22 November 2026; updated 29 November to 13 December 2026 from the Lok Sabha Lists of Business, bulletins, the Bills as introduced State Legislature notices, the Gazette of India and the Rajya Sabha Secretariat. Reworked on 13 December 2026 for the amendment after the 107th (owner asked).",
   "asOn": "13 December 2026",
-  "headline": "The 107th Amendment came into force on 12 December 2026. What could come next: an extension of the seats reserved for Scheduled Castes and Scheduled Tribes, which end on 25 January 2030 unless Parliament extends them, and two Bills now with Joint Committees.",
+  "headline": "The 107th Amendment came into force on 12 December 2026. What could come next: an extension of the seats reserved for Scheduled Castes and Scheduled Tribes, which end on 25 January 2030, and two Bills now with Joint Committees.",
   "when": [
     {
       "by": "By the end of 2027",
       "band": 4,
       "short": "By end of 2027",
       "until": "2027-12-31",
-      "why": "The 107th Amendment came into force on 12 December 2026. Since 2014, the gap between one Amendment Act and the next has been about a year or less three times out of eight (5, 5 and 12 months). The two Bills now in Parliament are with Joint Committees, and the next fixed deadline is in January 2030."
+      "why": "The 107th Amendment came into force on 12 December 2026. Since 2014, the gap between one Amendment Act and the next has been about a year or less three times out of eight (5, 5 and 12 months). Two of the Bills now in Parliament are with Joint Committees, and the next fixed deadline is in January 2030."
     },
     {
       "by": "By June 2029, when this Lok Sabha's term ends",
@@ -90,8 +90,8 @@
       "t": "Removing ministers held in custody",
       "bill": "Constitution (130th Amendment) Bill, 2025",
       "stage": "Introduced in the Lok Sabha on 20 August 2025 and sent to a Joint Committee of both Houses. No report yet; its time to report runs to the first day of the last week of the Winter Session, 2026. Parliament next sits from 21 to 30 December 2026.",
-      "what": "Would require the removal of the Prime Minister, a Chief Minister or another Minister held in custody for 30 days in a row on a charge that can carry five years or more in prison. It changes Articles 75, 164 and 239AA.",
-      "why": "The same as above: a committee stage that has usually taken a long time, a two-thirds majority in each House, and lapse if the Lok Sabha is dissolved first.",
+      "what": "Would require the removal of the Prime Minister, a Chief Minister or another Minister held in custody for 30 days in a row on a charge that can carry five years or more in prison. It would change Articles 75, 164 and 239AA.",
+      "why": "As with the simultaneous elections Bill: a committee stage that has usually taken a long time, a two-thirds majority in each House, and lapse if the Lok Sabha is dissolved first.",
       "arts": [
         "75",
         "164",
@@ -213,8 +213,8 @@
     },
     {
       "d": "2051",
-      "t": "Seat shares among the States may be recounted",
-      "s": "Under the 107th Amendment, in force from 12 December 2026, Lok Sabha seats stay shared among the States on the 1971 census until the year 2051 (Articles 81, 82 and 170 as amended).",
+      "t": "Seat shares among the States may be revised",
+      "s": "Under the 107th Amendment, in force from 12 December 2026, Lok Sabha seats stay shared among the States according to the 1971 census until the year 2051 (Articles 81, 82 and 170 as amended).",
       "arts": [
         "81",
         "82",

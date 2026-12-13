@@ -266,7 +266,7 @@
   "id": "local",
   "t": "Panchayats and municipalities",
   "q": "How does local government work?",
-  "d": "Village panchayats and urban municipalities: elections, reserved seats, five-year terms, finance commissions and their functions.",
+  "d": "Village panchayats and urban municipalities: their functions, elections, reserved seats, five-year terms and finance commissions.",
   "ic": "home",
   "c": "green",
   "i": [
@@ -338,7 +338,7 @@
   "id": "core",
   "t": "The basic structure",
   "q": "What can't Parliament change?",
-  "d": "Provisions the Supreme Court has ruled part of the basic structure, which no amendment can destroy, and those most likely to be part of it. The basic structure page explains how this is worked out.",
+  "d": "Provisions the Supreme Court has ruled part of the basic structure, which no amendment can destroy, and those most likely to be part of it. The basic structure page explains how we estimate this.",
   "ic": "building",
   "c": "navy",
   "i": [
@@ -434,7 +434,7 @@
   "id": "territories",
   "t": "Union territories and Delhi",
   "q": "How are Union territories and Delhi governed?",
-  "d": "Administration of Union territories, special provisions for Delhi, and the list of territories in the First Schedule.",
+  "d": "How Union territories are run, special provisions for Delhi, and the list of territories in the First Schedule.",
   "ic": "pin",
   "c": "green",
   "i": [
@@ -594,7 +594,7 @@
   "id": "arrest",
   "t": "Arrest, detention and fair trial",
   "q": "What are my rights if I am arrested or tried?",
-  "d": "Protection against retrospective punishment and self-incrimination, the right to life and liberty, safeguards on arrest and preventive detention, legal aid, appeals and pardons.",
+  "d": "Protection against retrospective punishment and being forced to testify against yourself, the right to life and liberty, safeguards on arrest and preventive detention, legal aid, appeals and pardons.",
   "ic": "lock",
   "c": "navy",
   "i": [

@@ -41,7 +41,7 @@
      ]
     ]
    },
-   "say": "The 1976 change to \"all or any of the principles laid down in Part IV\" was declared void in Minerva Mills v Union of India (1980). In 2024 a nine-judge bench held that the article as it stood before 1976 (covering clauses (b) and (c) of article 39) remains in force, to the extent Kesavananda Bharati upheld it.",
+   "say": "The 1976 change to \"all or any of the principles laid down in Part IV\" was declared void in Minerva Mills v Union of India (1980). In Property Owners Association v State of Maharashtra (2024), a nine-judge bench held that the article as it stood before 1976 (covering clauses (b) and (c) of Article 39) remains in force, to the extent Kesavananda Bharati upheld it.",
    "src": [
     "MINERVA",
     "POA"
@@ -129,8 +129,8 @@
     ]
    },
    "say": {
-    "a:323A": "Sub-clause (d) of clause (2) lets a law shut out every court except the Supreme Court under article 136. In L. Chandra Kumar v Union of India (1997) the Supreme Court held it unconstitutional to the extent it shuts out the High Courts under articles 226 and 227 and the Supreme Court under article 32.",
-    "a:323B": "Sub-clause (d) of clause (3) lets a law shut out every court except the Supreme Court under article 136. In L. Chandra Kumar v Union of India (1997) the Supreme Court held it unconstitutional to the extent it shuts out the High Courts under articles 226 and 227 and the Supreme Court under article 32."
+    "a:323A": "Sub-clause (d) of clause (2) lets a law shut out every court except the Supreme Court under Article 136. In L. Chandra Kumar v Union of India (1997) the Supreme Court held it unconstitutional to the extent it shuts out the High Courts under Articles 226 and 227 and the Supreme Court under Article 32.",
+    "a:323B": "Sub-clause (d) of clause (3) lets a law shut out every court except the Supreme Court under Article 136. In L. Chandra Kumar v Union of India (1997) the Supreme Court held it unconstitutional to the extent it shuts out the High Courts under Articles 226 and 227 and the Supreme Court under Article 32."
    },
    "src": [
     "LCK"
@@ -153,7 +153,7 @@
     "a:124B": "all",
     "a:124C": "all"
    },
-   "say": "This article was put in by the Ninety-ninth Amendment (2014), which set up the National Judicial Appointments Commission. The Supreme Court declared the whole amendment unconstitutional and void in Supreme Court Advocates-on-Record Association v Union of India (2015), and held that the way Judges were appointed and transferred before it applies. It is still printed in the official text, but it has no effect.",
+   "say": "This article was put in by the Ninety-ninth Amendment (2014), which set up the National Judicial Appointments Commission. The Supreme Court declared the whole amendment unconstitutional and void in Supreme Court Advocates-on-Record Association v Union of India (2015), and held that the earlier way of appointing and transferring Judges applies again. It is still printed in the official text, but it has no effect.",
    "src": [
     "NJAC"
    ],
@@ -184,7 +184,7 @@
     "a:224": "notes:2",
     "a:224A": "notes:2"
    },
-   "say": "The marked words were put in by the Ninety-ninth Amendment (2014), which set up the National Judicial Appointments Commission. The Supreme Court declared the whole amendment unconstitutional and void in Supreme Court Advocates-on-Record Association v Union of India (2015), and held that the way Judges were appointed and transferred before it applies. The official notes give the earlier wording.",
+   "say": "The marked words were put in by the Ninety-ninth Amendment (2014), which set up the National Judicial Appointments Commission. The Supreme Court declared the whole amendment unconstitutional and void in Supreme Court Advocates-on-Record Association v Union of India (2015), and held that the earlier way of appointing and transferring Judges applies again. The official notes give the earlier wording.",
    "src": [
     "NJAC"
    ],
@@ -203,7 +203,7 @@
    "mark": {
     "a:231": "notes:1"
    },
-   "say": "Sub-clause (a) was omitted by the Ninety-ninth Amendment (2014), which set up the National Judicial Appointments Commission. The Supreme Court declared the whole amendment unconstitutional and void in Supreme Court Advocates-on-Record Association v Union of India (2015), and held that the way Judges were appointed and transferred before it applies.",
+   "say": "Sub-clause (a) was omitted by the Ninety-ninth Amendment (2014), which set up the National Judicial Appointments Commission. The Supreme Court declared the whole amendment unconstitutional and void in Supreme Court Advocates-on-Record Association v Union of India (2015), and held that the earlier way of appointing and transferring Judges applies again.",
    "src": [
     "NJAC"
    ],
@@ -218,14 +218,14 @@
    ],
    "year": 1975,
    "part": true,
-   "say": "Clause (4), put in by the Thirty-ninth Amendment (1975), placed the elections of the Prime Minister and the Speaker beyond the election law and any challenge. The Supreme Court struck it down in Indira Nehru Gandhi v Raj Narain (1975), and one judge, Chandrachud J, also held clause (5) void. The whole article was omitted in 1979.",
+   "say": "Clause (4), put in by the Thirty-ninth Amendment (1975), placed the elections of the Prime Minister and the Speaker beyond the election law and any challenge. The Supreme Court struck it down in Indira Nehru Gandhi v Raj Narain (1975), and one judge, Justice Chandrachud, also held clause (5) void. The whole article was omitted in 1979.",
    "src": [
     "RAJNARAIN"
    ],
    "at": {
     "RAJNARAIN": "pp. 418, 474, 521 and 664-669"
    },
-   "why": "the judges gave different reasons, among them free and fair elections, democracy and the rule of law, which are part of the basic structure."
+   "why": "the judges gave different reasons, among them harm to free and fair elections, democracy and the rule of law, which are part of the basic structure."
   },
   {
    "p": [
@@ -249,7 +249,7 @@
    "at": {
     "KIHOTO": "pp. 717 and 753-755"
    },
-   "why": "it was not ratified by half the States, as article 368(2) requires. The Court did not decide this on basic structure grounds."
+   "why": "it was not ratified by half the States, as Article 368(2) requires. The Court did not decide this on basic structure grounds."
   },
   {
    "p": [
@@ -276,7 +276,7 @@
    "at": {
     "RAJSHAH": "paras 69-72, pp. 525-526, and paras 77-80, pp. 532-534"
    },
-   "why": "the amendment needed ratification by half the State Legislatures under article 368(2) and did not get it. The Court did not decide this on basic structure grounds."
+   "why": "the amendment needed ratification by half the State Legislatures under Article 368(2) and did not get it. The Court did not decide this on basic structure grounds."
   }
  ]
 }

@@ -37,7 +37,7 @@
       "id": "money-bill",
       "t": "Money Bill",
       "m": "Money Bills?",
-      "d": "A Bill only about taxes, government borrowing or spending from the Consolidated Fund. It can be introduced only in the Lok Sabha. The Rajya Sabha can suggest changes within 14 days, which the Lok Sabha may accept or reject.",
+      "d": "A Bill only about taxes, government borrowing or spending from the Consolidated Fund. It can be introduced only in the Lok Sabha. The Rajya Sabha can suggest changes within 14 days; the Lok Sabha may accept or reject them.",
       "src": [
         [
           "Article 109",
@@ -145,7 +145,7 @@
       "id": "lapse",
       "t": "Lapse",
       "m": "laps(?:e|es|ed)",
-      "d": "To end automatically. A Bill lapses if it dies without becoming law, for example when it is still pending in the Lok Sabha as the Lok Sabha is dissolved.",
+      "d": "To end automatically. A Bill that lapses can no longer become law. For example, a Bill still pending in the Lok Sabha lapses when the Lok Sabha is dissolved.",
       "src": [
         [
           "Article 107",

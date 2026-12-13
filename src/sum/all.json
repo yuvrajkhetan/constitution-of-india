@@ -43,7 +43,7 @@
   ]
  },
  "art-6": {
-  "s": "A transitional rule: a person who migrated from what is now Pakistan counts as a citizen if they, a parent or a grandparent was born in India (as defined by the 1935 Act), and they either came before 19 July 1948 and have lived here since, or came later and registered after six months' residence.",
+  "s": "A transitional rule: a person who migrated from what is now Pakistan counts as a citizen if they or a parent or grandparent was born in India (as defined by the Government of India Act, 1935). They must either have come before 19 July 1948 and lived here since, or have come later and registered after six months' residence.",
   "k": [
    "migrants from pakistan citizenship",
    "partition migrants citizenship",
@@ -115,7 +115,7 @@
   ]
  },
  "art-15": {
-  "s": "No citizen can face State discrimination, or be barred from shops, hotels, public wells and roads, only for religion, race, caste, sex or place of birth. The State can make special provisions for women and children, backward classes, Scheduled Castes and Tribes, and economically weaker sections, including in admissions, capping reservation for the last group at ten per cent.",
+  "s": "No citizen can face State discrimination, or be barred from shops, hotels, public wells and roads, only for religion, race, caste, sex or place of birth. The State can make special provisions for women and children, backward classes, Scheduled Castes and Tribes, and economically weaker sections, including in admissions. Reservation in admissions for economically weaker sections is capped at ten per cent.",
   "k": [
    "discrimination on religion caste sex",
    "reservation in education",
@@ -143,7 +143,7 @@
   ]
  },
  "art-18": {
-  "s": "The State cannot give titles other than military or academic distinctions, and Indian citizens cannot accept titles from foreign countries. Non-citizens holding an office of profit or trust under the State need the President's consent to accept foreign titles, and any such office holder needs it to accept foreign gifts, pay or offices.",
+  "s": "The State cannot give titles other than military or academic distinctions, and Indian citizens cannot accept titles from foreign countries. Non-citizens holding an office of profit or trust under the State need the President's consent to accept foreign titles, and anyone holding such an office, citizen or not, needs it to accept foreign gifts, pay or offices.",
   "k": [
    "abolition of titles",
    "foreign titles",
@@ -186,7 +186,7 @@
   ]
  },
  "art-22": {
-  "s": "A person arrested must be told why, can consult their chosen lawyer, and must be brought before the nearest magistrate within 24 hours, excluding travel time. This does not apply to enemy aliens or preventive detention, where holding someone over three months needs an Advisory Board report or a Parliament law, and the detainee must be told the grounds.",
+  "s": "A person arrested must be told why, can consult their chosen lawyer, and must be brought before the nearest magistrate within 24 hours, excluding travel time. These rights do not apply to enemy aliens or to preventive detention. For preventive detention, holding someone over three months needs an Advisory Board report or a law of Parliament, and the detainee must be told the grounds.",
   "k": [
    "rights of arrested person",
    "produced before magistrate in 24 hours",
@@ -196,7 +196,7 @@
   ]
  },
  "art-23": {
-  "s": "Trafficking in human beings, begar and other forced labour are banned, and breaking this rule is a punishable offence. The State can still require compulsory service for public purposes, but without discrimination only on religion, race, caste or class.",
+  "s": "Trafficking in human beings, begar and other forced labour are banned, and breaking this rule is a punishable offence. The State can still require compulsory service for public purposes, but it must not discriminate on the ground of religion, race, caste or class alone.",
   "k": [
    "human trafficking",
    "forced labour",
@@ -213,7 +213,7 @@
   ]
  },
  "art-25": {
-  "s": "Everyone has an equal right to freedom of conscience and to freely profess, practise and spread religion, subject to public order, morality, health and other Fundamental Rights. The State can regulate secular activities linked to religion and make laws for social reform or to open public Hindu religious institutions to all Hindus; carrying kirpans is part of Sikh religion.",
+  "s": "Everyone has an equal right to freedom of conscience and to freely profess, practise and spread religion, subject to public order, morality, health and other Fundamental Rights. The State can regulate secular activities linked to religion and make laws for social reform or to open public Hindu religious institutions to all Hindus. Carrying kirpans counts as part of professing the Sikh religion.",
   "k": [
    "freedom of religion",
    "right to propagate religion",
@@ -238,7 +238,7 @@
   ]
  },
  "art-28": {
-  "s": "Educational institutions wholly maintained by State funds cannot give religious instruction, unless the State runs one set up under an endowment or trust that requires it. In State-recognised or State-aided institutions, no one can be made to attend religious instruction or worship without their consent, or their guardian's consent if they are a minor.",
+  "s": "Educational institutions wholly maintained by State funds cannot give religious instruction, except one the State runs that was set up under an endowment or trust requiring such instruction. In State-recognised or State-aided institutions, no one can be made to attend religious instruction or worship without their consent, or their guardian's consent if they are a minor.",
   "k": [
    "religious instruction in schools",
    "compulsory prayer in school",
@@ -280,11 +280,11 @@
   ]
  },
  "art-31C": {
-  "s": "A law carrying out the State's policy under Article 39(b) and (c), on sharing community resources for the common good and preventing concentration of wealth, is not void for conflicting with Articles 14 or 19, and State laws need the President's assent for this. The official notes say the Supreme Court struck down the 1976 widening to all Directive Principles, and the bar on courts checking whether a law really serves that policy.",
+  "s": "A law carrying out the State's policy under Article 39(b) and (c), on sharing community resources for the common good and preventing concentration of wealth, is not void for conflicting with Articles 14 or 19, and State laws need the President's assent for this. The official notes say the Supreme Court struck down the 1976 change extending it to all Directive Principles, and the bar on courts checking whether a law really serves that policy.",
   "k": [
    "directive principles over fundamental rights",
    "laws for directive principles",
-   "article 31c"
+   "Article 31c"
   ]
  },
  "art-32": {
@@ -312,7 +312,7 @@
   ]
  },
  "art-35": {
-  "s": "Only Parliament, not State Legislatures, can make laws on matters under Articles 16(3), 32(3), 33 and 34, and laws setting punishments for offences declared in the Fundamental Rights chapter, which Parliament must make soon after the Constitution began. Older laws on these matters stay in force until Parliament changes or repeals them.",
+  "s": "Only Parliament, not State Legislatures, can make laws on matters under Articles 16(3), 32(3), 33 and 34, and laws setting punishments for offences declared in the Fundamental Rights chapter. Parliament was to make these punishment laws soon after the Constitution began. Older laws on these matters stay in force until Parliament changes or repeals them.",
   "k": [
    "parliament power fundamental rights laws",
    "punishment for fundamental rights offences",
@@ -382,7 +382,7 @@
   ]
  },
  "art-43": {
-  "s": "The State must try to secure for all workers, agricultural, industrial or other, work, a living wage, decent working conditions, and full leisure and social and cultural opportunities. In particular, it must try to promote cottage industries in rural areas, run individually or as co-operatives.",
+  "s": "The State must try to secure for all workers (agricultural, industrial or other) work, a living wage, decent working conditions, and full leisure and social and cultural opportunities. In particular, it must try to promote cottage industries in rural areas, run individually or as co-operatives.",
   "k": [
    "living wage",
    "cottage industries",
@@ -452,7 +452,7 @@
   ]
  },
  "art-49": {
-  "s": "The State must protect every monument, place or object of artistic or historic interest that a law of Parliament declares to be of national importance from damage, destruction, removal, disposal or export.",
+  "s": "The State must protect from damage, destruction, removal, disposal or export every monument, place or object of artistic or historic interest that a law of Parliament declares to be of national importance.",
   "k": [
    "protection of monuments",
    "national importance monuments",
@@ -508,7 +508,7 @@
   ]
  },
  "art-55": {
-  "s": "Each elected State Assembly member's vote is worth the State's population divided by the Assembly's elected members, counted in thousands, and elected members of Parliament share the States' total votes equally. Voting uses proportional representation by single transferable vote and secret ballot, with population taken from the 1971 census until the year 2051.",
+  "s": "Each elected State Assembly member's vote is worth the State's population divided by the number of elected Assembly members, counted in thousands. Elected members of Parliament share the States' total votes equally. Voting uses proportional representation by single transferable vote and secret ballot, with population taken from the 1971 census until the year 2051.",
   "k": [
    "value of vote in president election",
    "single transferable vote",
@@ -540,7 +540,7 @@
   ]
  },
  "art-59": {
-  "s": "The President cannot sit in Parliament or a State Legislature, so a member elected President loses that seat on taking office, and cannot hold any other office of profit. The President gets rent-free official residences and the pay, allowances and privileges Parliament sets, and pay and allowances cannot be cut during the term.",
+  "s": "The President cannot sit in Parliament or a State Legislature, so a member elected President loses that seat on taking office. The President also cannot hold any other office of profit. The President gets rent-free official residences and the pay, allowances and privileges Parliament sets, and pay and allowances cannot be cut during the term.",
   "k": [
    "president salary",
    "president official residence",
@@ -590,7 +590,7 @@
   ]
  },
  "art-65": {
-  "s": "If the President's office falls vacant through death, resignation, removal or otherwise, the Vice-President acts as President until a newly elected President takes office. The Vice-President also carries out the President's functions during absence or illness, with the President's powers and immunities and pay set by Parliament or, until then, the Second Schedule.",
+  "s": "If the President's office falls vacant through death, resignation, removal or otherwise, the Vice-President acts as President until a newly elected President takes office. The Vice-President also acts when the President is absent, ill or otherwise unable to act. While doing so, the Vice-President has the President's powers and immunities, and pay set by Parliament or, until then, the Second Schedule.",
   "k": [
    "vice-president acting president",
    "president absent or ill",
@@ -599,7 +599,7 @@
   ]
  },
  "art-66": {
-  "s": "Members of both Houses of Parliament elect the Vice-President by secret ballot, using proportional representation by single transferable vote. A candidate must be an Indian citizen, at least 35 years old, qualified for the Rajya Sabha and not holding an office of profit under any government, and cannot remain a member of Parliament or a State Legislature.",
+  "s": "Members of both Houses of Parliament elect the Vice-President by secret ballot, using proportional representation by single transferable vote. A candidate must be an Indian citizen, at least 35 years old, qualified for the Rajya Sabha and not holding an office of profit under any government. A member of Parliament or a State Legislature who is elected loses that seat on taking office.",
   "k": [
    "election of vice-president",
    "minimum age for vice-president",
@@ -640,7 +640,7 @@
   ]
  },
  "art-71": {
-  "s": "The Supreme Court decides all doubts and disputes about the election of a President or Vice-President, and its decision is final. If an election is declared void, acts already done in office stay valid; Parliament can regulate these elections by law, and an election cannot be challenged just because of vacancies in the electoral college.",
+  "s": "The Supreme Court decides all doubts and disputes about the election of a President or Vice-President, and its decision is final. If an election is declared void, acts already done in office stay valid. Parliament can regulate these elections by law, and an election cannot be challenged just because of vacancies in the electoral college.",
   "k": [
    "president election dispute",
    "vice-president election dispute",
@@ -658,7 +658,7 @@
   ]
  },
  "art-73": {
-  "s": "The Union's executive power covers matters on which Parliament can make laws and rights exercisable under treaties or agreements, but not, unless the Constitution or a law of Parliament says so, matters in a State on which the State Legislature can also make laws. Until Parliament provides otherwise, States can keep the executive powers they had before the Constitution began.",
+  "s": "The Union's executive power covers matters on which Parliament can make laws and rights exercisable under treaties or agreements, but not matters in a State on which the State Legislature can also make laws, unless the Constitution or a law of Parliament says so. Until Parliament provides otherwise, States can keep the executive powers they had before the Constitution began.",
   "k": [
    "executive power of the union",
    "union government powers",
@@ -675,7 +675,7 @@
   ]
  },
  "art-75": {
-  "s": "The President appoints the Prime Minister, and other Ministers on the Prime Minister's advice. Ministers, capped at 15 per cent of the Lok Sabha's total members, are collectively responsible to that House; a Minister not in either House for six consecutive months stops being one, and members disqualified under the Tenth Schedule cannot become Ministers for a period.",
+  "s": "The President appoints the Prime Minister, and other Ministers on the Prime Minister's advice. The Council of Ministers, capped at 15 per cent of the Lok Sabha's total members, is collectively responsible to that House. A Minister not in either House for six consecutive months stops being one, and members disqualified under the Tenth Schedule cannot become Ministers for a period.",
   "k": [
    "appointment of prime minister",
    "maximum number of ministers",
@@ -701,7 +701,7 @@
   ]
  },
  "art-78": {
-  "s": "The Prime Minister must tell the President all Council of Ministers decisions on the Union's affairs and proposed laws, and give related information the President asks for. If the President requires, the Prime Minister must put before the Council any matter a Minister decided alone.",
+  "s": "The Prime Minister must tell the President all decisions of the Council of Ministers on the Union's affairs and proposed laws, and give related information the President asks for. If the President requires, the Prime Minister must put before the Council any matter a Minister decided alone.",
   "k": [
    "duties of prime minister",
    "prime minister inform president",
@@ -745,7 +745,7 @@
   ]
  },
  "art-83": {
-  "s": "The Rajya Sabha is never dissolved, and about one-third of its members retire every second year. The Lok Sabha lasts five years from its first meeting unless dissolved sooner; during an Emergency Parliament can extend this by law by up to one year at a time, but not beyond six months after the Emergency ends.",
+  "s": "The Rajya Sabha is never dissolved, and about one-third of its members retire every second year. The Lok Sabha lasts five years from its first meeting unless dissolved sooner; during an Emergency, Parliament can extend this by law by up to one year at a time, but not beyond six months after the Emergency ends.",
   "k": [
    "term of house of the people",
    "council of states never dissolved",
@@ -795,7 +795,7 @@
   ]
  },
  "art-89": {
-  "s": "The Vice-President of India is automatically the Chairman of the Rajya Sabha. The Council chooses one of its members as Deputy Chairman, and chooses another whenever that office falls vacant.",
+  "s": "The Vice-President of India is automatically the Chairman of the Rajya Sabha. The Rajya Sabha chooses one of its members as Deputy Chairman, and chooses another whenever that office falls vacant.",
   "k": [
    "chairman of council of states",
    "deputy chairman council of states",
@@ -803,7 +803,7 @@
   ]
  },
  "art-90": {
-  "s": "The Deputy Chairman of the Rajya Sabha leaves office on ceasing to be a Council member, can resign in writing to the Chairman, and can be removed by a resolution of a majority of all Council members, after at least 14 days' notice.",
+  "s": "The Deputy Chairman of the Rajya Sabha leaves office on ceasing to be a member of the Rajya Sabha, can resign in writing to the Chairman, and can be removed by a resolution of a majority of all its members, after at least 14 days' notice.",
   "k": [
    "removal of deputy chairman",
    "deputy chairman resignation",
@@ -811,7 +811,7 @@
   ]
  },
  "art-91": {
-  "s": "When the Chairman's office is vacant or the Vice-President is acting as President, the Deputy Chairman performs the Chairman's duties, or, if that post is also vacant, a member the President appoints. When the Chairman is absent from a sitting, the Deputy Chairman presides, or else a person set by the Council's rules or chosen by the Council.",
+  "s": "When the Chairman's office is vacant or the Vice-President is acting as President, the Deputy Chairman performs the Chairman's duties, or, if that post is also vacant, a member the President appoints. When the Chairman is absent from a sitting, the Deputy Chairman presides, or else a person set by the Rajya Sabha's rules or chosen by the House.",
   "k": [
    "who presides council of states",
    "deputy chairman acting chairman",
@@ -835,7 +835,7 @@
   ]
  },
  "art-94": {
-  "s": "The Speaker or Deputy Speaker leaves office on ceasing to be a member of the Lok Sabha, can resign in writing to the other, and can be removed by a resolution of a majority of all the House's then members after 14 days' notice. On dissolution, the Speaker stays until just before the new House first meets.",
+  "s": "The Speaker or Deputy Speaker leaves office on ceasing to be a member of the Lok Sabha, can resign in writing to the other, and can be removed by a resolution of a majority of all the members of the House at the time after 14 days' notice. On dissolution, the Speaker stays until just before the new House first meets.",
   "k": [
    "removal of speaker",
    "speaker resignation",
@@ -884,7 +884,7 @@
   ]
  },
  "art-100": {
-  "s": "Questions in either House or a joint sitting are decided by a majority of members present and voting, and the presiding officer votes only to break a tie. A House can act despite vacancies, proceedings stay valid even if someone not entitled took part, and the quorum is one-tenth of total members, without which the meeting is adjourned or suspended.",
+  "s": "Matters put to the vote in either House or a joint sitting are decided by a majority of members present and voting, and the presiding officer votes only to break a tie. A House can act despite vacancies, and proceedings stay valid even if someone not entitled took part. The quorum is one-tenth of total members, without which the meeting is adjourned or suspended.",
   "k": [
    "voting in parliament",
    "casting vote of speaker",
@@ -893,7 +893,7 @@
   ]
  },
  "art-101": {
-  "s": "Nobody can sit in both Houses, or in Parliament and a State Legislature; a person chosen for both loses the Parliament seat unless they first resign the State seat. A seat falls vacant on disqualification or an accepted genuine resignation, and a House can declare vacant the seat of a member absent without permission for 60 days.",
+  "s": "Nobody can sit in both Houses, or in Parliament and a State Legislature; a person chosen for Parliament and a State Legislature loses the Parliament seat unless they first resign the State seat. A seat falls vacant on disqualification or an accepted genuine resignation, and a House can declare vacant the seat of a member absent without permission for 60 days.",
   "k": [
    "mp resignation",
    "member of both houses",
@@ -902,7 +902,7 @@
   ]
  },
  "art-102": {
-  "s": "A person cannot be a member of Parliament if they hold an office of profit under the Union or a State government, unless Parliament exempts it, are declared of unsound mind by a court, are an undischarged insolvent, are not an Indian citizen or have taken foreign citizenship or allegiance, or are disqualified by Parliament's law or the Tenth Schedule.",
+  "s": "A person cannot be a member of Parliament if they hold an office of profit under the Union or a State government (unless Parliament exempts the office), are declared of unsound mind by a court, are an undischarged insolvent, are not an Indian citizen or have taken foreign citizenship or allegiance, or are disqualified by Parliament's law or the Tenth Schedule.",
   "k": [
    "disqualification of mp",
    "office of profit",
@@ -927,7 +927,7 @@
   ]
  },
  "art-105": {
-  "s": "There is freedom of speech in Parliament, subject to the Constitution and its rules. No member can face court proceedings for anything said or any vote in Parliament or its committees, nor anyone for publications under a House's authority; other privileges are whatever Parliament sets by law and, until it does, stay as they were before the 44th Amendment took effect in 1979. These protections also cover others entitled to speak in Parliament.",
+  "s": "There is freedom of speech in Parliament, subject to the Constitution and its rules. No member can face court proceedings for anything said or any vote in Parliament or its committees, nor anyone for publications under a House's authority. Other privileges are whatever Parliament sets by law and, until it does, stay as they were before the 44th Amendment took effect in 1979. These protections also cover others entitled to speak in Parliament.",
   "k": [
    "parliamentary privilege",
    "freedom of speech in parliament",
@@ -953,7 +953,7 @@
   ]
  },
  "art-108": {
-  "s": "If one House rejects a Bill passed by the other, they finally disagree on amendments, or the other House does not pass it within six months, the President can summon a joint sitting, except for a Money Bill. The Bill passes if a majority of members of both Houses present and voting approve it, with only limited amendments allowed.",
+  "s": "If one House passes a Bill and the other rejects it or does not pass it within six months, or the two Houses finally disagree on amendments, the President can summon a joint sitting, except for a Money Bill. The Bill passes if a majority of members of both Houses present and voting approve it, with only limited amendments allowed.",
   "k": [
    "joint sitting of parliament",
    "deadlock between houses",
@@ -962,7 +962,7 @@
   ]
  },
  "art-109": {
-  "s": "A Money Bill cannot be introduced in the Rajya Sabha. Once the Lok Sabha passes it, the Rajya Sabha has 14 days to return it with recommendations, which the House can accept or reject; if not returned within 14 days, it counts as passed by both Houses as the Lok Sabha passed it.",
+  "s": "A Money Bill cannot be introduced in the Rajya Sabha. Once the Lok Sabha passes it, the Rajya Sabha has 14 days to return it with recommendations, which the Lok Sabha can accept or reject; if not returned within 14 days, it counts as passed by both Houses as the Lok Sabha passed it.",
   "k": [
    "money bill procedure",
    "money bill council of states 14 days",
@@ -970,7 +970,7 @@
   ]
  },
  "art-110": {
-  "s": "A Bill is a Money Bill only if it deals solely with matters like taxes, government borrowing or guarantees, the Consolidated or Contingency Fund of India, spending from or charged on the Consolidated Fund, public money receipts, audit, or related matters. Fines, fees or local taxes alone do not qualify, and the Speaker decides finally and certifies it.",
+  "s": "A Bill is a Money Bill only if it deals solely with matters like taxes, government borrowing or guarantees, the Consolidated or Contingency Fund of India, spending from or charged on the Consolidated Fund, public money receipts, audit, or related matters. Fines, fees or local taxes alone do not qualify, and the Speaker decides finally whether a Bill is one and certifies it.",
   "k": [
    "what is a money bill",
    "money bill definition",
@@ -1032,7 +1032,7 @@
   ]
  },
  "art-117": {
-  "s": "A Bill or amendment on money-bill matters needs the President's recommendation and cannot start in the Rajya Sabha, though amendments cutting or abolishing a tax need none, and fines, fees or local taxes alone do not make a Bill one. Bills involving spending from the Consolidated Fund of India also need the President's recommendation before either House passes them.",
+  "s": "A Bill or amendment on any matter a Money Bill covers needs the President's recommendation and cannot start in the Rajya Sabha. Amendments cutting or abolishing a tax need no recommendation, and fines, fees or local taxes alone do not bring a Bill under this rule. Bills involving spending from the Consolidated Fund of India also need the President's recommendation before either House passes them.",
   "k": [
    "financial bill",
    "president recommendation for money bill",
@@ -1041,7 +1041,7 @@
   ]
  },
  "art-118": {
-  "s": "Each House of Parliament makes its own rules of procedure, using the old Dominion of India rules with changes until then. The President, after consulting the Chairman and the Speaker, makes rules for joint sittings and communication between the Houses, and the Speaker presides over joint sittings.",
+  "s": "Each House of Parliament makes its own rules of procedure; until it does, the old Dominion of India rules apply with changes. The President, after consulting the Chairman and the Speaker, makes rules for joint sittings and communication between the Houses, and the Speaker presides over joint sittings.",
   "k": [
    "rules of procedure parliament",
    "who presides joint sitting",
@@ -1058,7 +1058,7 @@
   ]
  },
  "art-120": {
-  "s": "Business in Parliament is done in Hindi or English, but the Chairman or Speaker can let a member who cannot express himself well in either speak in his mother-tongue. The text said \"or in English\" would drop out fifteen years after the Constitution began, in 1965, unless Parliament decided otherwise by law; Parliament's Official Languages Act, 1963 keeps English in use.",
+  "s": "Business in Parliament is done in Hindi or English, but the Chairman or Speaker can let a member who cannot express themselves well in either speak in their mother-tongue. The text said \"or in English\" would drop out fifteen years after the Constitution began, in 1965, unless Parliament decided otherwise by law; Parliament's Official Languages Act, 1963 keeps English in use.",
   "k": [
    "language of parliament",
    "speaking mother tongue in parliament",
@@ -1091,7 +1091,7 @@
   ]
  },
  "art-124": {
-  "s": "The Supreme Court has a Chief Justice and up to 37 other Judges (per the official note), appointed by the President. The text's National Judicial Appointments Commission route was struck down in 2015, so the earlier wording applies: appointment after consulting Supreme Court and High Court Judges. Judges serve until 65 and must be Indian citizens with five years as a High Court Judge, ten as a High Court advocate, or be a distinguished jurist in the President's view. A Judge can be removed only for proved misbehaviour or incapacity, by the President after each House votes for it by a majority of its total membership and two-thirds of those present and voting.",
+  "s": "The Supreme Court has a Chief Justice and up to 37 other Judges (per the official note), appointed by the President. The printed text's route through the National Judicial Appointments Commission was struck down in 2015, so the earlier wording applies: appointment after consulting Supreme Court and High Court Judges. Judges serve until 65 and must be Indian citizens with five years as a High Court Judge, ten as a High Court advocate, or be a distinguished jurist in the President's view. A Judge can be removed only for proved misbehaviour or incapacity, by the President after each House votes for it by a majority of its total membership and two-thirds of those present and voting.",
   "k": [
    "supreme court judge qualifications",
    "retirement age supreme court judge",
@@ -1101,7 +1101,7 @@
   ]
  },
  "art-124A": {
-  "s": "The Supreme Court struck down this article, with the rest of the 2014 amendment, on 16 October 2015, so the Commission does not operate. As written, it would have had the Chief Justice of India as chair, the next two senior Supreme Court Judges, the Union Law Minister, and two eminent persons chosen by the Prime Minister, Chief Justice and Opposition Leader, one of them from SC, ST, OBC, minority or women, each serving three years without renomination.",
+  "s": "The Supreme Court struck down this article, with the rest of the 2014 amendment, on 16 October 2015, so the National Judicial Appointments Commission it set up does not operate. As written, it would have had the Chief Justice of India as chair, the next two senior Supreme Court Judges, the Union Law Minister, and two eminent persons, chosen for three years without renomination by the Prime Minister, Chief Justice and Leader of the Opposition. One had to be a woman or from the Scheduled Castes, Scheduled Tribes, Other Backward Classes or minorities.",
   "k": [
    "national judicial appointments commission",
    "njac members",
@@ -1142,7 +1142,7 @@
   ]
  },
  "art-127": {
-  "s": "If the Supreme Court lacks a quorum of Judges, the Chief Justice of India, with the President's prior consent and after consulting the High Court's Chief Justice, can ask a High Court Judge qualified for the Supreme Court to sit as a temporary (ad hoc) Judge. That Judge must give this priority and has full Supreme Court powers while attending. The text names the National Judicial Appointments Commission instead, but the Supreme Court struck down that 2014 change in 2015, so the earlier wording naming the Chief Justice applies.",
+  "s": "If the Supreme Court lacks a quorum of Judges, the Chief Justice of India can ask a High Court Judge qualified for the Supreme Court to sit as a temporary (ad hoc) Judge, with the President's prior consent and after consulting that High Court's Chief Justice. That Judge must give this priority and has full Supreme Court powers while attending. The text names the National Judicial Appointments Commission instead, but the Supreme Court struck down that 2014 change in 2015, so the earlier wording naming the Chief Justice applies.",
   "k": [
    "ad hoc judge supreme court",
    "quorum of judges",
@@ -1183,7 +1183,7 @@
   ]
  },
  "art-132": {
-  "s": "An appeal lies to the Supreme Court from any High Court judgment, decree or final order, civil, criminal or other, if the High Court certifies that it involves a substantial question on interpreting the Constitution. Any party can then appeal on the ground that the question was wrongly decided.",
+  "s": "A party can appeal to the Supreme Court against any High Court judgment, decree or final order, civil, criminal or other, if the High Court certifies that it involves a substantial question on interpreting the Constitution. Any party can then appeal on the ground that the question was wrongly decided.",
   "k": [
    "constitutional appeal supreme court",
    "high court certificate appeal",
@@ -1191,7 +1191,7 @@
   ]
  },
  "art-133": {
-  "s": "In civil cases, an appeal lies from a High Court to the Supreme Court if the High Court certifies a substantial question of law of general importance that the Supreme Court needs to decide, and a constitutional question can also be raised. Unless Parliament provides, no appeal lies from a single High Court Judge.",
+  "s": "In civil cases, a party can appeal from a High Court to the Supreme Court if the High Court certifies a substantial question of law of general importance that the Supreme Court needs to decide, and a constitutional question can also be raised. Unless Parliament provides otherwise, there is no appeal from a single High Court Judge.",
   "k": [
    "civil appeal supreme court",
    "appeal from high court civil case",
@@ -1199,7 +1199,7 @@
   ]
  },
  "art-134": {
-  "s": "In criminal cases, an appeal lies from a High Court to the Supreme Court if the High Court reversed an acquittal and sentenced the accused to death, took over a trial and gave a death sentence, or certifies the case as fit for appeal. Parliament can widen this by law.",
+  "s": "In criminal cases, a party can appeal from a High Court to the Supreme Court if the High Court reversed an acquittal and sentenced the accused to death, took over a trial and gave a death sentence, or certifies the case as fit for appeal. Parliament can widen this by law.",
   "k": [
    "criminal appeal supreme court",
    "death sentence appeal",
@@ -1207,7 +1207,7 @@
   ]
  },
  "art-134A": {
-  "s": "A High Court giving a judgment, decree, order or sentence covered by articles 132, 133 or 134 decides, on its own or when the aggrieved party asks orally right after, whether to grant a certificate for appeal to the Supreme Court.",
+  "s": "A High Court giving a judgment, decree, order or sentence covered by Articles 132, 133 or 134 decides whether to grant a certificate for appeal to the Supreme Court, on its own or when the aggrieved party asks orally right after the decision.",
   "k": [
    "certificate for appeal",
    "how to appeal to supreme court",
@@ -1215,7 +1215,7 @@
   ]
  },
  "art-135": {
-  "s": "Until Parliament decides otherwise, the Supreme Court also has any jurisdiction the Federal Court had under existing law before the Constitution began, for matters not covered by articles 133 or 134.",
+  "s": "Until Parliament decides otherwise, the Supreme Court also has any jurisdiction the Federal Court had under existing law before the Constitution began, for matters not covered by Articles 133 or 134.",
   "k": [
    "federal court powers",
    "supreme court old jurisdiction",
@@ -1232,7 +1232,7 @@
   ]
  },
  "art-137": {
-  "s": "The Supreme Court can review its own judgments or orders, subject to any law made by Parliament or rules made under article 145.",
+  "s": "The Supreme Court can review its own judgments or orders, subject to any law made by Parliament or rules made under Article 145.",
   "k": [
    "review petition",
    "supreme court review judgment",
@@ -1248,7 +1248,7 @@
   ]
  },
  "art-139": {
-  "s": "Parliament can by law let the Supreme Court issue directions, orders or writs, including habeas corpus, mandamus, prohibition, quo warranto and certiorari, for purposes other than enforcing fundamental rights under article 32.",
+  "s": "Parliament can by law let the Supreme Court issue directions, orders or writs, including habeas corpus, mandamus, prohibition, quo warranto and certiorari, for purposes other than enforcing Fundamental Rights under Article 32.",
   "k": [
    "writs supreme court",
    "habeas corpus",
@@ -1257,7 +1257,7 @@
   ]
  },
  "art-139A": {
-  "s": "When the same important questions of law are pending in the Supreme Court and High Courts, or in several High Courts, the Supreme Court can take over and decide the cases, or decide the question and send them back. It can also move a case from one High Court to another for the ends of justice.",
+  "s": "When the same important questions of law are pending in the Supreme Court and High Courts, or in several High Courts, the Supreme Court can take over and decide the cases, or decide the question and send them back. It can also move a case from one High Court to another if justice requires it.",
   "k": [
    "transfer of cases",
    "transfer petition",
@@ -1291,7 +1291,7 @@
   ]
  },
  "art-143": {
-  "s": "If a question of law or fact of public importance arises or is likely to, the President can refer it to the Supreme Court, which can report its opinion after a hearing. The President can also refer disputes that article 131 leaves out.",
+  "s": "If a question of law or fact of public importance arises or is likely to, the President can refer it to the Supreme Court, which can report its opinion after a hearing. The President can also refer disputes that Article 131 leaves out.",
   "k": [
    "presidential reference",
    "advisory opinion supreme court",
@@ -1307,7 +1307,7 @@
   ]
  },
  "art-145": {
-  "s": "Subject to Parliament's law, the Supreme Court can make rules on its practice, with the President's approval, covering appeals, bail, fees, reviews and more. At least five Judges must hear cases on interpreting the Constitution and presidential references, and judgments are delivered in open Court with majority agreement, though Judges can dissent.",
+  "s": "Subject to Parliament's law, the Supreme Court can make rules on its practice, with the President's approval, covering appeals, bail, fees, reviews and more. At least five Judges must hear cases on interpreting the Constitution and questions the President refers to it, and judgments are delivered in open Court with majority agreement, though Judges can dissent.",
   "k": [
    "supreme court rules",
    "constitution bench five judges",
@@ -1316,7 +1316,7 @@
   ]
  },
  "art-146": {
-  "s": "The Chief Justice of India, or a Judge or officer he directs, appoints Supreme Court staff and sets their service rules; the President may require UPSC consultation and must approve pay rules. The Court's administrative expenses are charged on the Consolidated Fund of India, and its fees go into it.",
+  "s": "The Chief Justice of India, or a Judge or officer he directs, appoints Supreme Court staff and sets their service rules; the President may require consulting the Union Public Service Commission and must approve pay rules. The Court's administrative expenses are charged on the Consolidated Fund of India, and its fees go into it.",
   "k": [
    "supreme court staff appointment",
    "supreme court expenses",
@@ -1324,7 +1324,7 @@
   ]
  },
  "art-147": {
-  "s": "In this Chapter and the High Courts chapter, a substantial question on interpreting the Constitution also includes questions on interpreting the Government of India Act, 1935, the Indian Independence Act, 1947, and orders made under them.",
+  "s": "In the Supreme Court and High Courts chapters, a substantial question on interpreting the Constitution also includes questions on interpreting the Government of India Act, 1935, the Indian Independence Act, 1947, and orders made under them.",
   "k": [
    "government of india act 1935",
    "indian independence act 1947",
@@ -1341,7 +1341,7 @@
   ]
  },
  "art-149": {
-  "s": "The Comptroller and Auditor-General performs duties and powers over the accounts of the Union, the States and other bodies as Parliament's law sets. Until then, the CAG has the powers the Auditor-General of India had before the Constitution began.",
+  "s": "The Comptroller and Auditor-General (CAG) has the duties and powers over the accounts of the Union, the States and other bodies as Parliament's law sets. Until then, the CAG has the powers the Auditor-General of India had before the Constitution began.",
   "k": [
    "cag duties",
    "cag powers",
@@ -1381,7 +1381,7 @@
   ]
  },
  "art-154": {
-  "s": "The State's executive power is vested in the Governor, who uses it directly or through subordinate officers under the Constitution. This does not move other authorities' existing legal functions to the Governor, or stop Parliament or the State Legislature giving functions to officers under the Governor.",
+  "s": "The State's executive power is vested in the Governor, who uses it, as the Constitution provides, directly or through officers subordinate to the Governor. This does not move other authorities' existing legal functions to the Governor, or stop Parliament or the State Legislature giving functions to officers under the Governor.",
   "k": [
    "executive power of state",
    "governor powers",
@@ -1389,7 +1389,7 @@
   ]
  },
  "art-155": {
-  "s": "The President appoints the Governor of a State by warrant under his hand and seal.",
+  "s": "The President appoints the Governor of a State by a warrant the President signs and seals.",
   "k": [
    "who appoints governor",
    "appointment of governor"
@@ -1413,7 +1413,7 @@
   ]
  },
  "art-158": {
-  "s": "The Governor cannot be a member of Parliament or a State Legislature, a member appointed Governor loses the seat, and the Governor cannot hold another office of profit. The Governor gets a rent-free residence and pay set by Parliament that cannot be reduced during the term, split among States by the President if shared.",
+  "s": "The Governor cannot be a member of Parliament or a State Legislature, a member appointed Governor loses the seat, and the Governor cannot hold another office of profit. The Governor gets a rent-free residence and pay set by Parliament that cannot be reduced during the term. If one person is Governor of two or more States, the President decides how they share the pay.",
   "k": [
    "governor salary",
    "governor official residence",
@@ -1463,7 +1463,7 @@
   ]
  },
  "art-164": {
-  "s": "The Governor appoints the Chief Minister, and other Ministers on the Chief Minister's advice, all serving at the Governor's pleasure; there must be at least twelve Ministers and at most 15% of Assembly members. The Council is collectively responsible to the Assembly, and a Minister not in the Legislature for six consecutive months ceases to be one.",
+  "s": "The Governor appoints the Chief Minister, and other Ministers on the Chief Minister's advice, all serving at the Governor's pleasure. There must be at least twelve Ministers, and no more than 15% of the Assembly's total members. The Council of Ministers is collectively responsible to the Assembly, and a Minister not in the Legislature for six consecutive months ceases to be one.",
   "k": [
    "appointment of chief minister",
    "maximum number of ministers state",
@@ -1514,7 +1514,7 @@
   ]
  },
  "art-170": {
-  "s": "Each State Legislative Assembly has 60 to 650 members, directly elected from territorial constituencies with about equal population per seat. Seats and boundaries are readjusted after each census as Parliament decides by law, but until 2051, seat totals once set under Article 334A, and boundaries once drawn on the latest census figures published when the 107th Amendment came into force, need not change again.",
+  "s": "Each State Legislative Assembly has 60 to 650 members, directly elected from territorial constituencies with about equal population per seat. Seats and boundaries are readjusted after each census as Parliament decides by law. But until 2051, seat totals set under Article 334A need not be readjusted again, nor need boundaries drawn on the latest census figures published when the 107th Amendment came into force.",
   "k": [
    "number of mla seats",
    "size of state assembly",
@@ -1594,7 +1594,7 @@
   ]
  },
  "art-179": {
-  "s": "The Speaker or Deputy Speaker loses the post on leaving the Assembly, can resign in writing to the other, and can be removed by a resolution of a majority of all the then members after at least 14 days' notice. If the Assembly is dissolved, the Speaker stays on until just before the new Assembly first meets.",
+  "s": "The Speaker or Deputy Speaker loses the post on leaving the Assembly, can resign in writing to the other, and can be removed by a resolution of a majority of all the Assembly's members at the time after at least 14 days' notice. If the Assembly is dissolved, the Speaker stays on until just before the new Assembly first meets.",
   "k": [
    "removal of speaker",
    "speaker resignation",
@@ -1611,7 +1611,7 @@
   ]
  },
  "art-181": {
-  "s": "The Speaker or Deputy Speaker cannot preside, even if present, while a resolution to remove them is under consideration. The Speaker can still speak and take part, and can vote in the first instance, but cannot cast a deciding vote in a tie.",
+  "s": "The Speaker or Deputy Speaker cannot preside, even if present, while a resolution to remove them is under consideration. The Speaker can still speak and take part, and can vote like other members, but cannot cast a deciding vote in a tie.",
   "k": [
    "speaker removal resolution",
    "can speaker vote on own removal",
@@ -1627,7 +1627,7 @@
   ]
  },
  "art-183": {
-  "s": "The Chairman or Deputy Chairman of a Legislative Council loses the post on leaving the Council, can resign in writing to the other, and can be removed by a resolution of a majority of all the then Council members after at least 14 days' notice.",
+  "s": "The Chairman or Deputy Chairman of a Legislative Council loses the post on leaving the Council, can resign in writing to the other, and can be removed by a resolution of a majority of all Council members at the time after at least 14 days' notice.",
   "k": [
    "removal of council chairman",
    "chairman resignation",
@@ -1643,7 +1643,7 @@
   ]
  },
  "art-185": {
-  "s": "The Chairman or Deputy Chairman of a Legislative Council cannot preside, even if present, while a resolution to remove them is under consideration. The Chairman can still speak, take part and vote in the first instance, but not cast a deciding vote in a tie.",
+  "s": "The Chairman or Deputy Chairman of a Legislative Council cannot preside, even if present, while a resolution to remove them is under consideration. The Chairman can still speak, take part and vote like other members, but not cast a deciding vote in a tie.",
   "k": [
    "chairman removal resolution",
    "can chairman vote on own removal",
@@ -1675,7 +1675,7 @@
   ]
  },
  "art-189": {
-  "s": "Unless the Constitution says otherwise, a State Legislature decides by a majority of members present and voting, and the presiding officer votes only to break a tie. Vacancies or an unentitled participant do not invalidate proceedings. Unless State law provides otherwise, quorum is ten members or one-tenth of the House, whichever is greater; without it, the sitting must be adjourned or suspended.",
+  "s": "Unless the Constitution says otherwise, a State Legislature decides by a majority of members present and voting, and the presiding officer votes only to break a tie. Proceedings stay valid despite vacancies, or someone taking part without the right to. Unless State law provides otherwise, quorum is ten members or one-tenth of the House, whichever is greater; without it, the sitting must be adjourned or suspended.",
   "k": [
    "quorum of state assembly",
    "casting vote speaker",
@@ -1693,7 +1693,7 @@
   ]
  },
  "art-191": {
-  "s": "A person is disqualified from a State Legislature for holding an office of profit under the Union or a State (Ministers and posts exempted by State law excepted), being declared of unsound mind by a court, being an undischarged insolvent, lacking Indian citizenship or owing allegiance to a foreign State, or disqualification by Parliament's law or the Tenth Schedule.",
+  "s": "A person is disqualified from a State Legislature if they: hold an office of profit under the Union or a State (other than as a Minister or in a post State law exempts); are declared of unsound mind by a court; are an undischarged insolvent (bankrupt); are not an Indian citizen or owe allegiance to a foreign State; or are disqualified by Parliament's law or the Tenth Schedule.",
   "k": [
    "mla disqualification",
    "office of profit",
@@ -1718,7 +1718,7 @@
   ]
  },
  "art-194": {
-  "s": "State Legislatures have freedom of speech, subject to the Constitution and House rules. No member faces court proceedings for anything said or voted in the Legislature or its committees, nor anyone for the House's authorised publications. Other privileges are set by State law, or until then stay as before the Forty-fourth Amendment, and also cover non-members entitled to take part.",
+  "s": "State Legislatures have freedom of speech, subject to the Constitution and House rules. No member faces court proceedings for anything said or voted in the Legislature or its committees, and no one does for the House's authorised publications. Other privileges are set by State law and, until then, stay as they were before the Forty-fourth Amendment. All these rights also cover non-members entitled to take part in the House.",
   "k": [
    "legislative privilege",
    "freedom of speech in assembly",
@@ -1744,7 +1744,7 @@
   ]
  },
  "art-197": {
-  "s": "If the Legislative Council rejects a non-Money Bill passed by the Assembly, holds it over three months, or makes amendments the Assembly rejects, the Assembly can pass it again. If the Council then rejects it, holds it over one month, or again makes unacceptable amendments, the Bill counts as passed in the form the Assembly passed it the second time.",
+  "s": "If the Legislative Council rejects a non-Money Bill passed by the Assembly, does not pass it within three months, or makes amendments the Assembly rejects, the Assembly can pass it again. If the Council then rejects it, does not pass it within one month, or again makes unacceptable amendments, the Bill counts as passed in the form the Assembly passed it the second time.",
   "k": [
    "legislative council delay bill",
    "council rejects bill",
@@ -1761,7 +1761,7 @@
   ]
  },
  "art-199": {
-  "s": "A Money Bill deals only with taxes, State borrowing or guarantees, the Consolidated or Contingency Fund, spending from or charged on the Consolidated Fund, receipts into State accounts, or related matters. Fines, licence or service fees, or local taxes alone do not make it one. The Assembly Speaker decides finally and certifies it.",
+  "s": "A Money Bill deals only with taxes, State borrowing or guarantees, the Consolidated or Contingency Fund, spending from or charged on the Consolidated Fund, receipts into State accounts, or related matters. Fines, licence or service fees, or local taxes alone do not make it one. The Assembly Speaker has the final say on this and certifies it.",
   "k": [
    "what is a money bill",
    "state money bill definition",
@@ -1805,7 +1805,7 @@
   ]
  },
  "art-204": {
-  "s": "After the Assembly votes grants, a Bill authorises drawing money from the State's Consolidated Fund for those grants and for charged spending, within the amounts laid before the House. No amendment may change these amounts or purposes; the presiding officer decides finally. Apart from Articles 205 and 206, money leaves the Fund only under such a law.",
+  "s": "After the Assembly votes grants, a Bill authorises drawing money from the State's Consolidated Fund for those grants and for charged spending, within the amounts laid before the House. No amendment may change these amounts or purposes; the presiding officer has the final say on whether one does. Apart from Articles 205 and 206, money leaves the Fund only under such a law.",
   "k": [
    "appropriation bill",
    "withdrawal from consolidated fund",
@@ -1854,7 +1854,7 @@
   ]
  },
  "art-210": {
-  "s": "State Legislatures do business in the State's official language or languages, Hindi or English, and the presiding officer can let a member who cannot express themselves in these use their mother tongue. Unless State law says otherwise, the English option ends fifteen years after the Constitution began (twenty-five for Himachal Pradesh, Manipur, Meghalaya, Tripura; forty for Arunachal Pradesh, Goa, Mizoram).",
+  "s": "State Legislatures do business in the State's official language or languages, Hindi or English, and the presiding officer can let a member who cannot express themselves in these use their mother tongue. Unless State law says otherwise, the English option ends fifteen years after the Constitution began (twenty-five years for Himachal Pradesh, Manipur, Meghalaya and Tripura; forty for Arunachal Pradesh, Goa and Mizoram).",
   "k": [
    "language in state assembly",
    "speak in mother tongue in assembly",
@@ -1871,7 +1871,7 @@
   ]
  },
  "art-212": {
-  "s": "The validity of proceedings in a State Legislature cannot be questioned on the ground of irregular procedure. Officers or members empowered to regulate procedure, conduct business or keep order in the Legislature are not subject to any court's jurisdiction over how they use those powers.",
+  "s": "The validity of proceedings in a State Legislature cannot be questioned on the ground of irregular procedure. No court can rule on how officers or members empowered to regulate procedure, conduct business or keep order in the Legislature use those powers.",
   "k": [
    "court review of assembly proceedings",
    "speaker immunity from courts",
@@ -1879,7 +1879,7 @@
   ]
  },
  "art-213": {
-  "s": "When the State Legislature is not in session and immediate action is needed, the Governor can issue Ordinances, though some need the President's instructions. An Ordinance works like a State law but lapses six weeks after the Legislature reassembles, or sooner if disapproved. The Governor can withdraw it, and it is void where a State law would be invalid.",
+  "s": "When the State Legislature is not in session and immediate action is needed, the Governor can issue Ordinances, though some need the President's instructions. An Ordinance works like a State law but lapses six weeks after the Legislature reassembles, or sooner if disapproved. The Governor can withdraw it, and any part a State law could not validly contain is void.",
   "k": [
    "governor ordinance",
    "ordinance six weeks",
@@ -1935,7 +1935,7 @@
   ]
  },
  "art-220": {
-  "s": "A person who has served as a permanent High Court Judge since the Constitution began cannot later argue cases or act in any court or before any authority in India, except the Supreme Court and other High Courts.",
+  "s": "A person who has been a permanent High Court Judge at any time since the Constitution began cannot later argue cases or act in any court or before any authority in India, except the Supreme Court and other High Courts.",
   "k": [
    "can retired high court judge practise",
    "former judge practice restriction",
@@ -2023,14 +2023,14 @@
   ]
  },
  "art-230": {
-  "s": "Parliament can by law extend a High Court's jurisdiction to a Union territory or remove it. Where a State's High Court covers a Union territory, the State Legislature cannot change that jurisdiction, and the President, not the Governor, approves rules for that territory's lower courts.",
+  "s": "Parliament can by law extend a High Court's jurisdiction to a Union territory, or exclude it from one. Where a State's High Court covers a Union territory, the State Legislature cannot change that jurisdiction, and the President, not the Governor, approves rules for that territory's lower courts.",
   "k": [
    "high court for union territory",
    "high court jurisdiction union territory"
   ]
  },
  "art-231": {
-  "s": "Parliament can by law set up a common High Court for two or more States, or for two or more States and a Union territory. The Governors of all the States it serves take the Governor's part in appointing its Judges (a 2014 amendment removed this rule, but it was struck down in 2015). Its oath, staff and expense rules follow the State of its principal seat, or the Union if that seat is in a Union territory, and each State's Governor approves rules for that State's lower courts.",
+  "s": "Parliament can by law set up a common High Court for two or more States, or for two or more States and a Union territory. The Governors of all the States it serves take the Governor's part in appointing its Judges (a 2014 amendment removed this rule, but the Supreme Court struck that amendment down in 2015). Its oath, staff and expense rules follow the State of its principal seat, or the Union if that seat is in a Union territory, and each State's Governor approves rules for that State's lower courts.",
   "k": [
    "common high court",
    "one high court for two states",
@@ -2040,8 +2040,8 @@
  "art-232": {
   "s": "No current text. Articles 230, 231 and 232 were replaced in 1956 by the present Articles 230 and 231, so this number is now empty.",
   "k": [
-   "article 232",
-   "article 232 replaced"
+   "Article 232",
+   "Article 232 replaced"
   ]
  },
  "art-233": {
@@ -2076,7 +2076,7 @@
   ]
  },
  "art-236": {
-  "s": "In this Chapter, a 'district judge' includes city civil court judges, additional, joint and assistant district judges, chief small cause court judges, chief and additional chief presidency magistrates, and sessions, additional and assistant sessions judges. 'Judicial service' means a service only of people meant to fill district judge and lower civil judicial posts.",
+  "s": "In this Chapter, a “district judge” includes city civil court judges, additional, joint and assistant district judges, chief small cause court judges, chief and additional chief presidency magistrates, and sessions, additional and assistant sessions judges. “Judicial service” means a service only of people meant to fill district judge and lower civil judicial posts.",
   "k": [
    "meaning of district judge",
    "what is judicial service",
@@ -2107,7 +2107,7 @@
   ]
  },
  "art-239AA": {
-  "s": "Delhi is the National Capital Territory, with an elected Legislative Assembly that can legislate on State and Concurrent List matters except State List Entries 1, 2 and 18 (public order, police and land). Seats are reserved for Scheduled Castes, and one-third will be reserved for women after the first delimitation under the 107th Amendment (Article 334A). A Chief Minister-led Council of Ministers advises the Lieutenant Governor, who refers disagreements to the President, and Parliament's laws generally prevail over conflicting Assembly laws.",
+  "s": "Delhi is the National Capital Territory, with an elected Legislative Assembly that can legislate on State and Concurrent List matters except State List Entries 1, 2 and 18 (public order, police and land). Seats are reserved for Scheduled Castes, and one-third will be reserved for women after the first delimitation under the 107th Amendment (Article 334A). A Council of Ministers led by the Chief Minister advises the Lieutenant Governor, who refers disagreements to the President, and Parliament's laws generally prevail over conflicting Assembly laws.",
   "k": [
    "delhi legislative assembly",
    "lieutenant governor delhi",
@@ -2117,7 +2117,7 @@
   ]
  },
  "art-239AB": {
-  "s": "If the President, on the Lieutenant Governor's report or otherwise, is satisfied that Delhi cannot be run under Article 239AA, or that it is needed for proper administration, the President can suspend any part of Article 239AA or laws made under it and make arrangements to run Delhi.",
+  "s": "The President can suspend any part of Article 239AA, or of laws made under it, and make arrangements to run Delhi. This can happen if the President, on the Lieutenant Governor's report or otherwise, is satisfied that Delhi cannot be run under Article 239AA, or that suspending them is needed for proper administration.",
   "k": [
    "failure of constitutional machinery delhi",
    "suspend delhi government",
@@ -2173,7 +2173,7 @@
   ]
  },
  "art-243C": {
-  "s": "The State Legislature decides how Panchayats are composed, keeping population per seat roughly equal, and all seats are filled by direct election. It can add lower-level Chairpersons and MPs and State legislators from the area as members, all members can vote, and higher-level Chairpersons are elected by and from the elected members.",
+  "s": "The State Legislature decides how Panchayats are composed, keeping population per seat roughly equal, and all seats are filled by direct election. It can add as members lower-level Chairpersons, and Members of Parliament and State legislators from the area; all members can vote, and higher-level Chairpersons are elected by and from the elected members.",
   "k": [
    "panchayat composition",
    "panchayat chairperson election",
@@ -2181,7 +2181,7 @@
   ]
  },
  "art-243D": {
-  "s": "Every Panchayat reserves seats for Scheduled Castes and Scheduled Tribes in proportion to their local population, and at least one-third of all directly elected seats, counting SC and ST women, for women, with seats rotated. Chairperson posts are also reserved for SCs, STs and women (at least one-third), and States may add reservations for backward classes.",
+  "s": "Every Panchayat reserves seats for Scheduled Castes and Scheduled Tribes in proportion to their local population. At least one-third of all directly elected seats, including those for SC and ST women, are reserved for women, and seats rotate. Chairperson posts are also reserved for SCs, STs and women (at least one-third), and States may add reservations for backward classes.",
   "k": [
    "panchayat reservation",
    "women reservation panchayat",
@@ -2245,14 +2245,14 @@
   ]
  },
  "art-243L": {
-  "s": "The Panchayat provisions also apply to Union territories, with the Administrator in place of the Governor and any Legislative Assembly in place of the State Legislature. The President can, by public notification, apply them with exceptions or changes.",
+  "s": "Part IX (Panchayats) also applies to Union territories, with the Administrator in place of the Governor and any Legislative Assembly in place of the State Legislature. The President can, by public notification, apply it with exceptions or changes.",
   "k": [
    "panchayats in union territories",
    "panchayat union territory"
   ]
  },
  "art-243M": {
-  "s": "Panchayat rules do not apply to Scheduled and tribal areas under Article 244, Nagaland, Meghalaya, Mizoram, Manipur hill areas with District Councils, or (at district level) Darjeeling's hill areas, and Scheduled Caste seat reservation skips Arunachal Pradesh. Those three States, by special Assembly majority, or Parliament for Scheduled and tribal areas, can extend this Part by law.",
+  "s": "Part IX (Panchayats) does not apply to Scheduled and tribal areas under Article 244, Nagaland, Meghalaya, Mizoram, Manipur hill areas with District Councils, or (at district level) Darjeeling's hill areas, and Scheduled Caste seat reservation does not apply in Arunachal Pradesh. Nagaland, Meghalaya and Mizoram, by special Assembly majority, or Parliament for Scheduled and tribal areas, can extend this Part by law.",
   "k": [
    "where panchayat rules do not apply",
    "panchayats in nagaland meghalaya mizoram",
@@ -2286,7 +2286,7 @@
   ]
  },
  "art-243R": {
-  "s": "Municipality seats are filled by direct election from wards. The State Legislature can also, by law, add experts in municipal administration (who cannot vote), Lok Sabha and Assembly members whose constituencies cover the area, Rajya Sabha and Legislative Council members registered there, and chairpersons of the other committees set up under Article 243S(5), and decide how the Chairperson is elected.",
+  "s": "Municipality seats are filled by direct election from wards. The State Legislature can also, by law, add experts in municipal administration (who cannot vote), Lok Sabha and Assembly members whose constituencies cover the area, Rajya Sabha and Legislative Council members registered there, and chairpersons of the other committees set up under Article 243S(5). It can also decide by law how the Chairperson is elected.",
   "k": [
    "municipal ward elections",
    "who sits on a municipality",
@@ -2295,7 +2295,7 @@
   ]
  },
  "art-243S": {
-  "s": "Every Municipality with a population of three lakhs or more must have Wards Committees of one or more wards, which include the Municipality's members for those wards. The ward member chairs it or, for several wards, one of those ward members elected by the Committee does, and States decide the rest and can create other committees.",
+  "s": "Every Municipality with a population of three lakhs or more must have Wards Committees of one or more wards, which include the Municipality's members for those wards. The ward member chairs it or, for several wards, the Committee elects one of those ward members to chair it, and States decide the rest and can create other committees.",
   "k": [
    "wards committee",
    "ward committee chairperson",
@@ -2346,7 +2346,7 @@
   ]
  },
  "art-243Y": {
-  "s": "The State Finance Commission under Article 243I also reviews Municipalities' finances and recommends to the Governor how State taxes and fees are shared with them, which taxes they get, what grants they receive and how to improve their finances. The Governor places its recommendations and an action-taken note before the State Legislature.",
+  "s": "The State Finance Commission under Article 243-I also reviews Municipalities' finances and recommends to the Governor how State taxes and fees are shared with them, which taxes they get, what grants they receive and how to improve their finances. The Governor places its recommendations and an action-taken note before the State Legislature.",
   "k": [
    "state finance commission municipalities",
    "sharing state taxes with municipalities",
@@ -2450,7 +2450,7 @@
   ]
  },
  "art-243ZL": {
-  "s": "A co-operative board can be superseded or suspended for at most six months (one year for a co-operative bank that is not multi-State), only for reasons like persistent default, negligence, harmful acts, deadlock or failed elections, and only where the Government has a shareholding, loan, aid or guarantee. The administrator must hold elections and hand over.",
+  "s": "A co-operative board can be superseded or suspended for at most six months (one year for a co-operative bank that is not multi-State), only for reasons like persistent default, negligence, harmful acts, deadlock or failed elections, and only where the Government has a shareholding, loan, aid or guarantee. The administrator must hold elections and hand over to the elected board.",
   "k": [
    "supersession of co-operative board",
    "co-operative administrator",
@@ -2544,7 +2544,7 @@
   ]
  },
  "art-246A": {
-  "s": "Parliament and every State Legislature can make laws on goods and services tax imposed by the Union or that State. Only Parliament can make GST laws where goods or services are supplied in inter-State trade or commerce.",
+  "s": "Parliament and every State Legislature can make laws on goods and services tax (GST) imposed by the Union or that State. Only Parliament can make GST laws where goods or services are supplied in inter-State trade or commerce.",
   "k": [
    "gst law making power",
    "inter-state gst",
@@ -2607,7 +2607,7 @@
   ]
  },
  "art-254": {
-  "s": "If a State law conflicts with a Parliament law, or with an existing law on a Concurrent List subject, the Parliament or existing law prevails and the State law is void to that extent. A conflicting State law on a Concurrent subject prevails in that State with the President's assent, but Parliament can still change it.",
+  "s": "If a State law conflicts with a Parliament law, or with an existing law on a Concurrent List subject, the Parliament or existing law prevails and the State law is void to that extent. A conflicting State law on a Concurrent List subject prevails in that State with the President's assent, but Parliament can still change it.",
   "k": [
    "conflict concurrent list",
    "central law vs state law",
@@ -2616,7 +2616,7 @@
   ]
  },
  "art-255": {
-  "s": "An Act of Parliament or a State Legislature is not invalid only because a recommendation or prior sanction was missing, if assent came from the Governor or President (for a Governor's recommendation), the Rajpramukh or President (for a Rajpramukh's), or the President (for his own).",
+  "s": "An Act of Parliament or a State Legislature is not invalid only because a recommendation or prior sanction was missing, if assent came from the Governor or President (for a Governor's recommendation), the Rajpramukh or President (for a Rajpramukh's), or the President (for the President's own).",
   "k": [
    "missing recommendation law valid",
    "previous sanction president",
@@ -2624,7 +2624,7 @@
   ]
  },
  "art-256": {
-  "s": "Every State must use its executive power to ensure that laws made by Parliament and existing laws applying in that State are followed, and the Union can give a State any directions the Government of India finds necessary for this.",
+  "s": "Every State must use its executive power to ensure that laws made by Parliament and existing laws applying in that State are followed, and the Government of India can give a State any directions it finds necessary for this.",
   "k": [
    "union directions to states",
    "states must follow central laws",
@@ -2632,7 +2632,7 @@
   ]
  },
  "art-257": {
-  "s": "States must use their executive power without obstructing the Union's, and the Government of India can direct them to ensure this. It can also direct States to build and maintain communications of national or military importance and to protect railways, paying extra costs as agreed or as fixed by an arbitrator the Chief Justice of India appoints.",
+  "s": "States must use their executive power without obstructing the Union's, and the Government of India can direct them to ensure this. It can also direct States to build and maintain communications of national or military importance and to protect railways. The Government of India pays the extra costs, as agreed or as fixed by an arbitrator the Chief Justice of India appoints.",
   "k": [
    "union directions to states",
    "central control over states",
@@ -2688,7 +2688,7 @@
   ]
  },
  "art-264": {
-  "s": "In this Part, \"Finance Commission\" means the Finance Commission set up under article 280.",
+  "s": "In this Part, \"Finance Commission\" means the Finance Commission set up under Article 280.",
   "k": [
    "finance commission meaning",
    "definition of finance commission"
@@ -2728,7 +2728,7 @@
   ]
  },
  "art-269": {
-  "s": "The Government of India levies and collects taxes on inter-State sale or purchase of goods (other than newspapers) and on inter-State consignment of goods, except as article 269A provides. The net proceeds, except from Union territories, go to the States concerned, shared on principles set by Parliament, which can also define when a transaction is inter-State.",
+  "s": "The Government of India levies and collects taxes on inter-State sale or purchase of goods (other than newspapers) and on inter-State consignment of goods, except as Article 269A provides. The net proceeds, except from Union territories, go to the States concerned, shared on principles set by Parliament, which can also define when a transaction is inter-State.",
   "k": [
    "tax on inter-state sale of goods",
    "consignment tax",
@@ -2745,7 +2745,7 @@
   ]
  },
  "art-270": {
-  "s": "Union List taxes and duties, except those under articles 268, 269 and 269A, surcharges and special-purpose cesses, are collected by the Government of India and shared with the States, as are certain GST amounts. The States' share of net proceeds, and its division among them, is set by Presidential order after considering Finance Commission recommendations.",
+  "s": "Union List taxes and duties, except surcharges, special-purpose cesses and those under Articles 268, 269 and 269A, are collected by the Government of India and shared with the States, as are certain GST amounts. The States' share of net proceeds, and its division among them, is set by Presidential order after considering Finance Commission recommendations.",
   "k": [
    "state share of central taxes",
    "sharing of taxes between centre and states",
@@ -2754,7 +2754,7 @@
   ]
  },
  "art-271": {
-  "s": "Parliament can at any time add a surcharge for Union purposes to the duties and taxes in articles 269 and 270, except GST under article 246A. The whole surcharge goes into the Consolidated Fund of India.",
+  "s": "Parliament can at any time add a surcharge for Union purposes to the duties and taxes in Articles 269 and 270, except GST under Article 246A. The whole surcharge goes into the Consolidated Fund of India.",
   "k": [
    "surcharge on taxes",
    "union surcharge not shared with states"
@@ -2768,7 +2768,7 @@
   ]
  },
  "art-274": {
-  "s": "Without the President's recommendation, no Bill or amendment can be introduced in Parliament that imposes or changes a tax or duty in which States are interested, changes the meaning of \"agricultural income\" for income-tax, affects how money is shared with States, or imposes a Union surcharge. Such taxes are those whose proceeds go to, or decide payments to, States.",
+  "s": "Without the President's recommendation, no Bill or amendment can be introduced in Parliament that imposes or changes a tax or duty in which States are interested, changes the meaning of \"agricultural income\" for income-tax, affects how money is shared with States, or imposes a Union surcharge. Taxes States are interested in are those whose proceeds go to, or decide payments to, States.",
   "k": [
    "president recommendation for tax bills",
    "bills affecting state taxes",
@@ -2776,7 +2776,7 @@
   ]
  },
  "art-275": {
-  "s": "Parliament can provide yearly grants from the Consolidated Fund of India to States needing help. States also get grants for approved schemes for Scheduled Tribes' welfare and Scheduled Areas' administration, with special grants for Assam's tribal areas and any autonomous State under article 244A. Until Parliament acts, the President decides, considering Finance Commission recommendations.",
+  "s": "Parliament can provide yearly grants from the Consolidated Fund of India to States needing help. States also get grants for approved schemes for Scheduled Tribes' welfare and Scheduled Areas' administration, with special grants for Assam's tribal areas and any autonomous State under Article 244A. Until Parliament acts, the President decides, considering Finance Commission recommendations.",
   "k": [
    "grants-in-aid to states",
    "grants for scheduled tribes",
@@ -2801,7 +2801,7 @@
   ]
  },
  "art-279": {
-  "s": "\"Net proceeds\" of a tax means its proceeds minus the cost of collection, and the Comptroller and Auditor-General of India certifies them for any area, with that certificate being final. A law of Parliament or a Presidential order can set how proceeds assigned to States are calculated, when and how payments are made, and year-to-year adjustments.",
+  "s": "\"Net proceeds\" of a tax means its proceeds minus the cost of collection, and the Comptroller and Auditor-General of India certifies them for any area, and that certificate is final. A law of Parliament or a Presidential order can set how proceeds assigned to States are calculated, when and how payments are made, and year-to-year adjustments.",
   "k": [
    "net proceeds meaning",
    "cag certifies tax proceeds",
@@ -2809,7 +2809,7 @@
   ]
  },
  "art-279A": {
-  "s": "The President sets up a GST Council of the Union Finance Minister (chair), the Union Minister of State for Revenue or Finance, and a minister from each State. It recommends GST rates, exemptions, thresholds, model laws and when fuels come under GST. Decisions need three-fourths of weighted votes present and voting, the Centre's votes counting one-third and the States' two-thirds.",
+  "s": "The President sets up a GST Council of the Union Finance Minister (chair), the Union Minister of State for Revenue or Finance, and a minister from each State. It recommends GST rates, exemptions, thresholds, model laws and when fuels come under GST. Decisions need three-fourths of weighted votes present and voting, the Union's votes counting one-third and the States' two-thirds.",
   "k": [
    "gst council",
    "gst council voting",
@@ -2896,7 +2896,7 @@
   ]
  },
  "art-290": {
-  "s": "When court or Commission costs, or pensions of people who served the Crown in India or the Union or a State, are charged on one government's Consolidated Fund but the court, Commission or service also served another government, that other government contributes. The amount is as agreed, or as set by an arbitrator appointed by the Chief Justice of India.",
+  "s": "Sometimes court or Commission costs, or pensions of people who served the Crown in India, the Union or a State, are charged on one government's Consolidated Fund although the court, Commission or service also served another government. That other government then contributes. The amount is as agreed, or as set by an arbitrator appointed by the Chief Justice of India.",
   "k": [
    "pension cost sharing between states",
    "sharing expenses of courts and commissions"
@@ -2944,7 +2944,7 @@
   ]
  },
  "art-296": {
-  "s": "Property that would have passed to His Majesty or a Ruler by escheat, lapse or lack of a rightful owner goes to the State where it lies, or else the Union. If a government then held it, it goes to the Union or State by its use.",
+  "s": "Property that would have passed to His Majesty or a Ruler by escheat, lapse or lack of a rightful owner goes to the State where it lies, or else the Union. If a government then held it, it goes to the Union or State it was used for.",
   "k": [
    "property without owner",
    "escheat",
@@ -3025,14 +3025,14 @@
   ]
  },
  "art-305": {
-  "s": "Existing laws are not affected by articles 301 and 303 unless the President orders otherwise. Nor does article 301 affect laws made before the Constitution (Fourth Amendment) Act, 1955, or stop new laws, on State monopolies covered by article 19(6)(ii).",
+  "s": "Existing laws are not affected by Articles 301 and 303 unless the President orders otherwise. Nor does Article 301 affect laws on State monopolies covered by Article 19(6)(ii), whether made before the Constitution (Fourth Amendment) Act, 1955, or later.",
   "k": [
    "state monopoly laws",
    "existing trade laws saved"
   ]
  },
  "art-307": {
-  "s": "Parliament can by law appoint an authority it considers suitable to carry out the purposes of articles 301 to 304 on freedom of trade, and give it powers and duties.",
+  "s": "Parliament can by law appoint an authority it considers suitable to carry out the purposes of Articles 301 to 304 on freedom of trade, and give it powers and duties.",
   "k": [
    "inter-state trade authority",
    "authority for freedom of trade"
@@ -3080,7 +3080,7 @@
   ]
  },
  "art-312A": {
-  "s": "Parliament can by law change or cancel, even retrospectively, the pay, leave, pension and disciplinary rights of officers appointed by the Secretary of State to the Crown's civil service in India before the Constitution began who continue to serve, and the pensions of such officers who left before the 1972 amendment. Courts cannot hear disputes over their old appointment agreements.",
+  "s": "Some officers were appointed by the Secretary of State to the Crown's civil service in India before the Constitution began. Parliament can by law change or cancel, even retrospectively, the pay, leave, pension and disciplinary rights of those still serving, and the pensions of those who left before the 1972 amendment. Courts cannot hear disputes over their old appointment agreements.",
   "k": [
    "secretary of state officers",
    "pre-1950 civil service officers",
@@ -3095,7 +3095,7 @@
   ]
  },
  "art-315": {
-  "s": "There is a Public Service Commission for the Union and one for each State. Two or more States can share a Joint Commission, which Parliament can set up by law after their Legislatures pass resolutions, and the Union Commission can serve a State's needs if its Governor asks and the President approves.",
+  "s": "There is a Public Service Commission for the Union and one for each State. Two or more States can share a Joint Commission, which Parliament can set up by law after their Legislatures pass resolutions. The Union Commission can also serve a State's needs if its Governor asks and the President approves.",
   "k": [
    "public service commission",
    "state public service commission",
@@ -3137,7 +3137,7 @@
   ]
  },
  "art-320": {
-  "s": "The Union and State Public Service Commissions conduct exams for government jobs. They must be consulted, and advise, on recruitment methods, appointments, promotions, transfers, disciplinary matters, and civil servants' claims for legal costs or injury pensions, though the President or Governor can exclude some matters by regulations laid before the Legislature.",
+  "s": "The Union and State Public Service Commissions conduct exams for government jobs. They must be consulted, and advise, on recruitment methods, appointments, promotions, transfers, disciplinary matters, and civil servants' claims for legal costs or injury pensions. The President or Governor can exclude some matters by regulations laid before the Legislature.",
   "k": [
    "functions of upsc",
    "psc exams",
@@ -3169,7 +3169,7 @@
   ]
  },
  "art-323A": {
-  "s": "Parliament can by law set up administrative tribunals, for the Union and for States, to decide disputes about recruitment and service conditions of public employees, including those of local authorities and government-owned corporations. Such a law can set their powers and procedure and transfer pending cases to them. The text lets it shut out all courts except the Supreme Court under article 136, but the Supreme Court has ruled that High Courts' and its own writ powers cannot be removed.",
+  "s": "Parliament can by law set up administrative tribunals, for the Union and for States, to decide disputes about recruitment and service conditions of public employees, including those of local authorities and government-owned corporations. Such a law can set their powers and procedure and transfer pending cases to them. The text lets it shut out all courts except the Supreme Court under Article 136, but the Supreme Court has ruled that High Courts' and its own writ powers cannot be removed.",
   "k": [
    "administrative tribunal",
    "service disputes tribunal",
@@ -3178,7 +3178,7 @@
   ]
  },
  "art-323B": {
-  "s": "Parliament or a State Legislature can by law set up tribunals for disputes and offences on these subjects within its power: taxes, foreign exchange and customs, industrial and labour disputes, land reforms, urban property ceilings, elections, essential goods, and rent and tenancy. The law can create tribunal levels and set procedure. The text lets it shut out all courts except the Supreme Court (article 136), but the Supreme Court has ruled that High Courts' and its own writ powers cannot be removed.",
+  "s": "Parliament or a State Legislature can by law set up tribunals for disputes and offences on these subjects within its power: taxes, foreign exchange and customs, industrial and labour disputes, land reforms, urban property ceilings, elections, essential goods, and rent and tenancy. The law can create tribunal levels and set procedure. The text lets it shut out all courts except the Supreme Court (Article 136), but the Supreme Court has ruled that High Courts' and its own writ powers cannot be removed.",
   "k": [
    "tax tribunal",
    "labour dispute tribunal",
@@ -3228,7 +3228,7 @@
   ]
  },
  "art-329": {
-  "s": "Courts cannot question laws on delimitation of constituencies or allotment of seats made under articles 327 or 328. An election to Parliament or a State Legislature can be challenged only by an election petition, as provided by law.",
+  "s": "Courts cannot question laws on delimitation of constituencies or allotment of seats made under Articles 327 or 328. An election to Parliament or a State Legislature can be challenged only by an election petition, as provided by law.",
   "k": [
    "election petition",
    "challenge election result",
@@ -3245,7 +3245,7 @@
   ]
  },
  "art-330A": {
-  "s": "Seats are to be reserved for women in the Lok Sabha: about one-third of all directly elected seats, including about one-third of the seats reserved for Scheduled Castes and Scheduled Tribes. This takes effect after the first delimitation held under the 107th Amendment (article 334A).",
+  "s": "Seats are to be reserved for women in the Lok Sabha: about one-third of all directly elected seats, including about one-third of the seats reserved for Scheduled Castes and Scheduled Tribes. This takes effect after the first delimitation held under the 107th Amendment (Article 334A).",
   "k": [
    "women reservation lok sabha",
    "one-third seats for women",
@@ -3253,7 +3253,7 @@
   ]
  },
  "art-331": {
-  "s": "If the President thought the Anglo-Indian community was not adequately represented in the Lok Sabha, the President could nominate up to two of its members. Under article 334, this power lapsed in January 2020.",
+  "s": "If the President thought the Anglo-Indian community was not adequately represented in the Lok Sabha, the President could nominate up to two of its members. Under Article 334, this power lapsed in January 2020.",
   "k": [
    "anglo-indian nomination lok sabha",
    "nominated members house of the people"
@@ -3268,7 +3268,7 @@
   ]
  },
  "art-332A": {
-  "s": "Seats are to be reserved for women in every State Legislative Assembly: about one-third of all directly elected seats, including about one-third of the seats reserved for Scheduled Castes and Scheduled Tribes. This takes effect after the first delimitation held under the 107th Amendment (article 334A).",
+  "s": "Seats are to be reserved for women in every State Legislative Assembly: about one-third of all directly elected seats, including about one-third of the seats reserved for Scheduled Castes and Scheduled Tribes. This takes effect after the first delimitation held under the 107th Amendment (Article 334A).",
   "k": [
    "women reservation state assembly",
    "one-third seats for women",
@@ -3276,7 +3276,7 @@
   ]
  },
  "art-333": {
-  "s": "If the Governor thought the Anglo-Indian community needed representation in the State Legislative Assembly and was not adequately represented, the Governor could nominate one of its members. Under article 334, this power lapsed in January 2020.",
+  "s": "If the Governor thought the Anglo-Indian community needed representation in the State Legislative Assembly and was not adequately represented, the Governor could nominate one of its members. Under Article 334, this power lapsed in January 2020.",
   "k": [
    "anglo-indian nomination assembly",
    "governor nominates member"
@@ -3301,7 +3301,7 @@
   ]
  },
  "art-335": {
-  "s": "Claims of Scheduled Castes and Scheduled Tribes are considered in appointments to Union and State government posts, consistent with efficient administration. This does not prevent relaxing qualifying marks, lowering evaluation standards, or reservation in promotions for them.",
+  "s": "Claims of Scheduled Castes and Scheduled Tribes are considered in appointments to Union and State government posts, consistent with efficient administration. This does not prevent relaxing qualifying marks, lowering evaluation standards, or reserving posts in promotions for them.",
   "k": [
    "sc st government jobs",
    "reservation in promotion",
@@ -3323,7 +3323,7 @@
   ]
  },
  "art-338": {
-  "s": "The President appoints a National Commission for Scheduled Castes, with a Chairperson, Vice-Chairperson and three other Members, to monitor safeguards and inquire into complaints with the powers of a civil court. Its reports go to the President and before Parliament and State Legislatures, governments must consult it on major policies, and the Anglo-Indian community is also covered.",
+  "s": "The President appoints a National Commission for Scheduled Castes, with a Chairperson, Vice-Chairperson and three other Members, to monitor safeguards and inquire into complaints with the powers of a civil court. Its reports go to the President and before Parliament and State Legislatures, governments must consult it on major policies. The Commission's work also covers the Anglo-Indian community.",
   "k": [
    "national commission for scheduled castes",
    "sc commission complaint",
@@ -3350,7 +3350,7 @@
   ]
  },
  "art-339": {
-  "s": "The President can at any time, and had to ten years after the Constitution began, appoint a Commission to report on Scheduled Areas and the welfare of Scheduled Tribes. The Union can direct a State to draw up and carry out schemes essential for tribal welfare.",
+  "s": "The President can appoint a Commission at any time to report on Scheduled Areas and the welfare of Scheduled Tribes, and had to do so ten years after the Constitution began. The Union can direct a State to draw up and carry out schemes essential for tribal welfare.",
   "k": [
    "scheduled areas commission",
    "welfare of scheduled tribes",
@@ -3493,7 +3493,7 @@
   ]
  },
  "art-353": {
-  "s": "During an Emergency, the Union can direct any State on how to use its executive power, and Parliament can make laws giving powers and duties to Union authorities even on matters outside the Union List. If the Emergency covers only part of India, these powers can extend to other States where security is threatened by activities there.",
+  "s": "During an Emergency, the Union can direct any State on how to use its executive power, and Parliament can make laws giving powers and duties to Union authorities even on matters outside the Union List. If the Emergency covers only part of India, these powers can extend to other States if activities in the Emergency area threaten security.",
   "k": [
    "effect of emergency on states",
    "union powers during emergency",
@@ -3501,7 +3501,7 @@
   ]
  },
  "art-354": {
-  "s": "During an Emergency, the President can order that the rules on revenue distribution in articles 268 to 279 apply with changes, until at most the end of the financial year in which the Emergency ends. Each such order is laid before each House of Parliament.",
+  "s": "During an Emergency, the President can order that the rules on revenue distribution in Articles 268 to 279 apply with changes, until at most the end of the financial year in which the Emergency ends. Each such order is laid before each House of Parliament.",
   "k": [
    "revenue sharing during emergency",
    "tax distribution in emergency",
@@ -3517,7 +3517,7 @@
   ]
  },
  "art-356": {
-  "s": "If satisfied, from the Governor's report or otherwise, that a State cannot be run according to the Constitution, the President can take over its government, except High Court powers, and give Parliament its legislative powers. Parliament must approve it within two months and every six months, up to three years; past one year needs an Emergency and Election Commission certification.",
+  "s": "If satisfied, from the Governor's report or otherwise, that a State cannot be run according to the Constitution, the President can take over its government, except High Court powers, and give Parliament its legislative powers. Parliament must approve it within two months and every six months, up to three years; beyond one year, this needs an Emergency in force and an Election Commission certificate.",
   "k": [
    "president's rule",
    "state emergency",
@@ -3526,7 +3526,7 @@
   ]
  },
  "art-357": {
-  "s": "When Parliament holds a State Legislature's powers under article 356, it can give the President power to make the State's laws and delegate it, and the President can authorise State spending when the Lok Sabha is not sitting. Such laws stay in force after the Proclamation ends until a competent legislature changes them.",
+  "s": "When Parliament holds a State Legislature's powers under Article 356, it can give the President power to make the State's laws and let the President delegate it, and the President can authorise State spending when the Lok Sabha is not sitting. Such laws stay in force after the Proclamation ends until a competent legislature changes them.",
   "k": [
    "laws during president's rule",
    "state laws made by parliament",
@@ -3534,19 +3534,19 @@
   ]
  },
  "art-358": {
-  "s": "While an Emergency declared for war or external aggression is in operation, article 19 freedoms do not limit the State's power to make laws or take executive action, if the law states it relates to the Emergency. Such laws stop having effect, to the extent they could not otherwise be made, once the Emergency ends.",
+  "s": "While an Emergency declared for war or external aggression is in operation, Article 19 freedoms do not limit the State's power to make laws or take executive action, if the law states it relates to the Emergency. Such laws stop having effect, to the extent they could not otherwise be made, once the Emergency ends.",
   "k": [
-   "article 19 during emergency",
+   "Article 19 during emergency",
    "freedoms suspended in emergency",
    "free speech during emergency"
   ]
  },
  "art-359": {
-  "s": "During an Emergency, the President can order that the right to go to court to enforce named rights in Part III, except articles 20 and 21, be suspended, along with pending cases, for the Emergency or a shorter period. Laws stating they relate to the Emergency can then override those rights until the order ends.",
+  "s": "During an Emergency, the President can, by order, suspend the right to go to court to enforce named rights in Part III (except Articles 20 and 21), along with pending cases, for the Emergency or a shorter period. Laws stating they relate to the Emergency can then override those rights until the order ends.",
   "k": [
    "suspension of fundamental rights",
    "rights during emergency",
-   "articles 20 and 21 in emergency",
+   "Articles 20 and 21 in emergency",
    "going to court during emergency"
   ]
  },
@@ -3587,7 +3587,7 @@
   ]
  },
  "art-363": {
-  "s": "Except as allowed under article 143, no court, including the Supreme Court, can hear disputes arising from treaties, agreements, sanads or similar documents made before the Constitution between a Ruler of an Indian State and the Government of the Dominion of India or its predecessors.",
+  "s": "Except as allowed under Article 143, no court, including the Supreme Court, can hear disputes arising from treaties, agreements, sanads or similar documents made before the Constitution between a Ruler of an Indian State and the Government of the Dominion of India or its predecessors.",
   "k": [
    "disputes over rulers treaties",
    "indian state ruler agreement",
@@ -3658,15 +3658,15 @@
   ]
  },
  "art-370": {
-  "s": "As printed, this article gave Jammu and Kashmir temporary special arrangements, limiting which parts of the Constitution applied there. The official note records a presidential declaration that from 6 August 2019 all its clauses stopped operating except one: every provision of the Constitution applies to Jammu and Kashmir without modification.",
+  "s": "As printed, this article gave Jammu and Kashmir temporary special arrangements, limiting which parts of the Constitution applied there. The official note records a presidential declaration that from 6 August 2019 all its clauses stopped operating except one, which now says every provision of the Constitution applies to Jammu and Kashmir without modification.",
   "k": [
-   "article 370 jammu and kashmir",
-   "article 370 abrogation 2019",
+   "Article 370 jammu and kashmir",
+   "Article 370 abrogation 2019",
    "temporary provisions jammu kashmir"
   ]
  },
  "art-371": {
-  "s": "The President can make the Governor of Maharashtra or Gujarat specially responsible for separate development boards for Vidarbha, Marathwada and the rest of Maharashtra, or Saurashtra, Kutch and the rest of Gujarat, for fair sharing of development funds, and for fair access to technical education, vocational training and State jobs. Board reports go yearly to the Assembly.",
+  "s": "The President can make the Governor of Maharashtra or Gujarat specially responsible for separate development boards for Vidarbha, Marathwada and the rest of Maharashtra, or Saurashtra, Kutch and the rest of Gujarat. The Governor's special responsibility also covers fair sharing of development funds and fair access to technical education, vocational training and State jobs. Board reports go yearly to the Assembly.",
   "k": [
    "vidarbha development board",
    "marathwada special provision",
@@ -3725,7 +3725,7 @@
   ]
  },
  "art-371G": {
-  "s": "No Act of Parliament on Mizo religious or social practices, customary law, justice under customary law, or land ownership and transfer applies to Mizoram unless its Assembly agrees by resolution, though Central Acts already in force there before the Fifty-third Amendment of 1986 are not affected. Mizoram's Assembly has at least 40 members.",
+  "s": "No Act of Parliament on Mizo religious or social practices, customary law, justice under customary law, or land ownership and transfer applies to Mizoram unless its Assembly agrees by resolution. Central Acts already in force there before the Fifty-third Amendment of 1986 are not affected. Mizoram's Assembly has at least 40 members.",
   "k": [
    "mizoram special provision",
    "mizo customary law",
@@ -3776,14 +3776,14 @@
   ]
  },
  "art-373": {
-  "s": "A transitional rule from 1950: until Parliament made a law under article 22(7), or for one year at most, references to Parliament and its laws in the preventive detention rules of article 22 were read as references to the President and his orders.",
+  "s": "A transitional rule from 1950: until Parliament made a law under Article 22(7), or for one year at most, references to Parliament and its laws in the preventive detention rules of Article 22 were read as references to the President and his orders.",
   "k": [
    "preventive detention president order",
    "temporary preventive detention rule"
   ]
  },
  "art-374": {
-  "s": "A transitional rule from 1950: Federal Court judges became Supreme Court judges, cases pending in the Federal Court moved to the Supreme Court, and earlier Federal Court judgments have the same force as Supreme Court ones. Appeals pending before the Privy Council authority in Part B States also moved to the Supreme Court.",
+  "s": "A transitional rule from 1950: Federal Court judges became Supreme Court judges, cases pending in the Federal Court moved to the Supreme Court, and earlier Federal Court judgments have the same force as Supreme Court ones. Appeals pending before the body that acted as the Privy Council in Part B States also moved to the Supreme Court.",
   "k": [
    "federal court to supreme court",
    "federal court judges",
@@ -3800,7 +3800,7 @@
   ]
  },
  "art-376": {
-  "s": "A transitional rule from 1950: High Court judges in the Provinces became judges of the High Court of the corresponding State, with the same pay and rights, and can become Chief Justice even if not citizens of India. Judges in Part B States continue for a period the President decides, and acting or additional judges are not covered.",
+  "s": "A transitional rule from 1950: High Court judges in the Provinces became judges of the High Court of the corresponding State, with the same pay and rights, and can become Chief Justice even if not citizens of India. Judges in Part B States continue for a period the President decides. Acting or additional judges are not covered by either rule.",
   "k": [
    "high court judges 1950",
    "existing high court judges",
@@ -3832,7 +3832,7 @@
   ]
  },
  "art-392": {
-  "s": "A transitional rule: to remove difficulties in moving from the Government of India Act, 1935 to the Constitution, the President could order temporary adaptations to the Constitution until Parliament first met, with every order laid before Parliament. Before the Constitution began, the Governor-General used these powers.",
+  "s": "A transitional rule: to remove difficulties in moving from the Government of India Act, 1935 to the Constitution, the President could order temporary adaptations to the Constitution until Parliament first met, with every order laid before Parliament. Before the Constitution began, the Governor-General could use these powers.",
   "k": [
    "president remove difficulties",
    "transition from government of india act",
@@ -3891,7 +3891,7 @@
   ]
  },
  "part-III": {
-  "s": "Lists the Fundamental Rights: equality, freedom (including speech, and protection of life and personal liberty), the right to education, rights against exploitation, freedom of religion, and cultural and educational rights. It also saves certain laws and gives the right to constitutional remedies to enforce these rights.",
+  "s": "Lists the Fundamental Rights: equality, freedom (including speech, and protection of life and personal liberty), the right to education, rights against exploitation, freedom of religion, and cultural and educational rights. It also protects certain laws from challenge and gives the right to constitutional remedies to enforce these rights.",
   "k": [
    "fundamental rights",
    "right to equality",
@@ -3901,7 +3901,7 @@
   ]
  },
  "part-IV": {
-  "s": "Lists the Directive Principles the State must apply in making laws, though no court can enforce them, such as a welfare-based social order, equal justice and free legal aid, village panchayats, fair work conditions and a living wage, a uniform civil code, early childhood education, protecting the environment, and separating the judiciary from the executive.",
+  "s": "Lists the Directive Principles the State must apply in making laws, such as a welfare-based social order, equal justice and free legal aid, village panchayats, fair work conditions and a living wage, a uniform civil code, early childhood education, protecting the environment, and separating the judiciary from the executive. No court can enforce them.",
   "k": [
    "directive principles",
    "uniform civil code",
@@ -3914,7 +3914,7 @@
   "s": "Sets out the Fundamental Duties, all in a single article (Article 51A).",
   "k": [
    "fundamental duties",
-   "article 51a",
+   "Article 51a",
    "list of fundamental duties"
   ]
  },
@@ -3942,7 +3942,7 @@
   "s": "This Part has been omitted. Its title covered the States in Part B of the First Schedule.",
   "k": [
    "part b states",
-   "article 238"
+   "Article 238"
   ]
  },
  "part-VIII": {
@@ -4012,7 +4012,7 @@
   ]
  },
  "part-XIII": {
-  "s": "Declares freedom of trade, commerce and intercourse throughout India and sets its limits, including restrictions Parliament and the States can impose and the saving of laws for State monopolies.",
+  "s": "Declares freedom of trade, commerce and intercourse throughout India and sets its limits, including restrictions Parliament and the States can impose and protection for laws on State monopolies.",
   "k": [
    "freedom of trade within india",
    "inter-state trade restrictions",
@@ -4045,7 +4045,7 @@
   ]
  },
  "part-XVI": {
-  "s": "Reserves seats for Scheduled Castes and Scheduled Tribes, and once delimitation is done for women, in the Lok Sabha and State Assemblies, and sets when reservation ends; Anglo-Indian nomination has lapsed. It sets up National Commissions for Scheduled Castes, Scheduled Tribes and Backward Classes, covers claims to government posts, and lets the President notify who counts as Scheduled Castes, Scheduled Tribes and backward classes.",
+  "s": "Reserves seats in the Lok Sabha and State Assemblies for Scheduled Castes and Scheduled Tribes and, once delimitation is done, for women, and sets when reservation ends; Anglo-Indian nomination has lapsed. It sets up National Commissions for Scheduled Castes, Scheduled Tribes and Backward Classes, covers claims to government posts, and lets the President notify who counts as Scheduled Castes, Scheduled Tribes and backward classes.",
   "k": [
    "sc st reservation",
    "women reservation in legislature",
@@ -4055,7 +4055,7 @@
   ]
  },
  "part-XVII": {
-  "s": "Covers the official language of the Union and the States, the language between States and with the Union, and the language of the Supreme Court, High Courts and Acts. It also covers mother-tongue teaching at primary stage, a Special Officer for linguistic minorities and developing Hindi.",
+  "s": "Covers the official language of the Union and the States, the language between States and with the Union, and the language of the Supreme Court, High Courts and Acts. It also covers mother-tongue teaching at the primary stage, a Special Officer for linguistic minorities and developing Hindi.",
   "k": [
    "official language of india",
    "hindi official language",
@@ -4088,15 +4088,15 @@
   "k": [
    "amendment of constitution",
    "how to amend constitution",
-   "article 368"
+   "Article 368"
   ]
  },
  "part-XXI": {
   "s": "Contains temporary, transitional and special provisions, including Article 370 on Jammu and Kashmir (which since 2019 only applies the whole Constitution there) and special provisions for Maharashtra, Gujarat, Nagaland, Assam, Manipur, Andhra Pradesh, Telangana, Sikkim, Mizoram, Arunachal Pradesh, Goa and Karnataka. It also covers continuing existing laws and the changeover when the Constitution began.",
   "k": [
-   "article 370",
+   "Article 370",
    "jammu and kashmir temporary provisions",
-   "article 371",
+   "Article 371",
    "special provisions for nagaland",
    "continuance of existing laws"
   ]
@@ -4144,7 +4144,7 @@
   ]
  },
  "sch-FIFTH": {
-  "s": "Sets out how Scheduled Areas and Scheduled Tribes are run in States other than Assam, Meghalaya, Tripura and Mizoram. The Governor reports to the President and can direct that any Act shall not apply to a Scheduled Area, or shall apply with changes. The Governor can also make regulations, for example restricting tribal land transfers or controlling money-lending, but only after consulting the Tribes Advisory Council (up to twenty members, about three-fourths of them Scheduled Tribe members of the State Assembly) and with the President's assent. The President declares Scheduled Areas, and Parliament can amend the Schedule by ordinary law. It serves Article 244(1).",
+  "s": "Sets out how Scheduled Areas and Scheduled Tribes are run in States other than Assam, Meghalaya, Tripura and Mizoram. The Governor reports to the President and can direct that any Act shall not apply to a Scheduled Area, or shall apply with changes. The Governor can also make regulations, for example restricting tribal land transfers or controlling money-lending, but only after consulting the Tribes Advisory Council and with the President's assent. That Council has up to twenty members, about three-fourths of them Scheduled Tribe members of the State Assembly. The President declares Scheduled Areas, and Parliament can amend the Schedule by ordinary law. It serves Article 244(1).",
   "k": [
    "scheduled areas",
    "tribes advisory council",
@@ -4153,7 +4153,7 @@
   ]
  },
  "sch-SIXTH": {
-  "s": "Provides for autonomous districts and regions in the tribal areas of Assam, Meghalaya, Tripura and Mizoram. Each district has a District Council of up to thirty members (no more than four nominated by the Governor, the rest elected; the Bodoland Territorial Council in Assam can have up to forty-six), and each region has a Regional Council. The Councils can make laws on local matters such as land, forests, marriage and social customs, which take effect only with the Governor's assent, and can also run village courts and levy certain taxes. It serves Articles 244(2) and 275(1).",
+  "s": "Provides for autonomous districts and regions in the tribal areas of Assam, Meghalaya, Tripura and Mizoram. Each district has a District Council of up to thirty members, no more than four of them nominated by the Governor and the rest elected; the Bodoland Territorial Council in Assam can have up to forty-six. Each region has a Regional Council. The Councils can make laws on local matters such as land, forests, marriage and social customs, which take effect only with the Governor's assent, and can also run village courts and levy certain taxes. It serves Articles 244(2) and 275(1).",
   "k": [
    "autonomous district council",
    "regional council",
@@ -4183,11 +4183,11 @@
   "k": [
    "ninth schedule laws",
    "land reform acts",
-   "article 31b validation"
+   "Article 31b validation"
   ]
  },
  "sch-TENTH": {
-  "s": "Sets out when a member of Parliament or a State Legislature is disqualified for defection, such as voluntarily giving up party membership, voting or abstaining against the party's direction without permission (unless the party forgives it within 15 days), or an independent joining a party after election. There are exceptions for mergers agreed to by at least two-thirds of the party's legislators and for presiding officers. The Chairman or Speaker decides, and it serves Articles 102(2) and 191(2). Paragraph 7, which barred the courts from these cases, was declared invalid by the Supreme Court in 1992.",
+  "s": "Sets out when a member of Parliament or a State Legislature is disqualified for defection, such as voluntarily giving up party membership, voting or abstaining against the party's direction without permission (unless the party forgives it within 15 days), or an independent joining a party after election. There are exceptions for mergers agreed to by at least two-thirds of the party's legislators and for presiding officers. The Chairman or Speaker decides whether a member is disqualified. The Schedule serves Articles 102(2) and 191(2). Paragraph 7, which barred the courts from these cases, was declared invalid by the Supreme Court in 1992.",
   "k": [
    "anti-defection law",
    "disqualification for defection",

@@ -27,7 +27,7 @@
    ],
    "what": "Second part of Art. 31C (declaration clause), inserted by 25th Amendment",
    "case": "Kesavananda Bharati v State of Kerala (1973)",
-   "ground": "Khanna J said the second part “contains the seed of national disintegration”: letting a legislature shut out even limited judicial review strikes at the basic structure. Five other judges would have struck down all of Article 31C, saying it let legislatures wipe out basic rights and handed them the power to amend the Constitution",
+   "ground": "Justice Khanna said the second part “contains the seed of national disintegration”: letting a legislature shut out even limited judicial review strikes at the basic structure. Five other judges would have struck down all of Article 31C, saying it let legislatures wipe out basic rights and handed them the power to amend the Constitution",
    "src": [
     "COI",
     "KB"
@@ -57,7 +57,7 @@
    ],
    "what": "42nd Amendment s.4 widening Art. 31C to ‘all or any of the principles laid down in Part IV’",
    "case": "Minerva Mills v Union of India (1980)",
-   "ground": "Destroys the balance between Parts III and IV, an essential feature of the basic structure",
+   "ground": "Destroys the balance between Fundamental Rights (Part III) and Directive Principles (Part IV), an essential feature of the basic structure",
    "src": [
     "COI",
     "MINERVA"
@@ -93,7 +93,7 @@
    ],
    "what": "Art. 371D(5) and the condition attached to it (State Government could modify or annul tribunal orders)",
    "case": "P. Sambamurthy v State of Andhra Pradesh (1986)",
-   "ground": "Violates the rule of law, ‘a basic and essential feature’; tribunal less effective than the High Court",
+   "ground": "Violates the rule of law, ‘a basic and essential feature’; the tribunal was left less effective than the High Court",
    "src": [
     "COI",
     "SAMBAMURTHY"
@@ -110,7 +110,7 @@
     "a:323A",
     "a:323B"
    ],
-   "what": "Art. 323A(2)(d) and 323B(3)(d), to the extent they exclude Arts. 226/227 and 32",
+   "what": "Art. 323A(2)(d) and 323B(3)(d), to the extent they shut out the High Courts (Arts. 226 and 227) and the Supreme Court (Art. 32)",
    "case": "L. Chandra Kumar v Union of India (1997)",
    "ground": "Judicial review by High Courts and Supreme Court is part of the inviolable basic structure",
    "src": [
@@ -137,7 +137,7 @@
     "a:224A",
     "a:231"
    ],
-   "what": "Constitution (Ninety-ninth Amendment) Act, 2014 (NJAC)",
+   "what": "Constitution (Ninety-ninth Amendment) Act, 2014, which set up the National Judicial Appointments Commission (NJAC)",
    "case": "Supreme Court Advocates-on-Record Assn v Union of India (2015)",
    "ground": "It breached the independence of the judiciary and the separation of powers, both part of the basic structure. The NJAC Act also fell, and the earlier system of appointing judges applies again",
    "src": [
@@ -449,7 +449,7 @@
    }
   },
   {
-   "what": "Ninth Schedule laws added on or after 24 April 1973 get no blanket protection: tested against the basic structure as reflected in Art. 21 read with Arts. 14, 19 and their principles. Laws already upheld by the Court can't be reopened on these principles; actions and transactions already finalised stay protected",
+   "what": "Ninth Schedule laws added on or after 24 April 1973 get no blanket protection and are tested against the basic structure as reflected in Art. 21 together with Arts. 14, 19 and their principles. Laws already upheld by the Court cannot be reopened on these principles; actions and transactions already finalised stay protected",
    "case": "Coelho (2007), following Waman Rao (1981)",
    "src": [
     "COELHO"
@@ -469,7 +469,7 @@
    }
   },
   {
-   "what": "103rd Amendment (EWS, Arts. 15(6), 16(6)) upheld 3:2. The lead majority opinion (Maheshwari J, joined by Trivedi J) said the 50% ceiling is not inflexible",
+   "what": "103rd Amendment (quota for economically weaker sections, Arts. 15(6), 16(6)) upheld 3:2. The lead majority opinion (Maheshwari J, joined by Trivedi J) said the 50% ceiling on reservations is not inflexible",
    "case": "Janhit Abhiyan (2022)",
    "src": [
     "JANHIT"
