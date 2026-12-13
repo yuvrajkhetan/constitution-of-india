@@ -344,9 +344,13 @@ function rich(s, ctx, hl) {
   let h = linkify(esc(s), ctx);
   h = h.replace(/\{(\d+)\}/g, (m, k) => `<button class="fn" type="button" data-fn="${k}" aria-label="Official note ${k}" aria-expanded="false">${k}</button>`);
   h = h.replace(/^((?:<button[^>]*>\d+<\/button>)?\[?)(Provided(?: further| also)?(?: that)?|Explanation(?: [IVX]+)?\.?(?=—)|Explanation\.)/, '$1<span class="lbl">$2</span>');
+  h = noDashBreak(h);
   return hl ? highlight(h, hl) : h;
 }
 const plain = s => s.replace(/\{\d+\}/g, "").replace(/\s+/g, " ").trim();
+/* a long dash stays on the line of the word before it ("in—", "Explanation.—"): browsers may otherwise break before
+   it and leave the dash alone at the start of a line. A word joiner (U+2060) forbids that break; it is invisible */
+const noDashBreak = h => h.replace(/(?<=\S)—/g, "\u2060—");
 const fnBtns = (h) => (h || []).map(k => `<button class="fn" type="button" data-fn="${k}" aria-label="Official note ${k}" aria-expanded="false">${k}</button>`).join("");
 /* changes in force after the official edition (data/post_edition.json): our notes carry their own label */
 const ourNotes = (h, t) => t && t.our ? h.replace(/class="fn" type="button" data-fn="(\d+)" aria-label="Official note \1"/g, (m, k) => t.our.includes(+k) ? `class="fn our" type="button" data-fn="${k}" aria-label="Our note ${k}"` : m) : h;
@@ -1745,7 +1749,7 @@ function vDraw() {
   if (h2 && h2.dataset.t == null) h2.dataset.t = h2.firstChild.textContent;
   if (h2 && btn) h2.firstChild.textContent = past ? "Text as it stood" : h2.dataset.t;
   if (txt) txt.hidden = past;
-  if (vt) { vt.hidden = !(past && v.p); vt.innerHTML = past && v.p ? v.p.map(([l, r]) => `<p class="l${Math.min(4, l)}">${vRuns(r, vOmitted(n))}</p>`).join("") : ""; }
+  if (vt) { vt.hidden = !(past && v.p); vt.innerHTML = past && v.p ? v.p.map(([l, r]) => `<p class="l${Math.min(4, l)}">${noDashBreak(vRuns(r, vOmitted(n)))}</p>`).join("") : ""; }
   vBarSync();
 }
 // back to today's text: the card closes, as Close does
