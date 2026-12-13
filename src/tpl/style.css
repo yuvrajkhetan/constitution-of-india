@@ -739,7 +739,7 @@ a.bml:hover{color:var(--navy)}
 @media (hover:hover) and (pointer:fine){.bstl summary:hover,.bsother>summary:hover{background:var(--fill-2)}}
 .bsjump{margin:0}.ph+.pills+.sec{padding-top:22px}.bs .sh h2{scroll-margin-top:80px}
 .bfl .bfr .one{-webkit-line-clamp:2}.bfl .bfr[open] .one{-webkit-line-clamp:unset}
-@media (min-width:900px){.bfl{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.bfl .bfr+.bfr{border-top:0}.bfl .bfr:nth-child(n+3){border-top:.5px solid var(--sep)}.bfl .bfr:nth-child(odd){border-right:.5px solid var(--sep)}.bfl .bfr:nth-child(odd):last-child{grid-column:1/-1;border-right:0}}
+
 .bstl .y{font-weight:700;font-size:20px;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .bstl h3{font-size:16px;font-weight:600;font-style:italic}
 .bstl p{font-size:15px;color:var(--label-2);margin-top:4px;line-height:1.5}

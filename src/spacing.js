@@ -17,15 +17,19 @@ const ROUTES = ['#', '#contents', '#part-III', '#art-21', '#art-368', '#sch-TENT
       const rows = await p.evaluate(() => {
         const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return r.height > 1 && s.display !== 'none' && s.visibility !== 'hidden' && s.position !== 'absolute' && s.position !== 'fixed'; };
         const inked = e => { const s = getComputedStyle(e); return /^(IMG|SVG|CANVAS|INPUT|BUTTON|svg)$/.test(e.tagName) || (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || s.boxShadow !== 'none' || parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderBottomWidth) > 0; };
+        // text cut off by an ancestor that hides overflow (line clamps, closed panels) is not seen: clip to it
+        const clipOf = (el, stop) => { let t = -Infinity, bt = Infinity; for (let a = el; a && a !== stop.parentElement; a = a.parentElement) { const s = getComputedStyle(a); if (s.overflow !== 'visible' || s.overflowY !== 'visible') { const r = a.getBoundingClientRect(); t = Math.max(t, r.top); bt = Math.min(bt, r.bottom); } } return [t, bt]; };
         // the top and bottom of what a reader actually sees inside an element
         const ink = e => {
           let top = Infinity, bot = -Infinity;
           const add = rc => { if (rc.height > 0 && rc.width > 0) { top = Math.min(top, rc.top); bot = Math.max(bot, rc.bottom); } };
           if (inked(e)) add(e.getBoundingClientRect());
           const w = document.createTreeWalker(e, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let n, k = 0;
+          const shut = x => { for (let a = x.closest('details:not([open])'); a; a = a.parentElement && a.parentElement.closest('details:not([open])')) { const sm = a.querySelector(':scope > summary'); if (a !== x && !(sm && sm.contains(x))) return true; } return false; };
           while ((n = w.nextNode()) && k++ < 4000) {
-            if (n.nodeType === 3) { if (n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n); [...rg.getClientRects()].forEach(add); } }
-            else { const s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden') continue; if (inked(n)) add(n.getBoundingClientRect()); }
+            if (shut(n.nodeType === 3 ? n.parentElement : n)) continue;
+            if (n.nodeType === 3) { if (n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n); const clip = clipOf(n.parentElement, e); [...rg.getClientRects()].forEach(rc => { const t = Math.max(rc.top, clip[0]), bt = Math.min(rc.bottom, clip[1]); if (bt > t) add({ top: t, bottom: bt, height: bt - t, width: rc.width }); }); } }
+            else { const s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden') continue; if (inked(n)) { const rc = n.getBoundingClientRect(), clip = clipOf(n.parentElement, e), t = Math.max(rc.top, clip[0]), bt = Math.min(rc.bottom, clip[1]); if (bt > t) add({ top: t, bottom: bt, height: bt - t, width: rc.width }); } }
           }
           return [top, bot];
         };
