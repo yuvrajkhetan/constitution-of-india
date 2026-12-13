@@ -45,7 +45,7 @@ Last updated: 29 November 2026.
 
 ## Watch list
 
-Developments to act on when they happen, checked 13 December 2026. Official sources only (sansad.in, PIB, the Gazette, the Supreme Court's own site, State Legislature records). The weekly forecast review checks these.
+Developments to act on when they happen, checked 13 December 2026. Official sources only (sansad.in, PIB, the Gazette, the Supreme Court's own site, State Legislature records). The monthly forecast review (1st of each month, from 1 January 2027) checks these.
 
 - **Delimitation Commission** under the Delimitation Act, 2026 (in force 12 December 2026): its constitution by notification, members and orders. Its orders will change seat numbers that the forecast and some summaries mention.
 - **Parliament, 21 to 30 December 2026** (Ninth Session of the Lok Sabha, 272nd of the Rajya Sabha): any new Constitution Amendment Bill; reports or extensions of the Joint Committees on the 129th and 130th Amendment Bills.
