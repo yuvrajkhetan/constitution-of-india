@@ -1028,6 +1028,78 @@
           "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=63"
         ]
       ]
+    },
+    {
+      "id": "procedure-law",
+      "t": "Procedure established by law",
+      "m": "procedure established by law",
+      "d": "Article 21 says no one can lose their life or personal liberty except by procedure established by law. In Maneka Gandhi (1978), a majority of the Supreme Court held that this procedure must be fair, just and reasonable, not arbitrary, fanciful or oppressive, and that such a law must also meet Articles 14 and 19.",
+      "src": [
+        [
+          "Article 21",
+          "#art-21"
+        ],
+        [
+          "Maneka Gandhi (1978), [1978] 2 S.C.R. 621, at 658 and 673 to 674",
+          "https://api.sci.gov.in/pdf/aorexam/leading_cases/2.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "the-state",
+      "t": "The State (Fundamental Rights and Directive Principles)",
+      "m": "",
+      "d": "In the Fundamental Rights and the Directive Principles, “the State” means the Government and Parliament of India, the Government and Legislature of each State, and all local or other authorities in India or under the Government of India's control. A body is an “other authority” if, taking all the facts together, the Government controls it financially, functionally and administratively, and that control is deep and particular to it; control by regulation alone is not enough. Elsewhere in the Constitution, a State usually means one of India's States.",
+      "src": [
+        [
+          "Article 12",
+          "#art-12"
+        ],
+        [
+          "Article 36",
+          "#art-36"
+        ],
+        [
+          "Pradeep Kumar Biswas (2002), [2002] 3 S.C.R. 100, at 118 (majority of five of seven judges)",
+          "https://api.sci.gov.in/pdf/aorexam/leading_cases/16.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "reasonable-restrictions",
+      "t": "Reasonable restrictions",
+      "m": "reasonable restrictions?",
+      "d": "Article 19 lets the State limit the six freedoms it protects only by reasonable restrictions, on the grounds it lists, such as public order or the sovereignty and integrity of India. A restriction is reasonable only if it is not arbitrary or excessive, going no further than the public interest requires. Courts judge each law on its own facts: the right affected, the purpose of the restriction, how serious and urgent the problem is, and whether the restriction is out of proportion.",
+      "src": [
+        [
+          "Article 19",
+          "#art-19"
+        ],
+        [
+          "Chintaman Rao (1950), [1950] S.C.R. 759, at 763",
+          "https://api.sci.gov.in/jonew/judis/1235.pdf"
+        ],
+        [
+          "V.G. Row (1952), [1952] S.C.R. 597, at 607",
+          "https://api.sci.gov.in/jonew/judis/1138.pdf"
+        ]
+      ]
+    },
+    {
+      "id": "creamy-layer",
+      "t": "Creamy layer",
+      "m": "creamy layer",
+      "d": "The socially advanced members of the Other Backward Classes, who must be left out of the reservations meant for those classes. In Indra Sawhney (1992), eight of the nine judges agreed that they should be excluded, and the Court told the Government to set the criteria. The ruling is about Other Backward Classes, not Scheduled Castes or Scheduled Tribes.",
+      "src": [
+        [
+          "Article 16",
+          "#art-16"
+        ],
+        [
+          "Indra Sawhney (1992), [1992] Supp. 2 S.C.R. 454, paras 86 and 121 to 123",
+          "https://api.sci.gov.in/pdf/aorexam/leading_cases/7.pdf"
+        ]
+      ]
     }
   ]
 }

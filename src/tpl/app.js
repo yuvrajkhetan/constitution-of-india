@@ -313,7 +313,8 @@ function linkify(h, ctx) {
    the first use of each term on a page becomes a button that opens its explanation. */
 let termSeen = new Set();
 const TERMS = CORE.terms || [], TERM_BY = new Map(TERMS.map(x => [x.id, x]));
-const TERM_RX = TERMS.length ? new RegExp("\\b(?:" + TERMS.map(x => "(" + x.m + ")").join("|") + ")\\b", "gi") : null;
+const POP = TERMS.filter(x => x.m);   // an entry without a pattern is listed in the Glossary only, never marked in the text
+const TERM_RX = POP.length ? new RegExp("\\b(?:" + POP.map(x => "(" + x.m + ")").join("|") + ")\\b", "gi") : null;
 function markTerms(h) {
   if (!TERM_RX) return h;
   let inside = 0;
@@ -321,7 +322,7 @@ function markTerms(h) {
     if (seg[0] === "<") { if (/^<(a|button)\b/i.test(seg)) inside++; else if (/^<\/(a|button)>/i.test(seg)) inside--; return seg; }
     if (inside) return seg;
     return seg.replace(TERM_RX, (m, ...g) => {
-      const x = TERMS[g.findIndex((v, j) => j < TERMS.length && v !== undefined)];
+      const x = POP[g.findIndex((v, j) => j < POP.length && v !== undefined)];
       if (!x || termSeen.has(x.id)) return m;
       termSeen.add(x.id);
       return `<button type="button" class="term" data-term="${x.id}" aria-haspopup="dialog" aria-expanded="false">${m}</button>`;
