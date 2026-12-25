@@ -21,7 +21,6 @@ Last updated: 29 November 2026.
 | # | Item | Type | Size | Notes |
 |---|---|---|---|---|
 | 4a | **Search: plain-language questions per provision** (doc2query): 5 to 10 everyday questions each article and Schedule answers, written at build time and searched alongside the text, never shown as content | Improvement | M | Targets the misses left after the November search work, such as "can a law make something a crime after I did it" and "rights of the accused". Measure with `search_eval.js` on both sets |
-| 4b | **Search: index section headings** ("Right against Exploitation", "Right to Freedom") into the articles under them, and add common Hindi and Hinglish terms (maulik adhikar, rashtrapati, anuchchhed) | Improvement | S | Held-out miss "right against exploitation"; Hindi left out of the first pass at the owner's request |
 | 5 | **"How the courts read it"** on 30 to 40 heavily litigated articles (14, 19, 21, 32, 356 and so on): two or three points from landmark judgments, each checked against the judges' own words and cited by S.C.R. and page. Same data feeds a **landmark cases page** (25 to 40 judgments: question, holding, articles, citation, link to the Court's own copy), case-name search ("Kesavananda", "Puttaswamy") and **key cases on theme pages** | Feature | L, **needs mockups** | Readers' most likely next question after the summary. Courrt's subject tags are incomplete (only 221 reportable judgments tagged under Article 21), so choose articles and cases from the judgments and official sources, not from Courrt counts |
 | 5a | **Glossary terms the Court has defined**: "procedure established by law" (Maneka Gandhi), "the State" in Article 12, "reasonable restrictions", "creamy layer" (Indra Sawhney), each cited to the judgment | Improvement | S to M | Extends terms.json, which already allows a judgment as the source |
 | 5b | **"Why this amendment happened"** on amendment pages: amendments that answered a judgment (1st after Champakam Dorairajan, 24th after Golak Nath, 77th onwards after Indra Sawhney, 105th after the Maratha reservation case) and the Court's later ruling on them, from the judgments and official Act texts | Feature | M, **needs mockups** | Makes the history of amendments readable as a conversation between Parliament and the Court |
@@ -41,7 +40,6 @@ Last updated: 29 November 2026.
 
 | # | Item | Type | Size | Notes |
 |---|---|---|---|---|
-| 15 | **Preamble row chevron** in Contents is a shade lighter than the Part rows' | Improvement | S | Cosmetic |
 
 ## Watch list
 
@@ -61,6 +59,7 @@ Developments to act on when they happen, checked 13 December 2026. Official sour
 
 ## Done
 
+- **25 December 2026**: Glossary: contempt of court (Contempt of Courts Act, 1971, s. 2) and enemy alien (undefined; the entry says what Article 22 and the Code of Civil Procedure, s. 83, do and do not say), both checked on India Code. Search: each article's keywords now include its official chapter and section headings (held-out top 3 from 83% to 86%, top 1 from 67% to 71%; main set top 3 from 98% to 97%, one query slipped: "minimum age to become president" from 3rd to 4th). Hindi and Hinglish search terms left out (owner). Preamble row arrow in Contents matches the Part rows.
 - **13 December 2026**: Contents page (owner's yes, with summaries): Preamble and Parts in one grouped list in the reading column, a plain summary line under each Part (one line on desktop, two on phones), omitted Part VII greyed. Longer than before because of the summaries (owner chose them).
 - **13 December 2026**: Basic structure features back to one column on desktop (owner: two columns opened badly, an opened feature left its neighbour in empty space). `spacing.js` now ignores text cut off by line clamps and content inside closed panels, so every gap it reads is what a reader sees (8 to 66px across the 17 pages).
 - **13 December 2026**: Basic structure spacing fixed (the jump row broke the `.ph+.sec` rule, leaving a 64px gap; an odd 11th feature now spans both columns). New pre-live check `spacing.js`: visible (ink to ink) gaps on 17 pages, phone and desktop, against a baseline; `check.sh` fails on any moved or new gap until it is looked at and accepted.

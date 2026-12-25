@@ -638,7 +638,7 @@ a,button,summary{touch-action:manipulation}
 .row .num.tile{min-width:0}
 .tile svg{width:20px;height:20px}
 /* the Preamble row lines up with the Part rows below it */
-.pre-row{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.pre-row .tt{font-weight:600;font-size:17px;letter-spacing:-.02em}.pre-row .num.tile{color:var(--pc)}
+.pre-row{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.pre-row .tt{font-weight:600;font-size:17px;letter-spacing:-.02em}.pre-row .num.tile{color:var(--pc)}.pre-row .aux svg{width:16px;height:16px;opacity:1}.ptl .pre-row .aux{display:flex}
 @media (max-width:700px){.pre-row{grid-template-columns:44px minmax(0,1fr) auto;padding:14px}}
 @media (hover:hover) and (pointer:fine){.row:hover .tile,details.pt-g>summary:hover .pn{animation:wiggle .6s ease}}
 

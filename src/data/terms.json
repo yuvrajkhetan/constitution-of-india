@@ -992,6 +992,42 @@
           "https://api.sci.gov.in/pdf/aorexam/leading_cases/8.pdf"
         ]
       ]
+    },
+    {
+      "id": "contempt",
+      "t": "Contempt of court",
+      "m": "contempt(?: of court)?",
+      "d": "Wilfully disobeying a court's judgment or order, or wilfully breaking a promise made to a court (civil contempt); or publishing or doing anything that lowers a court's authority, interferes with a case, or obstructs justice in any other way (criminal contempt), as defined in the Contempt of Courts Act, 1971. The Supreme Court and the High Courts can punish contempt of themselves.",
+      "src": [
+        [
+          "Article 129",
+          "#art-129"
+        ],
+        [
+          "Article 215",
+          "#art-215"
+        ],
+        [
+          "Contempt of Courts Act, 1971, s. 2",
+          "https://indiacode.gov.in/server/api/core/bitstreams/e55c1687-83f4-406b-82a4-265ea2bf451f/content#page=4"
+        ]
+      ]
+    },
+    {
+      "id": "enemy-alien",
+      "t": "Enemy alien",
+      "m": "enemy aliens?",
+      "d": "Article 22 says its safeguards for people who are arrested do not apply to an enemy alien. Neither the Constitution nor the Supreme Court has defined the term. The Code of Civil Procedure, for its own purposes only, treats a person living in a country at war with India, and doing business there without the Central Government's licence, as an alien enemy.",
+      "src": [
+        [
+          "Article 22",
+          "#art-22"
+        ],
+        [
+          "Code of Civil Procedure, 1908, s. 83",
+          "https://indiacode.gov.in/server/api/core/bitstreams/fc9dad3f-97a9-4216-843b-934665693468/content#page=63"
+        ]
+      ]
     }
   ]
 }
