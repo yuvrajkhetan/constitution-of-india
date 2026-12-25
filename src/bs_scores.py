@@ -47,8 +47,8 @@ NOTE = {
 }
 SCH_NOTE = {
  'NINTH': NOTE['31B'],
- 'SEVENTH': 'The three Lists are entrenched: changing them needs ratification by half the States under Article 368(2).',
- 'FOURTH': 'Representation of the States in Parliament is entrenched: changing it needs ratification by half the States under Article 368(2).',
+ 'SEVENTH': 'Changing any of the three Lists needs ratification by half the States (Article 368(2)).',
+ 'FOURTH': 'An amendment changing how the States are represented in Parliament needs ratification by half the States (Article 368(2)). But a law that forms or reorganises States can also change this Schedule, and Article 4 says such a law does not count as an amendment.',
 }
 ENTRENCHED = {'54', '55', '73', '162', '241', '279A', '368'} | {a for a in ORDER if re.fullmatch(r'(12[4-9][A-C]?|13\d[A]?|14[0-7][A]?)', a)} | {a for a in ORDER if re.fullmatch(r'(21[4-9]|22\d[A]?|23[01])', a)} | {a for a in ORDER if re.fullmatch(r'(24[5-9]|25[0-5])', a)}
 
@@ -65,7 +65,7 @@ r('368', 'held', 'Minerva Mills (1980) held that a limited amending power is its
 r('124 217', 'held', 'The National Judicial Appointments Commission (NJAC) case (2015) struck down the Ninety-ninth Amendment\'s new method of appointing judges as a breach of judicial independence, so the core of how judges are appointed is part of the basic structure.', 'indep sop')
 # VERY LIKELY
 r('1', 'vlikely', 'Names India as a Union of States. Abolishing the Union or the States would undo federalism and India\'s sovereignty, both part of the framework.', 'federal sovereign')
-r('13', 'vlikely', 'The basis for testing laws against fundamental rights. L. Chandra Kumar (1997) held that, ordinarily, the courts' power to test whether laws are constitutional "can never be ousted or excluded".', 'jr equality')
+r('13', 'vlikely', 'The basis for testing laws against fundamental rights. L. Chandra Kumar (1997) held that, ordinarily, the courts\' power to test whether laws are constitutional "can never be ousted or excluded".', 'jr equality')
 r('15 17', 'vlikely', 'Core guarantees against discrimination and untouchability. Coelho (2007) named Article 15 among the rights forming part of the basic structure.', 'equality')
 r('25', 'vlikely', 'Freedom of religion is where the text most directly protects secularism, which the Court has repeatedly called a basic feature.', 'secular equality')
 r('214', 'vlikely', 'Judicial review by the High Courts, held to be part of the basic structure, depends on the High Courts existing.', 'jr indep')
@@ -80,10 +80,10 @@ r('26 27 28', 'likely', 'Religious freedom of groups and the bar on religious in
 r('29 30', 'likely', 'Minority rights to culture and to run educational institutions support pluralism and secularism.', 'secular equality')
 r('50', 'likely', 'The Directive to separate the judiciary from the executive expresses separation of powers and judicial independence.', 'sop indep')
 r('52 53', 'likely', 'An elected President as head of state is part of the republican form of government.', 'democracy')
-r('54 55', 'likely', 'How the President is elected. Entrenched: changing it needs ratification by half the States.', 'democracy federal')
+r('54 55', 'likely', 'How the President is elected. Changing it needs ratification by half the States (Article 368(2)).', 'democracy federal')
 r('73', 'likely', 'Extent of Union executive power, one half of the federal balance. Changing it needs ratification by half the States (Article 368(2)).', 'federal')
 r('74 75', 'likely', 'Ministers advise the President and answer collectively to the Lok Sabha: the core of parliamentary government.', 'parl democracy')
-r('79 80 81', 'likely', 'An elected Parliament, with the States represented in it. Changing how the States are represented needs ratification by half the States.', 'democracy federal')
+r('79 80 81', 'likely', 'An elected Parliament, with the States represented in it. An amendment changing how the States are represented needs ratification by half the States.', 'democracy federal')
 r('83', 'likely', 'Fixed terms for the Houses guarantee periodic elections.', 'democracy elections')
 r('121', 'likely', 'Parliament cannot discuss a judge\'s conduct except on a motion for removal, a rule tied to judicial independence.', 'indep sop')
 r('125 221', 'likely', 'Judges\' salaries cannot be cut to their disadvantage while in office, a guard on judicial independence.', 'indep')
@@ -130,7 +130,7 @@ r('239 239A 239AA 239AB 239B 240 241', 'vunlikely', 'How Union territories are g
 r('243 243A 243B 243C 243D 243E 243F 243G 243H 243-I 243J 243K 243L 243M 243N 243O', 'unlikely', 'Panchayats, added in 1992. Local democracy, but not in the original Constitution, and no ruling holds it part of the basic structure.', 'democracy')
 r('243P 243Q 243R 243S 243T 243U 243V 243W 243X 243Y 243Z 243ZA 243ZB 243ZC 243ZD 243ZE 243ZF 243ZG', 'unlikely', 'Municipalities, added in 1992.', 'democracy')
 r('244 244A', 'vunlikely', 'Administration of Scheduled and Tribal Areas.', '')
-r('247 248 249 250 251 252 253 254 255', 'unlikely', 'Specific rules within the division of legislative power. Entrenched where in Chapter I of Part XI, but individually changeable.', 'federal')
+r('247 248 249 250 251 252 253 254 255', 'unlikely', 'Specific rules within the division of legislative power. Changing them needs ratification by half the States (Article 368(2)), but each can still be changed that way.', 'federal')
 r('256 257 258 258A 260 261 262 263', 'unlikely', 'Administrative relations between the Union and the States.', 'federal')
 r('266 267 268 269 269A 270 271 273 274 275 276 277 279 279A 280 281', 'vunlikely', 'Distribution of revenues and the Finance Commission. Revised many times, including by the Goods and Services Tax (GST) amendment in 2016.', 'federal')
 r('282 283 284 285 286 287 288 289 290 290A 292 293 294 295 296 297 298 299 300', 'vunlikely', 'Borrowing, property, contracts and suits.', '')
@@ -176,7 +176,7 @@ missing = [a for a in ORDER if a not in art and a not in OMIT]
 SCH_BAND = {'FIRST': ('unlikely', 'Lists the States and Union territories. Parliament changes it by ordinary law under Articles 3 and 4.', 'federal'),
  'SECOND': ('vunlikely', 'Salaries and allowances of constitutional office-holders.', ''),
  'THIRD': ('unlikely', 'Forms of oaths, including the oath to uphold the Constitution.', 'supremacy'),
- 'FOURTH': ('unlikely', 'Allocation of Rajya Sabha seats. Changing it needs ratification by half the States, but the numbers change by amendment.', 'federal'),
+ 'FOURTH': ('unlikely', 'Allocation of Rajya Sabha seats, changed many times as States were formed or reorganised.', 'federal'),
  'FIFTH': ('unlikely', 'Administration of Scheduled Areas.', ''),
  'SIXTH': ('unlikely', 'Autonomous districts in the North-East; amended many times.', 'federal'),
  'SEVENTH': ('likely', 'The Union, State and Concurrent Lists as a scheme are the core of federalism. Individual entries are changed often.', 'federal'),

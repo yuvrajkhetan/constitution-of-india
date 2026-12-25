@@ -45,7 +45,7 @@ node gaps.js                  # box gaps between neighbouring blocks, for findin
 node rows_flush.js            # rows in rounded cards sit flush with the card edges, so highlights fill the corners
 ```
 
-Before pushing: tests pass, no console errors, no horizontal scroll at 320px, spacing matches its baseline, Lighthouse accessibility 100. `check.sh` checks all of these. Spacing rules often depend on what comes right before an element (`.ph+.sec`), so putting anything new between blocks can silently change a gap: `spacing.js` exists to catch that.
+Before pushing: tests pass, no console errors, no horizontal scroll at 320px, spacing matches its baseline, Lighthouse accessibility 100. `check.sh` checks all of these, after rebuilding from source (`bs_scores.py`, `make_data.py`, `build_site.py`): it stops if a script fails or the built files were out of date. Never hide a build script's output or exit code. Spacing rules often depend on what comes right before an element (`.ph+.sec`), so putting anything new between blocks can silently change a gap: `spacing.js` exists to catch that.
 
 ## Roadmap
 

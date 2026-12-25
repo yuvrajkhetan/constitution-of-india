@@ -147,7 +147,7 @@ LD="Legislative Department, Ministry of Law and Justice"
 amd+=[
  {"wl":"In force","n":2,"y":1952,"wef":"1953-05-01","nc":1,"tags":["elections"],"refs":["a:81"],
   "h":"Struck out the words \u201cnot less than one member for every 750,000 of the population and\u201d from Article 81(1)(b), on how Lok Sabha seats were allotted, so constituencies could be re-adjusted after the census without breaching that limit.",
-  "what":"Articles 81 and 82 were later replaced as a whole by the Seventh Amendment Act, 1956 (in force 1 November 1956), so the wording this Act changed no longer exists. Today's Article 81 is that later version.",
+  "what":"Articles 81 and 82 were later replaced as a whole by the Seventh Amendment Act, 1956 (in force 1 November 1956), so the wording this Act changed no longer exists. Today's Article 81 comes from that later version and has been amended several times since.",
   "src":[["Act text, "+LD,"https://www.legislative.gov.in/static/uploads/2025/07/38ef0247f825a631d62ae585a9bf529c.pdf"]]},
  {"wl":"In force","n":8,"y":1959,"wef":"1960-01-05","nc":1,"tags":["reservation","elections"],"refs":["a:334"],
   "h":"Changed \u201cten years\u201d to \u201ctwenty years\u201d in Article 334, the time limit on reserved seats for Scheduled Castes and Scheduled Tribes and on Anglo-Indian nomination.",
